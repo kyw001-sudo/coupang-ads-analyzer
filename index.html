@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>쿠팡 광고 분석기</title>
+<title>酷澎广告分析器 · 쿠팡 광고 분석기</title>
+<meta name="description" content="上传酷澎(쿠팡)广告报告 Excel，3 秒找出 0 单烧钱关键词、黄金关键词和 ROAS。中文/한국어，文件只在你的浏览器里解析、不上传。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="酷澎广告分析器">
+<meta property="og:title" content="酷澎广告分析器 — 3 秒看穿广告费花在哪">
+<meta property="og:description" content="上传酷澎广告报告 Excel，自动找出 0 单烧钱关键词、黄金关键词和 ROAS。数据不上传，中文/한국어。">
+<meta property="og:url" content="https://kyw001-sudo.github.io/coupang-ads-analyzer/">
+<meta property="og:image" content="https://kyw001-sudo.github.io/coupang-ads-analyzer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
   :root{
     --bg:#f7f4ee; --card:#ffffff; --ink:#1b1a18; --muted:#7c756b; --line:#e7e0d4;
@@ -520,6 +531,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function applyStatic(){
     var l = L();
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'ko';
+    document.title = state.lang === 'zh' ? '酷澎广告分析器' : '쿠팡 광고 분석기';
     $('hTitle').textContent = l.title;
     $('hSub').textContent = l.sub;
     $('pickBtn').textContent = l.upload;

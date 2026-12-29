@@ -66,12 +66,13 @@
   .shot-bar{height:26px;background:#f3efe8;border-bottom:1px solid #e6dfd3;display:flex;align-items:center;gap:5px;padding:0 10px}
   .shot-bar i{width:7px;height:7px;border-radius:50%;background:#cfc6b7;display:block}
   .shot img{width:100%;height:335px;object-fit:cover;object-position:top left}
-  .shot.small img{height:190px}
+  .shot.small img{height:190px;object-position:left top}
   .float-tag{position:absolute;z-index:4;background:var(--ink);color:#fffdf8;border-radius:14px;padding:10px 14px;font-size:12px;font-weight:800;box-shadow:0 12px 24px rgba(27,26,24,.2)}
   .float-tag b{color:var(--yellow)}
   .float-tag.one{left:-6px;top:14px}
   .float-tag.two{right:-4px;bottom:20px;background:var(--yellow);color:var(--ink)}
   section{padding:26px 0}
+  section[id]{scroll-margin-top:86px}
   .sec-head{max-width:760px;margin-bottom:22px}
   .kicker{color:var(--red);font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:6px}
   h2{font-size:clamp(26px,3.2vw,38px);line-height:1.22;letter-spacing:-.9px;margin:0 0 8px}
@@ -151,7 +152,7 @@
     nav.links{display:none}
     .topbar{min-height:62px}
     .hero{padding:38px 0 30px}
-    h1{letter-spacing:-1px}
+    h1{font-size:31px;letter-spacing:-.6px}
     .lead{font-size:14.5px}
     .facts{grid-template-columns:1fr 1fr}
     .hero-visual{min-height:300px}

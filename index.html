@@ -129,6 +129,7 @@
   .mout .pos{color:var(--good)}
   .mout .muted{color:var(--muted)}
   .btn[disabled]{opacity:.45;cursor:default}
+  .pmin{width:62px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-align:right;font-size:13px}
   .steps{list-style:none;margin:8px 0 0;padding:0}
   .steps li{display:flex;gap:8px;margin:7px 0;font-size:13px}
   .steps .n{flex:0 0 20px;height:20px;border-radius:50%;background:var(--chip);font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:1px}
@@ -301,7 +302,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       actRaise:function(n,amt){ return "加码候选 " + n + " 个 · 花费 " + amt + " → 提高预算/出价"; },
       actNone:"没有需要马上调整的商品。",
       roasSetTitle:"🎯 商品目标 ROAS 设置",
-      roasSetDesc:"按毛利率算出的 保本 ROAS 和建议目标 ROAS（保本 × 1.2）。低于保本的先收手。",
+      roasSetDesc:"按毛利率算出的 保本 ROAS 和建议目标 ROAS（保本 × 1.2）。不同商品毛利率不一样，就在表里直接改。",
+      thMargin:"毛利率",
       thNowRoas:"当前 ROAS",
       thBe:"保本",
       thTarget:"目标",
@@ -377,7 +379,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       actRaise:function(n,amt){ return "증액 후보 " + n + "개 · 광고비 " + amt + " → 예산·입찰가 늘리기"; },
       actNone:"바로 조정할 상품이 없어요.",
       roasSetTitle:"🎯 상품 목표 ROAS 세팅",
-      roasSetDesc:"마진율로 계산한 손익분기 ROAS와 권장 목표 ROAS예요. 손익분기 아래는 먼저 줄여요.",
+      roasSetDesc:"마진율로 계산한 손익분기 ROAS와 권장 목표 ROAS예요. 상품마다 마진율이 다르면 표에서 바로 고칠 수 있어요.",
+      thMargin:"마진율",
       thNowRoas:"현재 ROAS",
       thBe:"손익분기",
       thTarget:"목표",
@@ -391,7 +394,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     }
   };
 
-  var state = { lang:"zh", target:300, vat:false, marginPct:0, calc:{price:"",cost:"",fee:"10.8",etc:"",coupon:""} };
+  var state = { lang:"zh", target:300, vat:false, marginPct:0, productMargins:{}, calc:{price:"",cost:"",fee:"10.8",etc:"",coupon:""} };
   var DATA = null;        // {snap, source:'sample'|'me', filename}
   var SAMPLE_SNAP = null; // built once from window.SAMPLE_ROWS
 
@@ -411,6 +414,13 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       if (!raw) return;
       var j = JSON.parse(raw);
       if (j && isFinite(Number(j.marginPct))) state.marginPct = Math.max(0, Math.min(99, Number(j.marginPct)));
+      if (j && j.productMargins && typeof j.productMargins === 'object'){
+        state.productMargins = {};
+        for (var pn in j.productMargins){
+          var pv = Number(j.productMargins[pn]);
+          if (isFinite(pv) && pv > 0) state.productMargins[pn] = Math.min(99, pv);
+        }
+      }
       if (j && j.calc){
         var d = {price:"",cost:"",fee:"10.8",etc:"",coupon:""};
         for (var k in d){ if (j.calc[k] !== undefined && j.calc[k] !== null) d[k] = String(j.calc[k]); }
@@ -419,7 +429,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     } catch(e){}
   }
   function saveMarginState(){
-    try { localStorage.setItem('ca_margin_v1', JSON.stringify({marginPct: state.marginPct, calc: state.calc})); } catch(e){}
+    try { localStorage.setItem('ca_margin_v1', JSON.stringify({marginPct: state.marginPct, productMargins: state.productMargins, calc: state.calc})); } catch(e){}
   }
 
   function norm(s){ return String(s==null?'':s).replace(/\s+/g,'').replace(/（/g,'(').replace(/）/g,')').toLowerCase(); }
@@ -582,9 +592,12 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function effRoasOf(o){ return (state.vat && o.cost) ? (o.sales14||0)/(o.cost*1.1)*100 : (o.roas||0); }
   function effRoas(k){ return effRoasOf(k); }
   function adCostOf(o){ return state.vat ? (o.cost||0)*1.1 : (o.cost||0); }
-  function estProfit(o){ return state.marginPct > 0 ? (o.sales14||0)*(state.marginPct/100) - adCostOf(o) : 0; }
+  function estProfit(o, m){ if (m === undefined) m = marginForProduct(o); return m > 0 ? (o.sales14||0)*(m/100) - adCostOf(o) : 0; }
   function beRoasValue(){ return state.marginPct > 0 ? 10000/state.marginPct : 0; }
   function recRoasValue(){ var b = beRoasValue(); return b > 0 ? Math.ceil(b*1.2/10)*10 : 0; }
+  function marginForProduct(p){ var m = state.productMargins && state.productMargins[p.name]; return (m !== undefined && m !== null && isFinite(Number(m)) && Number(m) > 0) ? Number(m) : state.marginPct; }
+  function beForMargin(m){ return m > 0 ? 10000/m : 0; }
+  function recForMargin(m){ var b = beForMargin(m); return b > 0 ? Math.ceil(b*1.2/10)*10 : 0; }
   function aimRoasValue(){ return Math.max(state.target, beRoasValue()); }
   function signedWon(n){ n = Math.round(n||0); return (n < 0 ? '-' : '') + '₩' + NF.format(Math.abs(n)); }
 
@@ -676,7 +689,12 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
 
     var lossProducts = [];
     if (be > 0){
-      prods.forEach(function(p){ if (p && p.cost > 0 && effRoasOf(p) < be) lossProducts.push(p); });
+      prods.forEach(function(p){
+        if (p && p.cost > 0){
+          var pm = marginForProduct(p);
+          if (pm > 0 && effRoasOf(p) < beForMargin(pm)) lossProducts.push(p);
+        }
+      });
       lossProducts.sort(function(a,b){ return estProfit(a) - estProfit(b); });
     }
 
@@ -878,15 +896,20 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         prodHTML = '<section class="card"><h2>' + esc(l.roasSetTitle) + '</h2>' +
           '<p class="desc">' + esc(l.roasSetDesc) + '</p>' +
           '<div class="tblwrap"><table class="t"><thead><tr>' +
-          '<th>' + esc(l.thProduct) + '</th><th class="num">' + esc(l.thNowRoas) + '</th><th class="num">' + esc(l.thBe) + '</th><th class="num">' + esc(l.thTarget) + '</th><th class="num">' + esc(l.thProfit) + '</th><th>' + esc(l.thStatus) + '</th>' +
+          '<th>' + esc(l.thProduct) + '</th><th class="num">' + esc(l.thMargin) + '</th><th class="num">' + esc(l.thNowRoas) + '</th><th class="num">' + esc(l.thBe) + '</th><th class="num">' + esc(l.thTarget) + '</th><th class="num">' + esc(l.thProfit) + '</th><th>' + esc(l.thStatus) + '</th>' +
           '</tr></thead><tbody>' +
           ptop.map(function(p){
+            var pm = marginForProduct(p);
+            var beP = beForMargin(pm);
+            var recP = recForMargin(pm);
             var cur = effRoasOf(p);
-            var prof = estProfit(p);
-            var stKey = cur < beRoas ? 'stLoss' : (cur >= recRoas ? 'stRaise' : 'stOk');
-            var cl = cur < beRoas ? 'red' : (cur >= recRoas ? 'good' : '');
-            return '<tr><td class="prod">' + esc(p.name) + '</td><td class="num ' + cl + '">' + pct(cur) + '</td>' +
-              '<td class="num">' + pct(beRoas) + '</td><td class="num">' + pct(recRoas) + '</td>' +
+            var prof = estProfit(p, pm);
+            var stKey = cur < beP ? 'stLoss' : (cur >= recP ? 'stRaise' : 'stOk');
+            var cl = cur < beP ? 'red' : (cur >= recP ? 'good' : '');
+            return '<tr><td class="prod">' + esc(p.name) + '</td>' +
+              '<td class="num"><input class="pmin" data-pn="' + esc(p.name) + '" type="number" min="0" max="99" step="0.1" value="' + esc(pm) + '"></td>' +
+              '<td class="num ' + cl + '">' + pct(cur) + '</td>' +
+              '<td class="num">' + pct(beP) + '</td><td class="num">' + pct(recP) + '</td>' +
               '<td class="num ' + (prof < 0 ? 'red' : 'good') + '">' + signedWon(prof) + '</td>' +
               '<td>' + esc(l[stKey]) + '</td></tr>';
           }).join('') + '</tbody></table></div>' +
@@ -1063,6 +1086,18 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       deleteMine();
       showSample();
       return;
+    }
+  });
+
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-pn') !== null){
+      var name = t.getAttribute('data-pn');
+      var v = parseFloat(t.value);
+      if (isFinite(v) && v > 0) state.productMargins[name] = Math.min(99, v);
+      else delete state.productMargins[name];
+      saveMarginState();
+      renderDyn();
     }
   });
 

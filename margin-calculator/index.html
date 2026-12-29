@@ -857,25 +857,28 @@
 
   document.addEventListener('click', function(e){
     var t = e.target;
-    if (!t || !t.getAttribute) return;
-    var tab = t.getAttribute('data-tab');
-    if (tab){ switchTab(tab); return; }
-    var lang = t.getAttribute('data-lang');
-    if (lang){ state.lang = lang; save(); renderAll(); return; }
-    if (t.id === 'btnPrint'){ window.print(); return; }
-    if (t.id === 'btnReset'){
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return;
+    var tabEl = t.closest('[data-tab]');
+    if (tabEl){ switchTab(tabEl.getAttribute('data-tab')); return; }
+    var langEl = t.closest('[data-lang]');
+    if (langEl){ state.lang = langEl.getAttribute('data-lang'); save(); renderAll(); return; }
+    var btn = t.closest('button');
+    if (!btn) return;
+    if (btn.id === 'btnPrint'){ window.print(); return; }
+    if (btn.id === 'btnReset'){
       if (!window.confirm(L().resetConfirm)) return;
       var keepLang = state.lang, keepTab = state.tab;
       state = clone(DEFAULT_STATE);
       state.lang = keepLang; state.tab = keepTab;
       save(); renderAll(); return;
     }
-    if (t.id === 's1Add' || t.id === 's1AddBottom'){ addS1Row(); return; }
-    if (t.id === 'roasAdd' || t.id === 'roasAddBottom'){ addRoasRow(); return; }
-    if (t.id === 'priceAdd'){ addPriceRow(); return; }
-    var del = t.getAttribute('data-del');
+    if (btn.id === 's1Add' || btn.id === 's1AddBottom'){ addS1Row(); return; }
+    if (btn.id === 'roasAdd' || btn.id === 'roasAddBottom'){ addRoasRow(); return; }
+    if (btn.id === 'priceAdd'){ addPriceRow(); return; }
+    var del = btn.getAttribute('data-del');
     if (del){
-      var id = Number(t.getAttribute('data-id'));
+      var id = Number(btn.getAttribute('data-id'));
       if (del === 's1'){
         if (state.s1.length <= 1){ state.s1[0] = { id: state.s1[0].id, name: '', cost: '', price: '', rocket: 4200, units: '', ad: '', returnRate: 10, pickup: 1720, restock: 1000 }; }
         else state.s1 = state.s1.filter(function(x){ return x.id !== id; });
@@ -891,8 +894,8 @@
       }
       return;
     }
-    if (t.id === 's1Csv'){ exportS1Csv(); return; }
-    if (t.id === 'roasCsv'){ exportRoasCsv(); return; }
+    if (btn.id === 's1Csv'){ exportS1Csv(); return; }
+    if (btn.id === 'roasCsv'){ exportRoasCsv(); return; }
   });
 
   document.addEventListener('input', function(e){

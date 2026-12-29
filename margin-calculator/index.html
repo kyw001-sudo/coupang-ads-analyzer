@@ -108,6 +108,7 @@
   .rowdel:hover{background:var(--red-soft);color:var(--red)}
   .addrow{width:100%;border:1px dashed #b9c6da;background:#fbfcfe;color:#3d5173;border-radius:12px;padding:10px;font-weight:800;font-size:12.5px;margin-top:10px}
   .addrow:hover{border-color:var(--blue);color:var(--blue);background:#f4f9ff}
+  .scroll-hint{font-size:11.5px;color:var(--muted);margin:0 2px 8px;font-weight:600}
   .notes{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fafbfe;padding:0 14px}
   .notes summary{cursor:pointer;font-weight:800;font-size:12.5px;padding:11px 0;color:#33435d}
   .notes ul{margin:0 0 12px;padding-left:18px;color:#4e5d75;font-size:12px;line-height:1.65}
@@ -135,6 +136,7 @@
     .topbar{padding:11px 0}
     .tabs{gap:6px}
     .tab{padding:9px 12px;font-size:12px}
+    table.calc td input{font-size:16px}
   }
   @media print{
     body{background:#fff}
@@ -191,6 +193,7 @@
         <button class="btn primary" id="s1Add" type="button" data-i18n="addRow">＋ 행 추가</button>
       </div>
       <div class="summary" id="s1Summary"></div>
+      <div class="scroll-hint" data-i18n="scrollHint">↔ 표를 옆으로 밀면 전체 열이 보여요</div>
       <div class="table-wrap" id="s1Table"></div>
       <button class="addrow" id="s1AddBottom" type="button" data-i18n="addRow">＋ 행 추가</button>
       <details class="notes" open>
@@ -214,6 +217,7 @@
           <span class="ratebox"><span data-i18n="chCoupang">쿠팡</span><input id="rateCoupang" type="number" min="0" max="100" step="0.1" value="11">%</span>
         </div>
       </div>
+      <div class="scroll-hint" data-i18n="scrollHint">↔ 표를 옆으로 밀면 전체 열이 보여요</div>
       <div class="table-wrap" id="channelTable"></div>
       <details class="notes">
         <summary data-i18n="notesTitle">계산식·주의사항 보기</summary>
@@ -233,6 +237,7 @@
         </div>
       </div>
       <div class="summary" id="roasSummary"></div>
+      <div class="scroll-hint" data-i18n="scrollHint">↔ 표를 옆으로 밀면 전체 열이 보여요</div>
       <div class="table-wrap" id="roasTable"></div>
       <button class="addrow" id="roasAddBottom" type="button" data-i18n="addRow">＋ 행 추가</button>
       <details class="notes">
@@ -282,6 +287,7 @@
       feeLabel: '마켓 수수료율',
       feeHint: '원본 기본값 11% · 카테고리 수수료에 맞게 바꾸세요',
       notesTitle: '계산식·주의사항 보기',
+      scrollHint: '↔ 표를 옆으로 밀면 전체 열이 보여요',
       s1Title: '2025 마진계산기',
       s1Tag: '원본 수식 그대로',
       s1Desc: '옵션명·원가·최종 판매가·로켓수수료·광고비·반품률을 넣으면 최대원가, 마진, 마진율, END ROAS, 총 순익까지 바로 계산됩니다.',
@@ -342,6 +348,7 @@
       feeLabel: '平台佣金率',
       feeHint: '原表默认 11% · 请按自己类目的实际费率修改',
       notesTitle: '查看公式与注意事项',
+      scrollHint: '↔ 左右滑动表格可查看全部列',
       s1Title: '2025 利润计算器',
       s1Tag: '沿用原表公式',
       s1Desc: '输入选项名、成本、最终售价、火箭仓费用、广告费和退货率，自动算出最高成本、毛利、毛利率、保本 ROAS 和总净利润。',

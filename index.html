@@ -759,6 +759,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var beRoas = beRoasValue();
     var recRoas = recRoasValue();
     var aim = aimRoasValue();
+    var aimN = Math.round(aim*10)/10;
     var curRoas = effRoasOf(S);
     var roasClass = curRoas >= aim ? ' good' : ' bad';
     var onlineRoas = S.cost ? S.sales14/(S.cost*1.1)*100 : 0;
@@ -777,7 +778,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       + '</section>';
 
     var ins = [];
-    ins.push(l.insRoas(pct(curRoas), aim, curRoas >= aim));
+    ins.push(l.insRoas(pct(curRoas), aimN, curRoas >= aim));
     if (A.waste.length) ins.push(l.insWaste(A.waste.length, won(wasteCost), pct(wasteShare)));
     if (A.golden.length) ins.push(l.insGold(A.golden.length, A.golden[0].name, pct(effRoas(A.golden[0]))));
     var insHTML = '<section class="card"><h2>' + esc(l.insightTitle) + '</h2><ul class="ins">' +
@@ -838,7 +839,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (A.golden.length){
       var gtop = A.golden.slice(0, 10);
       goldHTML = '<section class="card"><h2>' + esc(l.goldTitle) + '</h2>' +
-        '<p class="desc">' + esc(l.goldDesc(aim)) + '</p>' +
+        '<p class="desc">' + esc(l.goldDesc(aimN)) + '</p>' +
         '<div class="tblwrap"><table class="t"><thead><tr>' +
         '<th>' + esc(l.thKeyword) + '</th><th class="num">' + esc(l.thCost) + '</th><th class="num">' + esc(l.thSales) + '</th><th class="num">' + esc(l.thRoas) + '</th><th class="num">' + esc(l.thOrders) + '</th>' +
         '</tr></thead><tbody>' +
@@ -849,14 +850,14 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         (A.golden.length > gtop.length ? '<p class="more">' + esc(l.more(A.golden.length - gtop.length)) + '</p>' : '') +
         '</section>';
     } else {
-      goldHTML = '<section class="card"><h2>' + esc(l.goldTitle) + '</h2><p class="desc">' + esc(l.goldEmpty(aim)) + '</p></section>';
+      goldHTML = '<section class="card"><h2>' + esc(l.goldTitle) + '</h2><p class="desc">' + esc(l.goldEmpty(aimN)) + '</p></section>';
     }
 
     var lowHTML = '';
     if (A.low.length){
       var ltop = A.low.slice(0, 10);
       lowHTML = '<section class="card"><h2>' + esc(l.lowTitle) + '</h2>' +
-        '<p class="desc">' + esc(l.lowDesc(aim)) + '</p>' +
+        '<p class="desc">' + esc(l.lowDesc(aimN)) + '</p>' +
         '<div class="tblwrap"><table class="t"><thead><tr>' +
         '<th>' + esc(l.thKeyword) + '</th><th class="num">' + esc(l.thCost) + '</th><th class="num">' + esc(l.thSales) + '</th><th class="num">' + esc(l.thRoas) + '</th><th class="num">' + esc(l.thOrders) + '</th>' +
         '</tr></thead><tbody>' +

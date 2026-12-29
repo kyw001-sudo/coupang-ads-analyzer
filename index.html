@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>酷澎广告分析器 · 쿠팡 광고 분석기</title>
-<meta name="description" content="上传酷澎(쿠팡)广告报告 Excel，3 秒找出 0 单烧钱关键词、黄金关键词和 ROAS。中文/한국어，文件只在你的浏览器里解析、不上传。">
+<meta name="description" content="上传酷澎(쿠팡)广告报告 Excel，3 秒找出 0 广告订单烧钱关键词、黄金关键词和 ROAS。中文/한국어，文件只在你的浏览器里解析、不上传。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="酷澎广告分析器">
 <meta property="og:title" content="酷澎广告分析器 — 3 秒看穿广告费花在哪">
-<meta property="og:description" content="上传酷澎广告报告 Excel，自动找出 0 单烧钱关键词、黄金关键词和 ROAS。数据不上传，中文/한국어。">
+<meta property="og:description" content="上传酷澎广告报告 Excel，自动找出 0 广告订单烧钱关键词、黄金关键词和 ROAS。数据不上传，中文/한국어。">
 <meta property="og:url" content="https://kyw001-sudo.github.io/coupang-ads-analyzer/">
 <meta property="og:image" content="https://kyw001-sudo.github.io/coupang-ads-analyzer/og.png">
 <meta property="og:image:width" content="1200">
@@ -65,6 +65,7 @@
   .drop.drag{outline:2px dashed var(--accent);outline-offset:-6px}
 
   .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:12px;margin:2px 4px 10px}
+  .ordnote{margin:-2px 4px 12px;line-height:1.5}
   .badge{display:inline-block;background:var(--chip);color:var(--ink);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600}
   .badge.sample{background:var(--warn-soft);color:var(--warn)}
   .badge.mine{background:var(--good-soft);color:var(--good)}
@@ -248,28 +249,30 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       myReport:"我的报告",
       period:"期间", rowCount:"行", kwCount:"个关键词",
       kCost:"广告费", kSales:"广告销售额 (14日)", kRoas:"ROAS", kImp:"曝光数", kClick:"点击数",
-      kOrder:"订单数 (14日)", kCpa:"CPA 每单成本", kWaste:"0 单关键词花费",
+      kOrder:"广告订单数 (14日)", kCpa:"CPA (每广告订单成本)", kWaste:"0 广告订单关键词花费",
       kCostSub:"含 VAT", kSalesSub:"14日归因", kRoasSub:"含 VAT",
-      kImpSub:"CTR", kClickSub:"CPC", kOrderSub:"CVR", kCpaSub:"广告费 ÷ 订单数", kWasteSub:"占广告费",
+      kImpSub:"CTR", kClickSub:"CPC", kOrderSub:"CVR", kCpaSub:"广告费 ÷ 广告订单数", kWasteSub:"占广告费",
+      orderNote:"「广告订单」= 顾客点击广告后 14 天内产生的订单（含直接 + 间接），不是店铺全部订单。",
       insightTitle:"一眼结论",
-      wasteTitle:"烧钱不出单的关键词",
-      wasteDesc: function(n,c){ return n + " 个关键词花了 " + c + "，一单都没出。建议加进「排除关键词」。"; },
+      wasteTitle:"花广告费却 0 广告订单的关键词",
+      wasteDesc: function(n,c){ return n + " 个关键词花了 " + c + "，14 天内一笔广告订单都没有。建议加进「排除关键词」。"; },
+      wasteEmpty:"没有 14 天内广告订单为 0 的关键词。",
       goldTitle:"黄金关键词",
       goldDesc: function(t){ return "ROAS ≥ " + t + "% 的关键词。建议单独开手动广告守住它们。"; },
       goldEmpty: function(t){ return "没有 ROAS 达到 " + t + "% 的关键词。"; },
       lowTitle:"低效关键词",
-      lowDesc: function(t){ return "有订单，但 ROAS 低于目标 " + t + "%。降低出价或改详情页。"; },
+      lowDesc: function(t){ return "有广告订单，但 ROAS 低于目标 " + t + "%。降低出价或改详情页。"; },
       lowEmpty:"没有低效关键词。",
       prodTitle:"商品排行", campTitle:"广告活动排行", placeTitle:"搜索区域 vs 非搜索区域",
       trendTitle:"每日趋势", trendCost:"广告费", trendSales:"广告销售额",
       thKeyword:"关键词", thCampaign:"活动", thCost:"广告费", thClicks:"点击", thCtr:"点击率",
-      thOrders:"订单", thSales:"销售额", thRoas:"ROAS", thProduct:"商品", thType:"类型", thShare:"广告费占比",
+      thOrders:"广告订单", thSales:"销售额", thRoas:"ROAS", thProduct:"商品", thType:"类型", thShare:"广告费占比",
       setTitle:"设置", targetLabel:"目标 ROAS (%)",
       targetHelp:"ROAS 低于这个值的关键词会被归为低效。",
       vatLabel:"广告费按含 VAT（×1.1）对比",
       dlCsv:"下载排除关键词清单 (CSV)",
       clearData:"删除我的报告（回到示例数据）",
-      foot:"根据上传的广告报告自动分析，仅供参考。ROAS = 14日广告销售额 ÷ 广告费。",
+      foot:"根据上传的广告报告自动分析，仅供参考。ROAS = 14日广告销售额 ÷ 广告费。文中「订单」均指广告点击后 14 天内产生的广告订单（直接 + 间接）。",
       sampleHint:"现在显示的是示例数据（虚构）。上传你自己的报告就会替换掉。",
       searchArea:"搜索区域", nonSearchArea:"非搜索区域",
       loading:"正在读取…",
@@ -277,7 +280,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       errRead:"文件读不出来。请确认是广告中心下载的 .xlsx 报告。",
       errSave:"已分析，但没能保存到浏览器里（可能是无痕模式或存储空间不足）。",
       insRoas: function(r,t,ok){ return "整体 ROAS " + r + "，" + (ok ? "达标" : "低于目标") + "（目标 " + t + "%）。"; },
-      insWaste: function(n,c,s){ return "有 " + n + " 个关键词 0 单，共花了 " + c + "（占广告费 " + s + "）。"; },
+      insWaste: function(n,c,s){ return "有 " + n + " 个关键词 14 天内广告订单为 0，共花了 " + c + "（占广告费 " + s + "）。"; },
       insGold: function(n,k,r){ return "黄金关键词 " + n + " 个 — 最高「" + k + "」ROAS " + r + "。"; },
       marginLabel:"毛利率 (%)",
       marginHelp:"毛利 = 售价 − 成本 − 手续费 − 运费等（广告费之前）。填上就能算 保本 ROAS 和预计利润。",
@@ -297,7 +300,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       actionTitle:"🤖 自动广告设置建议",
       actionDesc:"根据毛利率，按优先级找出该收手、该加码的商品和关键词。",
       actLoss:function(n,amt){ return "亏损商品 " + n + " 个 · 预计利润 " + amt + " → 减少预算或调低出价"; },
-      actZero:function(n,amt){ return "0 单关键词 " + n + " 个 · 花费 " + amt + " → 加进排除关键词"; },
+      actZero:function(n,amt){ return "广告订单 0 的关键词 " + n + " 个 · 花费 " + amt + " → 加进排除关键词"; },
       actLow:function(n,amt){ return "低效关键词 " + n + " 个 · 花费 " + amt + " → 降低出价或改详情页"; },
       actRaise:function(n,amt){ return "加码候选 " + n + " 个 · 花费 " + amt + " → 提高预算/出价"; },
       actNone:"没有需要马上调整的商品。",
@@ -325,28 +328,30 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       myReport:"내 보고서",
       period:"기간", rowCount:"행", kwCount:"개 키워드",
       kCost:"광고비", kSales:"광고 매출 (14일)", kRoas:"ROAS", kImp:"노출수", kClick:"클릭수",
-      kOrder:"주문수 (14일)", kCpa:"CPA (주문당 비용)", kWaste:"0주문 키워드 광고비",
+      kOrder:"광고 주문수 (14일)", kCpa:"CPA (광고 주문당 비용)", kWaste:"광고 주문 0건 키워드 광고비",
       kCostSub:"VAT 포함", kSalesSub:"14일 기준", kRoasSub:"VAT 포함",
-      kImpSub:"CTR", kClickSub:"CPC", kOrderSub:"CVR", kCpaSub:"광고비 ÷ 주문수", kWasteSub:"광고비의",
+      kImpSub:"CTR", kClickSub:"CPC", kOrderSub:"CVR", kCpaSub:"광고비 ÷ 광고 주문수", kWasteSub:"광고비의",
+      orderNote:"「광고 주문」은 고객이 광고를 클릭한 뒤 14일 안에 한 주문(직접 + 간접)이에요. 쿠팡 전체 주문이 아니에요.",
       insightTitle:"한눈에 결론",
-      wasteTitle:"돈만 쓰고 0주문인 키워드",
-      wasteDesc: function(n,c){ return n + "개 키워드가 " + c + "을 쓰고 주문 0건이에요. '제외 키워드'에 넣을 만해요."; },
+      wasteTitle:"광고비만 쓰고 광고 주문 0건인 키워드",
+      wasteDesc: function(n,c){ return n + "개 키워드가 " + c + "을 쓰고 14일 안에 광고 주문이 0건이에요. '제외 키워드'에 넣을 만해요."; },
+      wasteEmpty:"14일 안에 광고 주문이 0건인 키워드가 없어요.",
       goldTitle:"황금 키워드",
       goldDesc: function(t){ return "ROAS가 목표 " + t + "% 이상인 키워드예요. 수동 광고로 따로 빼서 지켜 주세요."; },
       goldEmpty: function(t){ return "ROAS가 목표 " + t + "% 이상인 키워드가 없어요."; },
       lowTitle:"저효율 키워드",
-      lowDesc: function(t){ return "주문은 있지만 ROAS가 목표 " + t + "%보다 낮아요. 입찰가를 낮추거나 상세페이지를 점검하세요."; },
+      lowDesc: function(t){ return "광고 주문은 있지만 ROAS가 목표 " + t + "%보다 낮아요. 입찰가를 낮추거나 상세페이지를 점검하세요."; },
       lowEmpty:"저효율 키워드가 없어요.",
       prodTitle:"상품별 성과", campTitle:"캠페인별 성과", placeTitle:"검색 영역 vs 비검색 영역",
       trendTitle:"일별 추이", trendCost:"광고비", trendSales:"광고 매출",
       thKeyword:"키워드", thCampaign:"캠페인", thCost:"광고비", thClicks:"클릭", thCtr:"클릭률",
-      thOrders:"주문", thSales:"매출", thRoas:"ROAS", thProduct:"상품", thType:"유형", thShare:"광고비 비중",
+      thOrders:"광고 주문", thSales:"매출", thRoas:"ROAS", thProduct:"상품", thType:"유형", thShare:"광고비 비중",
       setTitle:"설정", targetLabel:"목표 ROAS (%)",
       targetHelp:"이 값보다 낮은 키워드는 저효율로 분류돼요.",
       vatLabel:"광고비를 VAT 포함(×1.1)으로 비교",
       dlCsv:"제외 키워드 목록 CSV 받기",
       clearData:"내 보고서 삭제 (샘플로 돌아가기)",
-      foot:"업로드한 광고 보고서를 자동 분석한 참고용 결과예요. ROAS = 14일 광고 매출 ÷ 광고비.",
+      foot:"업로드한 광고 보고서를 자동 분석한 참고용 결과예요. ROAS = 14일 광고 매출 ÷ 광고비. 여기서 「주문」은 모두 광고 클릭 후 14일 안에 생긴 광고 주문(직접 + 간접)이에요.",
       sampleHint:"지금은 샘플 데이터(가상)를 보고 있어요. 내 보고서를 올리면 바로 바뀝니다.",
       searchArea:"검색 영역", nonSearchArea:"비검색 영역",
       loading:"읽는 중…",
@@ -354,7 +359,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       errRead:"파일을 읽지 못했어요. 광고센터에서 받은 .xlsx 파일인지 확인해 주세요.",
       errSave:"분석은 됐지만 브라우저에 저장하지 못했어요(시크릿 모드일 수 있어요).",
       insRoas: function(r,t,ok){ return "전체 ROAS " + r + " — 목표 " + t + "% " + (ok ? "충족" : "미달") + "."; },
-      insWaste: function(n,c,s){ return "0주문 키워드 " + n + "개가 " + c + "을 썼어요 (광고비의 " + s + ")."; },
+      insWaste: function(n,c,s){ return "14일 안에 광고 주문이 0건인 키워드 " + n + "개가 " + c + "을 썼어요 (광고비의 " + s + ")."; },
       insGold: function(n,k,r){ return "황금 키워드 " + n + "개 — 최고는 「" + k + "」 ROAS " + r + "."; },
       marginLabel:"마진율 (%)",
       marginHelp:"마진 = 판매가 − 원가 − 수수료 − 배송비 등(광고비 들어가기 전). 넣으면 손익분기 ROAS와 예상 순익이 계산돼요.",
@@ -374,7 +379,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       actionTitle:"🤖 자동 광고 세팅 추천",
       actionDesc:"마진율을 기준으로 '줄일 것'과 '키울 것'을 우선순위대로 골랐어요.",
       actLoss:function(n,amt){ return "적자 상품 " + n + "개 · 예상 순익 " + amt + " → 광고 축소·입찰가 인하"; },
-      actZero:function(n,amt){ return "전환 0 키워드 " + n + "개 · 광고비 " + amt + " → 제외 키워드에 등록"; },
+      actZero:function(n,amt){ return "광고 주문 0건 키워드 " + n + "개 · 광고비 " + amt + " → 제외 키워드에 등록"; },
       actLow:function(n,amt){ return "저효율 키워드 " + n + "개 · 광고비 " + amt + " → 입찰가 인하·상세페이지 점검"; },
       actRaise:function(n,amt){ return "증액 후보 " + n + "개 · 광고비 " + amt + " → 예산·입찰가 늘리기"; },
       actNone:"바로 조정할 상품이 없어요.",
@@ -793,7 +798,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       + kpiTile(l.kOrder, int(S.orders14), esc(l.kOrderSub) + ' ' + pct(S.cvr), null)
       + kpiTile(l.kCpa, won(S.cpa), esc(l.kCpaSub), null)
       + kpiTile(l.kWaste, won(wasteCost), esc(l.kWasteSub) + ' ' + pct(wasteShare), {tile:'alert'})
-      + '</section>';
+      + '</section>'
+      + '<p class="hint ordnote">' + esc(l.orderNote) + '</p>';
 
     var ins = [];
     ins.push(l.insRoas(pct(curRoas), aimN, curRoas >= aim));
@@ -850,7 +856,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         (A.waste.length > top.length ? '<p class="more">' + esc(l.more(A.waste.length - top.length)) + '</p>' : '') +
         '<button class="btn dlbtn" id="dlCsv" type="button">' + esc(l.dlCsv) + '</button></section>';
     } else {
-      wasteHTML = '<section class="card"><h2>' + esc(l.wasteTitle) + '</h2><p class="desc">0 주문 키워드가 없어요.</p></section>';
+      wasteHTML = '<section class="card"><h2>' + esc(l.wasteTitle) + '</h2><p class="desc">' + esc(l.wasteEmpty) + '</p></section>';
     }
 
     var goldHTML = '';

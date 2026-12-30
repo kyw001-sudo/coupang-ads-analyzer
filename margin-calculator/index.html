@@ -894,7 +894,7 @@
     out.push(lrow(l.qRowNet, fmtWon(q.netSales), '', '', 'sub'));
     out.push(lrow(l.qRowFee, fmtWon(-q.fee), '', '#4b7bec', ''));
     out.push(lrow(l.qRowFulfill, fmtWon(-q.fulfill), '', '#8e7cc3', ''));
-    var adLabel = q.roas > 0 ? tpl(l.qRowAd, '', '', q.roas).replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
+    var adLabel = q.roas > 0 ? l.qRowAd.replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
     out.push(lrow(adLabel, fmtWon(-q.ad), '', '#e67e22', ''));
     out.push(lrow(l.qRowReturn, fmtWon(-q.retCost), '', '#d35400', ''));
     out.push(lrow(l.qRowCost + ' (' + fmtRmb(q.landedRmb) + ')', fmtWon(-q.landed), '', '#16a085', ''));
@@ -978,12 +978,13 @@
     var l = L(), q = calcQuick();
     if (!q){ toast(l.qNoPrice); return; }
     var zh = state.lang === 'zh';
+    var adLabel = q.roas > 0 ? l.qRowAd.replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
     var rows = [
       [zh ? '项目' : '항목', zh ? '数值' : '값'],
       [l.qPriceL, q.P], [zh ? '采购价 (RMB)' : '매입가 (RMB)', q.costRmb], [zh ? '头程 (RMB)' : '운송비 (RMB)', q.freightRmb],
       [zh ? '汇率' : '환율', q.rate], [zh ? '类目佣金率 (不含VAT)' : '수수료율 (VAT 별도)', q.feeRate + '%'],
       [zh ? '履约方式' : '배송 방식', state.quick.fulfill === 'seller' ? l.qSeller : l.qRocket], [l.qRowFulfill, Math.round(q.fulfill)],
-      [zh ? '广告 ROAS' : '광고 ROAS', q.roas + '%'], [l.qRowFee, Math.round(q.fee)], [l.qRowAd, Math.round(q.ad)],
+      [zh ? '广告 ROAS' : '광고 ROAS', q.roas + '%'], [l.qRowFee, Math.round(q.fee)], [adLabel, Math.round(q.ad)],
       [l.qRowReturn, Math.round(q.retCost)], [l.qRowCost + ' (RMB)', q.landedRmb], [l.qRowCost, Math.round(q.landed)],
       [l.qProfitL, Math.round(q.profit)], [zh ? '单件净利 (RMB)' : '개당 순익 (RMB)', Math.round(q.profit / q.rate * 100) / 100],
       [l.qNetMarginL, fmtPct(q.netMargin / 100, 1)], [l.qBeL, q.beRoas === null ? '' : fmtPct(q.beRoas / 100, 0)],
@@ -1379,7 +1380,7 @@
     var t = e.target;
     if (!t || !t.getAttribute) return;
     var qField = t.getAttribute('data-q');
-    if (qField){ state.quick[qField] = t.value; save(); updateQuick(); return; }
+    if (qField){ state.quick[qField] = t.value; save(); if (qField === 'feeRate') syncQuickCategory(); updateQuick(); return; }
     if (t.id === 'qFulfillFee'){
       var isRocket = state.quick.fulfill !== 'seller';
       state.quick[isRocket ? 'rocketFee' : 'shipFee'] = t.value; save(); updateQuick(); return;

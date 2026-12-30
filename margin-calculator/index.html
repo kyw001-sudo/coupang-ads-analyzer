@@ -438,7 +438,8 @@
     <p class="modal-note" id="copyModalHint"></p>
     <textarea id="copyModalText" readonly spellcheck="false"></textarea>
     <div class="modal-actions">
-      <button class="btn" id="copyModalClose" type="button"></button>
+      <button class="btn" id="copyModalSelect" type="button"></button>
+      <button class="btn primary" id="copyModalClose" type="button"></button>
     </div>
   </div>
 </div>
@@ -488,7 +489,7 @@
       qGoalCannot: '현재 수수료·광고·목표 구조로는 판매가를 올려도 목표 순익률에 닿지 않아요.',
       qGoalMax: '목표 {t}% 기준, 현재 판매가에서 쓸 수 있는 최대 매입가(운송비 포함)예요.',
       qGoalMaxNow: '현재 매입가 {c}¥보다 {d}¥ 낮아야 목표를 지켜요.', qGoalMaxOk: '현재 매입가로도 목표를 지킬 수 있어요.',
-      copyTitle: '복사할 텍스트', copyHint: '아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.', close: '닫기',
+      copyTitle: '복사할 텍스트', copyHint: '아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.', close: '닫기', selectAll: '전체 선택',
       qRowPrice: '포함 판매가', qRowVat: 'VAT (10%)', qRowNet: '순매출 (VAT 제외)', qRowFee: '플랫폼 수수료 (VAT 포함)', qRowFulfill: '배송·처리비', qRowAd: '광고비 (VAT 포함, ROAS {r}%)', qRowReturn: '반품 예상 손실', qRowCost: '매입가 + 운송비', qRowTotal: '개당 순익',
       qRoasOff: '광고 없음', qCopyTitle: '[Kpang Coupang 순익 계산]',
       reset: '샘플로 되돌리기',
@@ -587,7 +588,7 @@
       qGoalCannot: '按当前佣金、广告和目标结构，售价再高也达不到目标净利率。',
       qGoalMax: '按目标 {t}% 算，当前售价下能承受的最高采购价（含头程）。',
       qGoalMaxNow: '当前采购价 ¥{c}，要再低 ¥{d} 才能守住目标。', qGoalMaxOk: '当前采购价可以守住目标。',
-      copyTitle: '可复制的文本', copyHint: '长按下面文本框，全选后点「拷贝」即可。', close: '关闭',
+      copyTitle: '可复制的文本', copyHint: '长按下面文本框，全选后点「拷贝」即可。', close: '关闭', selectAll: '全选',
       qRowPrice: '含税售价', qRowVat: 'VAT（10%）', qRowNet: '净销售额（不含 VAT）', qRowFee: '平台佣金（含 10% VAT）', qRowFulfill: '履约 / 配送费', qRowAd: '广告费（含 VAT，ROAS {r}%）', qRowReturn: '退货预计损失', qRowCost: '采购 + 头程成本', qRowTotal: '单件净利',
       qRoasOff: '不投广告', qCopyTitle: '【Kpang Coupang 净利测算】',
       reset: '恢复示例',
@@ -974,20 +975,21 @@
     lines.push(state.lang === 'zh' ? '实际结算以 Coupang Wing 为准。' : '실제 정산은 Coupang Wing 기준입니다.');
     return lines.join('\n');
   }
-  function showCopyModal(text){
+  function showCopyModal(text, okMsg){
     var l = L();
     $('copyModalTitle').textContent = l.copyTitle;
     $('copyModalHint').textContent = l.copyHint;
+    $('copyModalSelect').textContent = l.selectAll;
     $('copyModalClose').textContent = l.close;
-    $('copyModalText').value = text;
+    var ta = $('copyModalText'); ta.value = text;
     $('copyModal').hidden = false;
+    try {
+      ta.focus(); ta.select();
+      if (document.execCommand && document.execCommand('copy')) toast(okMsg);
+    } catch(e){}
   }
-  function copyText(text, okMsg, failMsg){
-    function done(){ toast(okMsg); }
-    function fail(){ showCopyModal(text); }
-    if (text === '') return;
-    if (navigator.clipboard && navigator.clipboard.writeText){ try { navigator.clipboard.writeText(text).then(done, fail); } catch(e){ fail(); } }
-    else fail();
+  function copyText(text, okMsg){
+    if (text) showCopyModal(text, okMsg);
   }
   function exportQuickCsv(){
     var l = L(), q = calcQuick();
@@ -1384,6 +1386,7 @@
   $('resetModal').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
   $('copyModal').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
   $('copyModalClose').addEventListener('click', function(){ $('copyModal').hidden = true; });
+  $('copyModalSelect').addEventListener('click', function(){ var ta = $('copyModalText'); try { ta.focus(); ta.select(); } catch(e){} });
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
     if (!$('resetModal').hidden) $('resetModal').hidden = true;

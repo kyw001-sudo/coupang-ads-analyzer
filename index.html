@@ -245,7 +245,7 @@
     <p id="copyModalTitle"></p>
     <p class="hint" id="copyModalHint"></p>
     <textarea id="copyModalText" readonly spellcheck="false"></textarea>
-    <div class="row"><button class="btn primary" id="copyModalClose" type="button"></button></div>
+    <div class="row"><button class="btn" id="copyModalSelect" type="button"></button><button class="btn primary" id="copyModalClose" type="button" style="margin-left:8px"></button></div>
   </div>
 </div>
 
@@ -315,7 +315,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       copySummary:"复制诊断摘要",
       summaryCopied:"已复制诊断摘要，可直接发给老板或团队。",
       copyFailed:"复制失败，请长按选择文本手动复制。",
-      copyTitle:"可复制的文本", copyHint:"长按下面文本框，全选后点「拷贝」即可。", close:"关闭",
+      copyTitle:"可复制的文本", copyHint:"长按下面文本框，全选后点「拷贝」即可。", close:"关闭", selectAll:"全选",
       tokenTitle:"词根线索：烧钱词里反复出现的词",
       tokenDesc:"把 0 广告订单关键词按空格拆开，反复出现的词根更值得做成否定词。",
       tokenEmpty:"烧钱词里还没有重复出现的词根。",
@@ -433,7 +433,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       copySummary:"진단 요약 복사",
       summaryCopied:"진단 요약을 복사했어요. 상사·팀에 바로 보낼 수 있어요.",
       copyFailed:"복사하지 못했어요. 길게 눌러 직접 선택해 주세요.",
-      copyTitle:"복사할 텍스트", copyHint:"아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.", close:"닫기",
+      copyTitle:"복사할 텍스트", copyHint:"아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.", close:"닫기", selectAll:"전체 선택",
       tokenTitle:"키워드 단어 단서: 낭비 키워드에 반복되는 말",
       tokenDesc:"광고 주문 0건 키워드를 띄어쓰기로 나눠, 여러 번 나오는 단어를 찾았어요.",
       tokenEmpty:"낭비 키워드에 반복되는 단어가 아직 없어요.",
@@ -1305,20 +1305,21 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     el.textContent = msg; el.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2400);
   }
-  function showCopyModal(text){
+  function showCopyModal(text, okMsg){
     var l = L();
     $('copyModalTitle').textContent = l.copyTitle;
     $('copyModalHint').textContent = l.copyHint;
+    $('copyModalSelect').textContent = l.selectAll;
     $('copyModalClose').textContent = l.close;
-    $('copyModalText').value = text;
+    var ta = $('copyModalText'); ta.value = text;
     $('copyModal').hidden = false;
+    try {
+      ta.focus(); ta.select();
+      if (document.execCommand && document.execCommand('copy')) toast(okMsg);
+    } catch(e){}
   }
   function copyText(text, okMsg){
-    function done(){ toast(okMsg); }
-    function fail(){ showCopyModal(text); }
-    if (!text) return;
-    if (navigator.clipboard && navigator.clipboard.writeText){ try { navigator.clipboard.writeText(text).then(done, fail); } catch(e){ fail(); } }
-    else fail();
+    if (text) showCopyModal(text, okMsg);
   }
   function copyNegKeywords(){
     if (!DATA) return;
@@ -1458,6 +1459,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   window.addEventListener('resize', updateWide);
   $('copyModal').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
   $('copyModalClose').addEventListener('click', function(){ $('copyModal').hidden = true; });
+  $('copyModalSelect').addEventListener('click', function(){ var ta = $('copyModalText'); try { ta.focus(); ta.select(); } catch(e){} });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('copyModal').hidden) $('copyModal').hidden = true; });
 
   /* ---------- boot ---------- */

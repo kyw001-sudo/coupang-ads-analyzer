@@ -1,7 +1,9 @@
-# 酷澎广告分析器 · 쿠팡 광고 분석기
+# Coupang 广告分析器 · Kpang 利润计算器
 
-上传酷澎(쿠팡) 광고센터 的 맞춤 보고서(.xlsx) → 3 秒分析：0 广告订单烧钱关键词、黄金关键词、ROAS、每日趋势。另带 毛利率计算器 → 保本 ROAS · 商品目标 ROAS 设置 · 自动广告设置建议。
-Single-file static web app — all parsing happens in the browser, nothing is uploaded.
+上传 Coupang Wing 广告报表(.xlsx) → 3 秒分析：0 广告订单烧钱词、低质/黄金关键词、广告位·选项表现、词根线索、保本 ROAS 与广告后净利、复制否定关键词和诊断摘要。
+Kpang 利润计算器：快速净利测算（人民币采购价·头程·汇率·类目佣金·火箭仓·ROAS·退货 → 单件净利 / 保本 ROAS / 最高拿货价 / 建议售价 / 成本瀑布账本）＋ 2025 原版复刻表。
+Single-file static web apps — everything runs in the browser, nothing is uploaded.
 
-- Live: https://kyw001-sudo.github.io/coupang-ads-analyzer/
+- 广告分析器: https://kyw001-sudo.github.io/coupang-ads-analyzer/
+- 利润计算器: https://kyw001-sudo.github.io/coupang-ads-analyzer/margin-calculator/
 - 中文 / 한국어

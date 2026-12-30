@@ -133,6 +133,69 @@
   .modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
   .modal-actions .btn{min-height:44px;padding:10px 14px;font-size:13px}
   .btn.danger-solid{background:var(--red);border-color:var(--red);color:#fff}
+  /* ---------- quick net-profit tab ---------- */
+  .quick-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start}
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}
+  .q-headline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 14px}
+  .q-headline h2{font-size:20px;margin:0;letter-spacing:-.4px}
+  .q-headline p{margin:4px 0 0;color:var(--muted);font-size:12.5px;max-width:700px;line-height:1.55}
+  .q-pill{display:inline-block;background:#e8f1fb;color:#1f4f84;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;margin-bottom:5px}
+  .q-presets{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px;font-size:11.5px;color:var(--muted);font-weight:700}
+  .q-preset{border:1px solid #d5dfed;background:#f7faff;color:#2c5685;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;min-height:34px}
+  .q-preset:hover{border-color:var(--blue);background:#edf5ff}
+  .q-sec{font-size:12px;font-weight:850;color:#34445d;margin:15px 0 8px;padding-top:12px;border-top:1px solid #edf1f7;display:flex;align-items:center;gap:7px}
+  .q-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .q-sec .n{width:19px;height:19px;border-radius:50%;background:#e7effa;color:#28527e;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:850}
+  .q-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .q-field{display:block;min-width:0}
+  .q-field.full{grid-column:1/-1}
+  .q-field>span{display:block;font-size:12px;font-weight:750;color:#475872;margin-bottom:4px}
+  .q-field small{display:block;font-weight:500;color:#7d899b;margin-top:3px;font-size:10.5px;line-height:1.35}
+  .q-field input,.q-field select{width:100%;min-height:44px;border:1px solid #cfd9e8;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+  .q-field input{text-align:right}
+  .q-field select{font-size:14px}
+  .q-inputwrap{position:relative}
+  .q-inputwrap .unit{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);font-weight:750;pointer-events:none}
+  .q-inputwrap input{padding-left:27px}
+  .q-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .q-toggle button{min-height:44px;border:1px solid #cfd9e8;border-radius:10px;background:#fff;font-weight:800;font-size:12.5px;color:#4b5c75;padding:6px}
+  .q-toggle button[aria-pressed="true"]{border-color:var(--blue);background:#eaf3fd;color:#1f4f84;box-shadow:inset 0 0 0 1px var(--blue)}
+  .q-result{min-width:0}
+  .q-dark{background:linear-gradient(145deg,#101b2e,#1b355c);color:#fff;border-radius:20px;padding:18px;box-shadow:0 16px 36px rgba(17,29,49,.22);margin-bottom:14px}
+  .q-dark .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .q-dark .lbl{font-size:12px;color:#a9b8cf;font-weight:750}
+  .q-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#174b3a;color:#b7f1da}
+  .q-badge.bad{background:#6e2b20;color:#ffd2c8}
+  .q-dark .big{font-size:38px;line-height:1.15;font-weight:850;letter-spacing:-1px;margin-top:6px;overflow-wrap:anywhere}
+  .q-dark .big.bad{color:#ff9b86}
+  .q-rmb{font-size:13px;color:#b9c6da;margin-top:2px}
+  .q-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+  .q-metrics .m{min-width:0}
+  .q-metrics .ml{font-size:10.5px;color:#9fb0c8;font-weight:750;line-height:1.3}
+  .q-metrics .mv{font-size:17px;font-weight:850;margin-top:3px;overflow-wrap:anywhere}
+  .q-metrics .mv.bad{color:#ff9b86}.q-metrics .mv.good{color:#7fe0b8}
+  .q-ledger{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .q-ledger h3{font-size:15px;margin:0 0 10px}
+  .q-split{display:flex;height:9px;border-radius:99px;overflow:hidden;background:#e8edf5;margin-bottom:9px}
+  .q-split i{display:block;height:100%}
+  .q-lrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e5ebf3;font-size:12.5px}
+  .q-lrow .ll{color:#4d5d76;display:flex;align-items:center;gap:6px;min-width:0;line-height:1.4}
+  .q-lrow .lv{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .q-lrow.sub{background:#f5f8fc;margin:0 -8px;padding:8px;border-radius:8px;border-bottom:0}
+  .q-lrow.sub .lv{color:#1f4f84}
+  .q-lrow.total{border-top:2px solid #172033;border-bottom:0;margin-top:5px;padding-top:10px;font-size:14px;font-weight:850}
+  .q-lrow.total.bad .lv{color:var(--red)}.q-lrow.total.good .lv{color:var(--green)}
+  .q-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+  .q-goal{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .q-goal-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:#44546b}
+  .q-goal-row b{font-size:15px;color:var(--ink)}
+  .q-goal-row input{width:64px;min-height:38px;border:1px solid #cfd9e8;border-radius:8px;text-align:right;padding:5px 7px;font-size:16px;font-weight:800;background:#fff}
+  .q-goal-sub{font-size:11px;color:var(--muted);line-height:1.45}
+  .q-note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.55}
+  .q-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .q-actions .btn{min-height:44px;padding:9px 13px}
+  .q-details{margin-top:12px}
+  @media (max-width:920px){ .quick-grid{grid-template-columns:1fr} }
   @media (max-width:760px){
     .wrap{padding:0 12px}
     .brand h1{font-size:18px}
@@ -144,10 +207,20 @@
     .tabs{gap:6px}
     .tab{padding:9px 12px;font-size:12px}
     table.calc td input{font-size:16px}
+    .q-card{padding:14px;border-radius:17px}
+    .q-headline h2{font-size:18px}
+    .q-dark{padding:16px;border-radius:18px}
+    .q-dark .big{font-size:32px}
+    .q-field small{display:none}
+    .q-sec{margin-top:12px;padding-top:10px}
+  }
+  @media print{
+    .q-actions,.q-presets,.q-toggle{display:none !important}
+    .q-dark{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
   @media print{
     body{background:#fff}
-    header.top,.tabs,.toolbar,.addrow,.rowdel,.top-actions,.toast,.modal-backdrop{display:none !important}
+    header.top,.tabs,.toolbar,.addrow,.rowdel,.top-actions,.toast,.modal-backdrop,.q-actions,.q-presets{display:none !important}
     .wrap{max-width:none;padding:0}
     .card,.subcard{box-shadow:none;border-color:#bbb;break-inside:avoid}
     .table-wrap{overflow:visible;border-color:#bbb}
@@ -180,9 +253,83 @@
 
 <main class="wrap">
   <nav class="tabs" role="tablist" aria-label="계산기 탭">
+    <button class="tab" role="tab" id="tabBtnQuick" data-tab="quick" type="button"><span class="dot"></span><span data-i18n="tabQuick">快速净利测算</span></button>
     <button class="tab" role="tab" id="tabBtnS1" data-tab="s1" type="button"><span class="dot"></span><span data-i18n="tab1">2025 마진계산기</span></button>
     <button class="tab" role="tab" id="tabBtnS2" data-tab="s2" type="button"><span class="dot"></span><span data-i18n="tab2">마진 계산기 · ROAS 순익</span></button>
   </nav>
+
+  <section id="panelQuick" role="tabpanel" aria-labelledby="tabBtnQuick">
+    <div class="q-headline">
+      <div>
+        <span class="q-pill" data-i18n="qPill">Coupang 上架前 · 先算这一单</span>
+        <h2 data-i18n="qTitle">这个价格卖，最后能赚多少？</h2>
+        <p data-i18n="qIntro">输入人民币采购价、头程、汇率和广告 ROAS，马上看到单件到手净利、保本 ROAS、最高拿货价和建议售价。</p>
+      </div>
+    </div>
+    <div class="quick-grid">
+      <div class="q-card">
+        <div class="q-presets">
+          <span data-i18n="qPresets">示例：</span>
+          <button type="button" class="q-preset" data-preset="0" data-i18n="qPreset1">保温杯</button>
+          <button type="button" class="q-preset" data-preset="1" data-i18n="qPreset2">厨房硅胶垫 4P</button>
+          <button type="button" class="q-preset" data-preset="2" data-i18n="qPreset3">露营收纳箱</button>
+        </div>
+        <div class="q-sec"><span class="n">1</span><span data-i18n="qSec1">售价与货源</span></div>
+        <div class="q-fields">
+          <label class="q-field full"><span data-i18n="qPriceL">前台含税售价</span><div class="q-inputwrap"><input id="qPrice" data-q="price" type="number" min="0" step="100" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qPriceHint">顾客实际支付的含 VAT 金额（扣完优惠券后的成交价）</small></label>
+          <label class="q-field"><span data-i18n="qCostL">采购价（人民币）</span><div class="q-inputwrap"><input id="qCostRmb" data-q="costRmb" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">¥</span></div><small data-i18n="qCostHint">1688 / 工厂拿货价</small></label>
+          <label class="q-field"><span data-i18n="qFreightL">头程运费 / 件（¥）</span><div class="q-inputwrap"><input id="qFreightRmb" data-q="freightRmb" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">¥</span></div><small data-i18n="qFreightHint">中韩干线、清关、国内段等</small></label>
+          <label class="q-field full"><span data-i18n="qRateL">汇率（1 元 = ? 韩元）</span><div class="q-inputwrap"><input id="qRate" data-q="rate" type="number" min="1" step="0.01" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qRateHint">按你实际的换汇成本改，默认 195</small></label>
+        </div>
+
+        <div class="q-sec"><span class="n">2</span><span data-i18n="qSec2">平台费用与履约</span></div>
+        <div class="q-fields">
+          <label class="q-field full"><span data-i18n="qCategoryL">商品类目（自动带出佣金率）</span><select id="qCategory"></select></label>
+          <label class="q-field"><span data-i18n="qFeeL">平台佣金率（不含 VAT）</span><div class="q-inputwrap"><input id="qFeeRate" data-q="feeRate" type="number" min="0" max="50" step="0.1" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qFeeHint">系统会另加 10% VAT：10.8% → 实扣 11.88%</small></label>
+          <div class="q-field"><span data-i18n="qFulfillL">履约方式</span><div class="q-toggle"><button type="button" id="qFulfillRocket" data-qfulfill="rocket" data-i18n="qRocket">火箭仓</button><button type="button" id="qFulfillSeller" data-qfulfill="seller" data-i18n="qSeller">卖家自发货</button></div></div>
+          <label class="q-field full"><span id="qFulfillFeeL"></span><div class="q-inputwrap"><input id="qFulfillFee" type="number" min="0" step="10" inputmode="decimal"><span class="unit">₩</span></div><small id="qFulfillFeeHint"></small></label>
+        </div>
+
+        <div class="q-sec"><span class="n">3</span><span data-i18n="qSec3">广告与退货</span></div>
+        <div class="q-fields">
+          <label class="q-field"><span data-i18n="qRoasL">广告 ROAS（报表口径）</span><div class="q-inputwrap"><input id="qRoas" data-q="roas" type="number" min="0" step="10" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qRoasHint">不投广告填 0；300% = 卖 10,000 花 3,333 广告费</small></label>
+          <label class="q-field"><span data-i18n="qReturnRateL">退货率</span><div class="q-inputwrap"><input id="qReturnRate" data-q="returnRate" type="number" min="0" max="100" step="0.1" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qReturnRateHint">按最近 3 个月退货件数 ÷ 销售件数</small></label>
+          <label class="q-field full"><span data-i18n="qReturnLossL">每次退货损失（₩ / 件）</span><div class="q-inputwrap"><input id="qReturnLoss" data-q="returnLoss" type="number" min="0" step="100" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qReturnLossHint">退回运费 + 取件 / 重新上架 + 无法再售的损耗</small></label>
+        </div>
+        <p class="q-note" data-i18n="qInputNote">采购价和头程按人民币填，其他按韩元填。所有数据只保存在当前浏览器。</p>
+      </div>
+
+      <div class="q-result">
+        <div class="q-dark">
+          <div class="top"><span class="lbl" data-i18n="qProfitL">单件到手净利</span><span class="q-badge" id="qBadge"></span></div>
+          <div class="big" id="qProfit">—</div>
+          <div class="q-rmb" id="qProfitRmb"></div>
+          <div class="q-metrics">
+            <div class="m"><div class="ml" data-i18n="qNetMarginL">净利率（按售价）</div><div class="mv" id="qNetMargin">—</div></div>
+            <div class="m"><div class="ml" data-i18n="qBeL">保本 ROAS</div><div class="mv" id="qBeRoas">—</div></div>
+            <div class="m"><div class="ml" data-i18n="qRoiL">投入回报 ROI</div><div class="mv" id="qRoi">—</div></div>
+          </div>
+        </div>
+        <div class="q-ledger">
+          <h3 data-i18n="qLedgerTitle">成本瀑布账本</h3>
+          <div class="q-split" id="qSplit"></div>
+          <div id="qLedgerRows"></div>
+          <div class="q-goal">
+            <div class="q-goal-row"><label for="qTargetMargin" data-i18n="qTargetL">目标净利率</label><span><input id="qTargetMargin" data-q="targetMargin" type="number" min="0" max="80" step="1" inputmode="decimal"> %</span></div>
+            <div class="q-goal-row"><span data-i18n="qNeedPriceL">达到目标净利率的建议售价</span><b id="qNeedPrice">—</b></div>
+            <div class="q-goal-row"><span data-i18n="qMaxBuyL">最高采购价（含头程）</span><b id="qMaxBuy">—</b></div>
+            <div class="q-goal-sub" id="qGoalNote"></div>
+          </div>
+          <p class="q-note" data-i18n="qLedgerNote">平台佣金按含 10% VAT 计；广告费按报表 ROAS 换算后再加 10% VAT；售价先扣 10% VAT 再算净销售额。实际结算以 Wing 为准。</p>
+        </div>
+        <div class="q-actions">
+          <button class="btn" id="qCopy" type="button" data-i18n="qCopyBtn">复制测算摘要</button>
+          <button class="btn" id="qCsv" type="button" data-i18n="qCsvBtn">导出测算 CSV</button>
+          <button class="btn" id="qPrint" type="button" data-i18n="qPrintBtn">打印</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="panelS1" role="tabpanel" aria-labelledby="tabBtnS1">
     <div class="card">
@@ -294,8 +441,43 @@
     ko: {
       title: 'Kpang(케이팡) 마진 계산기',
       sub: '힘찬의 2025 마진계산기 구조를 그대로 옮긴 웹 버전 · 입력 즉시 자동 계산',
+      tabQuick: '빠른 순익 계산',
       tab1: '2025 마진계산기',
       tab2: '마진 계산기 · ROAS 순익',
+      qPill: 'Coupang 상품 올리기 전 · 한 개부터 먼저 계산',
+      qTitle: '이 가격에 팔면, 한 개에 얼마 남을까요?',
+      qIntro: '위안 매입가·중국→한국 운송비·환율·광고 ROAS만 넣으면 개당 순익, 손익분기 ROAS, 최대 매입가, 목표 마진 판매가를 바로 보여드려요.',
+      qPresets: '예시:',
+      qPreset1: '보온병', qPreset2: '주방 실리콘 매트 4P', qPreset3: '캠핑 접이식 수납함',
+      qSec1: '판매가와 매입', qSec2: '수수료와 배송', qSec3: '광고와 반품', qSec4: '목표',
+      qPriceL: '프론트 포함 판매가', qPriceHint: '고객이 실제로 내는 VAT 포함 금액 (쿠폰 할인 반영)',
+      qCostL: '매입가 (위안)', qCostHint: '1688 / 공장 도매가',
+      qFreightL: '중국→한국 운송비 / 개 (¥)', qFreightHint: '항공·해운·통관·국내 구간 포함',
+      qRateL: '환율 (1위안 = ?원)', qRateHint: '실제 환전·결제 환율로 바꾸세요. 기본 195',
+      qCategoryL: '상품 카테고리 (수수료율 자동 입력)', qFeeL: '플랫폼 수수료율 (VAT 별도)',
+      qFeeHint: '10% VAT가 자동으로 붙어요. 10.8% → 실제 11.88%',
+      qFulfillL: '배송 방식', qRocket: '로켓그로스', qSeller: '셀러 자체배송',
+      qFulfillFeeRocket: '로켓그로스 입출고+배송비 (₩ / 개)', qFulfillFeeSeller: '택배비+포장비 (₩ / 개)',
+      qFulfillHintRocket: 'Wing의 실제 청구 금액을 넣으세요. 프로모션 최저가 약 1,950원', qFulfillHintSeller: '국내 택배비 + 포장재 비용',
+      qRoasL: '광고 ROAS (보고서 기준)', qRoasHint: '광고 안 하면 0. 300% = 10,000원 팔 때 광고비 3,333원',
+      qReturnRateL: '반품률', qReturnRateHint: '최근 3개월 반품 건수 ÷ 판매 건수',
+      qReturnLossL: '반품 1건당 손실 (₩)', qReturnLossHint: '왕복 배송 + 회수·재입고 + 재판매 불가 손실',
+      qInputNote: '매입가와 운송비는 위안, 나머지는 원으로 입력하세요. 입력값은 이 브라우저에만 저장됩니다.',
+      qProfitL: '개당 실제 순익', qNetMarginL: '순익률 (판매가 기준)', qBeL: '손익분기 ROAS', qRoiL: '투자수익률 ROI',
+      qLedgerTitle: '원가 흐름표', qTargetL: '목표 순익률',
+      qNeedPriceL: '목표 순익률에 맞는 권장 판매가', qMaxBuyL: '최대 매입가 (운송비 포함)',
+      qLedgerNote: '플랫폼 수수료에 10% VAT, 광고비는 보고서 ROAS로 환산한 뒤 10% VAT를 더했어요. 판매가는 10% VAT를 뺀 순매출로 계산합니다. 실제 정산은 Wing 기준입니다.',
+      qCopyBtn: '계산 요약 복사', qCsvBtn: '계산 CSV', qPrintBtn: '인쇄',
+      qCopyDone: '계산 요약을 복사했어요', qCopyFail: '복사하지 못했어요. 길게 눌러 직접 선택해 주세요.',
+      qBadgeGood: '흑자', qBadgeBad: '적자', qBadgeTarget: '목표 달성',
+      qNoPrice: '판매가를 입력하면 바로 계산돼요', qNoBe: '계산 불가 (광고 전 이익 ≤ 0)',
+      qBadgeSub: '목표 {t}%까지 {d}%p 남음', qBadgeOver: '목표보다 {d}%p 높음',
+      qGoalNeed: '현재 원가·광고·반품 조건에서 목표 {t}%를 남기려면 이 판매가가 필요해요.',
+      qGoalCannot: '현재 수수료·광고·목표 구조로는 판매가를 올려도 목표 순익률에 닿지 않아요.',
+      qGoalMax: '목표 {t}% 기준, 현재 판매가에서 쓸 수 있는 최대 매입가(운송비 포함)예요.',
+      qGoalMaxNow: '현재 매입가 {c}¥보다 {d}¥ 낮아야 목표를 지켜요.', qGoalMaxOk: '현재 매입가로도 목표를 지킬 수 있어요.',
+      qRowPrice: '포함 판매가', qRowVat: 'VAT (10%)', qRowNet: '순매출 (VAT 제외)', qRowFee: '플랫폼 수수료 (VAT 포함)', qRowFulfill: '배송·처리비', qRowAd: '광고비 (VAT 포함, ROAS {r}%)', qRowReturn: '반품 예상 손실', qRowCost: '매입가 + 운송비', qRowTotal: '개당 순익',
+      qRoasOff: '광고 없음', qCopyTitle: '[Kpang Coupang 순익 계산]',
       reset: '샘플로 되돌리기',
       print: '인쇄',
       csv: 'CSV 저장',
@@ -356,9 +538,44 @@
     },
     zh: {
       title: 'Kpang(케이팡) 利润计算器',
-      sub: '按 힘찬(Billybro) 2025 利润计算器的结构制作 · 输入即自动计算',
-      tab1: '2025 利润计算器',
+      sub: '按 힘찬(Billybro) 2025 利润表结构复刻 · 中文优化版',
+      tabQuick: '快速净利测算',
+      tab1: '2025 利润表（原版复刻）',
       tab2: '渠道利润 · ROAS 净利润',
+      qPill: 'Coupang 上架前 · 先算这一单',
+      qTitle: '这个价格卖，最后能赚多少？',
+      qIntro: '输入人民币采购价、头程、汇率和广告 ROAS，马上看到单件到手净利、保本 ROAS、最高拿货价和建议售价。',
+      qPresets: '示例：',
+      qPreset1: '保温杯', qPreset2: '厨房硅胶垫 4P', qPreset3: '露营收纳箱',
+      qSec1: '售价与货源', qSec2: '平台费用与履约', qSec3: '广告与退货', qSec4: '目标',
+      qPriceL: '前台含税售价', qPriceHint: '顾客实际支付的含 VAT 金额（扣完优惠券后的成交价）',
+      qCostL: '采购价（人民币）', qCostHint: '1688 / 工厂拿货价',
+      qFreightL: '头程运费 / 件（¥）', qFreightHint: '中韩干线、清关、国内段等',
+      qRateL: '汇率（1 元 = ? 韩元）', qRateHint: '按你实际的换汇成本改，默认 195',
+      qCategoryL: '商品类目（自动带出佣金率）', qFeeL: '平台佣金率（不含 VAT）',
+      qFeeHint: '系统会另加 10% VAT：10.8% → 实扣 11.88%',
+      qFulfillL: '履约方式', qRocket: '火箭仓', qSeller: '卖家自发货',
+      qFulfillFeeRocket: '火箭仓入出库+配送费（₩ / 件）', qFulfillFeeSeller: '快递+包装费（₩ / 件）',
+      qFulfillHintRocket: '按 Wing 实际账单填；活动期最低约 1,950', qFulfillHintSeller: '韩国国内快递 + 包材',
+      qRoasL: '广告 ROAS（报表口径）', qRoasHint: '不投广告填 0；300% = 卖 10,000 花 3,333 广告费',
+      qReturnRateL: '退货率', qReturnRateHint: '按最近 3 个月退货件数 ÷ 销售件数',
+      qReturnLossL: '每次退货损失（₩ / 件）', qReturnLossHint: '往返运费 + 取件 / 重新上架 + 无法再售的损耗',
+      qInputNote: '采购价和头程按人民币填，其他按韩元填。所有数据只保存在当前浏览器。',
+      qProfitL: '单件到手净利', qNetMarginL: '净利率（按售价）', qBeL: '保本 ROAS', qRoiL: '投入回报 ROI',
+      qLedgerTitle: '成本瀑布账本', qTargetL: '目标净利率',
+      qNeedPriceL: '达到目标净利率的建议售价', qMaxBuyL: '最高采购价（含头程）',
+      qLedgerNote: '平台佣金按含 10% VAT 计；广告费按报表 ROAS 换算后再加 10% VAT；售价先扣 10% VAT 再算净销售额。实际结算以 Wing 为准。',
+      qCopyBtn: '复制测算摘要', qCsvBtn: '导出测算 CSV', qPrintBtn: '打印',
+      qCopyDone: '已复制测算摘要', qCopyFail: '复制失败，请长按选择文本手动复制。',
+      qBadgeGood: '盈利', qBadgeBad: '亏损', qBadgeTarget: '达到目标',
+      qNoPrice: '输入售价后马上显示结果', qNoBe: '无法计算（广告前利润 ≤ 0）',
+      qBadgeSub: '距目标 {t}% 还差 {d}%p', qBadgeOver: '高于目标 {d}%p',
+      qGoalNeed: '按当前成本、广告和退货条件，要留下 {t}% 净利率，需要卖到这个价。',
+      qGoalCannot: '按当前佣金、广告和目标结构，售价再高也达不到目标净利率。',
+      qGoalMax: '按目标 {t}% 算，当前售价下能承受的最高采购价（含头程）。',
+      qGoalMaxNow: '当前采购价 ¥{c}，要再低 ¥{d} 才能守住目标。', qGoalMaxOk: '当前采购价可以守住目标。',
+      qRowPrice: '含税售价', qRowVat: 'VAT（10%）', qRowNet: '净销售额（不含 VAT）', qRowFee: '平台佣金（含 10% VAT）', qRowFulfill: '履约 / 配送费', qRowAd: '广告费（含 VAT，ROAS {r}%）', qRowReturn: '退货预计损失', qRowCost: '采购 + 头程成本', qRowTotal: '单件净利',
+      qRoasOff: '不投广告', qCopyTitle: '【Kpang Coupang 净利测算】',
       reset: '恢复示例',
       print: '打印',
       csv: '导出 CSV',
@@ -373,13 +590,13 @@
       s1Group1: '毛利检查',
       s1Group2: 'ROAS 计算器',
       s1Group3: '退货预估',
-      s1Cols: ['选项名','产品成本','最终售价','最高成本','火箭仓费用','平台佣金','增值税','单件毛利','毛利率','保本 ROAS','销量','广告费','销售额','总净利润','ROAS','退货率','预计退货数','退货回收费','退货重新入库费'],
+      s1Cols: ['选项名','产品成本','最终售价','最高成本','火箭仓费用','平台佣金','增值税','单件毛利','毛利率','保本 ROAS','销量','广告费','销售额','总净利润','ROAS','退货率','预计退货数','退货取件费','退货重新上架费'],
       s1ColSub: ['','','','20% 毛利','','','','','','','','','','','','','','不含增值税','不含增值税'],
       s1Notes: [
         '<b>最高成本</b> = 最终售价 − 平台佣金 − 最终售价 ÷ 4.5 − 火箭仓费用。按原表公式，是保持约 20% 毛利率的最高进货价。',
         '<b>保本 ROAS</b> = 最终售价 ÷ 单件毛利。广告 ROAS 低于这个数，说明广告在亏钱。',
         '<b>增值税</b> = 售价×10/110 − 成本×10/110 − 火箭仓费用×10/110 − 平台佣金×10/110。实际税额请咨询税务师。',
-        '<b>总净利润</b> = 售价×数量 − 成本×数量 − 火箭仓费用×数量 − 平台佣金×数量 − 增值税×数量 − 广告费 − 退货费用。退货费用按回收费·重新入库费扣除 10% 增值税后的金额计算。',
+        '<b>总净利润</b> = 售价×数量 − 成本×数量 − 火箭仓费用×数量 − 平台佣金×数量 − 增值税×数量 − 广告费 − 退货费用。退货费用按退回火箭仓时的取件费·重新上架费扣除 10% 增值税后的金额计算。',
         '平台佣金率默认 11%，请按自己类目的实际费率修改。'
       ],
       sumRevenue: '总销售额',
@@ -392,10 +609,10 @@
       sumRoasSub: '总销售额 ÷ 总广告费',
       tab2Intro: '这里放入了原表第 2 个工作表的三个计算器：渠道毛利、ROAS 净利润、商品上架价格。',
       chTitle: '各销售渠道毛利计算器',
-      chDesc: '输入 Naver、Coupang 的采购价、售价和配送费，扣除平台佣金、增值税、个人所得税后比较最终毛利。',
+      chDesc: '输入 Naver、Coupang 的采购价、售价和配送费，扣除平台佣金、增值税、综合所得税后比较最终毛利。',
       chNaver: 'Naver',
       chCoupang: 'Coupang',
-      chCols: ['销售渠道','采购价','售价','火箭配送费','平台佣金','增值税','个人所得税','毛利','最终毛利','毛利率'],
+      chCols: ['销售渠道','采购价','售价','火箭配送费','平台佣金','增值税','综合所得税（15%）','毛利','最终毛利','毛利率'],
       chNote: '沿用原表公式：Naver 行以含运费金额计算佣金和增值税；Coupang 行从销售额中扣除火箭配送费。综合所得税按毛利的 15% 计算。',
       roasTitle: 'ROAS 净利润计算器',
       roasDesc: '输入每个商品的销量和广告费，计算单件净利、利润率、ROAS、保本 ROAS 和最高成本。',
@@ -410,7 +627,7 @@
       priceDesc: '在售价基础上，Coupang 加 20%，开放平台加 40%，算出上架价格。',
       priceCols: ['销售商品','采购价','售价','Coupang','开放平台'],
       priceNote: '按原表：售价 × 1.2 = Coupang，售价 × 1.4 = 开放平台。',
-      footer: '这是把 힘찬(빌리브로) 公开的 Google Sheet「빌리브로 마진 계산기」结构搬过来的网页计算器。实际结算和税额可能不同，仅供参考。',
+      footer: '这是把韩国博主 힘찬(Billybro) 公开的 Google Sheet「빌리브로 마진 계산기」结构搬过来的网页计算器，并另外加入了中文卖家常用的快速净利测算。实际结算和税额可能不同，仅供参考。',
       resetConfirm: '恢复到示例数据吗？已输入的内容会消失。',
       cancel: '取消',
       resetDo: '恢复',
@@ -419,9 +636,37 @@
     }
   };
 
+  function defaultLang(){
+    try {
+      var nav = (typeof navigator !== 'undefined' && navigator && navigator.language) ? String(navigator.language).toLowerCase() : '';
+      return nav.indexOf('ko') === 0 ? 'ko' : 'zh';
+    } catch(e){ return 'zh'; }
+  }
+  var QUICK_DEFAULT = {
+    price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8,
+    fulfill: 'rocket', rocketFee: 3800, shipFee: 3500,
+    roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15
+  };
+  var CATEGORIES = [
+    { rate: 7.8, zh: '生活用品 · 健康食品', ko: '생활용품 · 건강식품' },
+    { rate: 9.6, zh: '美妆 · 个人护理', ko: '뷰티 · 퍼스널케어' },
+    { rate: 10.5, zh: '服装 · 鞋包 · 时尚', ko: '패션 · 잡화' },
+    { rate: 10.6, zh: '食品', ko: '식품' },
+    { rate: 10.8, zh: '厨房 · 家具 · 宠物 · 运动 · 文具', ko: '주방 · 가구 · 반려동물 · 스포츠 · 문구' },
+    { rate: 5.8, zh: '数码 · 家电（参考）', ko: '디지털 · 가전 (참고)' },
+    { rate: 0, zh: '自定义（直接改下面的费率）', ko: '직접 입력 (아래 수수료율 수정)' }
+  ];
+  var QUICK_PRESETS = [
+    { price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15 },
+    { price: 11900, costRmb: 9, freightRmb: 3, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, roas: 350, returnRate: 3, returnLoss: 4000, targetMargin: 10 },
+    { price: 32500, costRmb: 42, freightRmb: 9, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 4200, shipFee: 3500, roas: 280, returnRate: 6, returnLoss: 4500, targetMargin: 15 }
+  ];
+
   var DEFAULT_STATE = {
-    lang: 'ko',
-    tab: 's1',
+    version: 2,
+    lang: defaultLang(),
+    tab: 'quick',
+    quick: clone(QUICK_DEFAULT),
     feeRate: 11,
     s1: [
       { id: 1, name: '방음재', cost: 20000, price: 50000, rocket: 4100, units: 132, ad: 2200000, returnRate: 7, pickup: 3250, restock: 1000 }
@@ -451,7 +696,12 @@
       if (!s || typeof s !== 'object') return clone(DEFAULT_STATE);
       var d = clone(DEFAULT_STATE);
       s.lang = (s.lang === 'zh') ? 'zh' : 'ko';
-      s.tab = (s.tab === 's2') ? 's2' : 's1';
+      if (!s.version || Number(s.version) < 2){ s.version = 2; s.tab = 'quick'; }
+      if (s.tab !== 'quick' && s.tab !== 's1' && s.tab !== 's2') s.tab = 'quick';
+      var q = (s.quick && typeof s.quick === 'object') ? s.quick : {};
+      s.quick = clone(QUICK_DEFAULT);
+      for (var qk in QUICK_DEFAULT){ if (q[qk] !== undefined && q[qk] !== null) s.quick[qk] = q[qk]; }
+      if (s.quick.fulfill !== 'seller') s.quick.fulfill = 'rocket';
       s.feeRate = isFinite(Number(s.feeRate)) ? Number(s.feeRate) : d.feeRate;
       s.s1 = Array.isArray(s.s1) ? s.s1 : d.s1;
       s.chRates = s.chRates && typeof s.chRates === 'object' ? s.chRates : d.chRates;
@@ -562,6 +812,188 @@
     return { coupang: price * 1.2, openmarket: price * 1.4 };
   }
 
+  /* ---------- quick net-profit calculator ---------- */
+  function tpl(s, a, b, c){
+    return String(s == null ? '' : s).replace('{t}', a == null ? '' : a).replace('{d}', b == null ? '' : b).replace('{c}', c == null ? '' : c);
+  }
+  function fmtRmb(v, digits){
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    var d = (digits === undefined) ? 2 : digits;
+    var n = Math.round(v * Math.pow(10,d)) / Math.pow(10,d);
+    return '¥' + n.toLocaleString('ko-KR', {minimumFractionDigits: d, maximumFractionDigits: d});
+  }
+  function calcQuick(){
+    var q = state.quick;
+    var P = num(q.price), costRmb = num(q.costRmb), freightRmb = num(q.freightRmb), rate = num(q.rate);
+    if (!(P > 0) || !(rate > 0)) return null;
+    var feeRate = num(q.feeRate) / 100, roas = num(q.roas);
+    var ret = num(q.returnRate) / 100, retLoss = num(q.returnLoss), target = num(q.targetMargin) / 100;
+    var fulfill = q.fulfill === 'seller' ? num(q.shipFee) : num(q.rocketFee);
+    var landedRmb = costRmb + freightRmb;
+    var landed = landedRmb * rate;
+    var vat = P - P / 1.1;
+    var netSales = P / 1.1;
+    var fee = P * feeRate * 1.1;
+    var ad = roas > 0 ? P * 110 / roas : 0;
+    var retCost = ret * retLoss;
+    var profit = netSales - fee - fulfill - ad - retCost - landed;
+    var netMargin = profit / P * 100;
+    var roi = landed > 0 ? profit / landed * 100 : null;
+    var preAd = netSales - fee - fulfill - retCost - landed;
+    var beRoas = preAd > 0 ? P * 110 / preAd : null;
+    var denom = 1 / 1.1 - feeRate * 1.1 - (roas > 0 ? 110 / roas : 0) - target;
+    var needPrice = denom > 0 ? Math.ceil((fulfill + landed + retCost) / denom / 100) * 100 : null;
+    var maxLanded = netSales - fee - fulfill - ad - retCost - target * P;
+    var maxBuyRmb = maxLanded > 0 ? maxLanded / rate - freightRmb : null;
+    return {
+      P: P, feeRate: num(q.feeRate), roas: roas, targetMargin: num(q.targetMargin),
+      costRmb: costRmb, freightRmb: freightRmb, landedRmb: landedRmb, rate: rate,
+      vat: vat, netSales: netSales, fee: fee, fulfill: fulfill, ad: ad, retCost: retCost, landed: landed,
+      profit: profit, netMargin: netMargin, roi: roi, preAd: preAd, beRoas: beRoas,
+      needPrice: needPrice, maxBuyRmb: maxBuyRmb
+    };
+  }
+
+  var QUICK_IDS = {
+    price: 'qPrice', costRmb: 'qCostRmb', freightRmb: 'qFreightRmb', rate: 'qRate', feeRate: 'qFeeRate',
+    roas: 'qRoas', returnRate: 'qReturnRate', returnLoss: 'qReturnLoss', targetMargin: 'qTargetMargin'
+  };
+  function syncQuickCategory(){
+    var sel = $('qCategory'); if (!sel) return;
+    var l = L(), cur = Math.round(num(state.quick.feeRate) * 10) / 10, idx = CATEGORIES.length - 1;
+    CATEGORIES.forEach(function(c, i){ if (c.rate > 0 && Math.abs(c.rate - cur) < 0.05) idx = i; });
+    sel.innerHTML = CATEGORIES.map(function(c, i){
+      var label = state.lang === 'zh' ? c.zh : c.ko;
+      var suffix = c.rate > 0 ? ' (' + c.rate + '% + VAT)' : '';
+      return '<option value="' + i + '">' + esc(label + suffix) + '</option>';
+    }).join('');
+    sel.value = String(idx);
+  }
+  function syncQuickFeeField(){
+    var l = L(), rocket = state.quick.fulfill !== 'seller';
+    $('qFulfillRocket').setAttribute('aria-pressed', rocket ? 'true' : 'false');
+    $('qFulfillSeller').setAttribute('aria-pressed', rocket ? 'false' : 'true');
+    $('qFulfillFeeL').textContent = rocket ? l.qFulfillFeeRocket : l.qFulfillFeeSeller;
+    $('qFulfillFeeHint').textContent = rocket ? l.qFulfillHintRocket : l.qFulfillHintSeller;
+    $('qFulfillFee').value = rocket ? state.quick.rocketFee : state.quick.shipFee;
+  }
+  function renderQuickInputs(){
+    syncQuickCategory();
+    for (var k in QUICK_IDS){ if ($(QUICK_IDS[k])) $(QUICK_IDS[k]).value = (state.quick[k] === undefined || state.quick[k] === null) ? '' : state.quick[k]; }
+    syncQuickFeeField();
+    updateQuick();
+  }
+  function sampleText(rows){
+    if (!rows || !rows.length) return '';
+    var l = L(), q = rows[0], out = [];
+    var lrow = function(label, val, pctv, color, cls){
+      return '<div class="q-lrow' + (cls ? ' ' + cls : '') + '"><span class="ll">' + (color ? '<i class="q-dot" style="background:' + color + '"></i>' : '') + esc(label) + '</span><span class="lv">' + val + '</span></div>';
+    };
+    out.push(lrow(l.qRowPrice, fmtWon(q.P), '', '', ''));
+    out.push(lrow(l.qRowVat, fmtWon(-q.vat), '', '#95a4bb', ''));
+    out.push(lrow(l.qRowNet, fmtWon(q.netSales), '', '', 'sub'));
+    out.push(lrow(l.qRowFee, fmtWon(-q.fee), '', '#4b7bec', ''));
+    out.push(lrow(l.qRowFulfill, fmtWon(-q.fulfill), '', '#8e7cc3', ''));
+    var adLabel = q.roas > 0 ? tpl(l.qRowAd, '', '', q.roas).replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
+    out.push(lrow(adLabel, fmtWon(-q.ad), '', '#e67e22', ''));
+    out.push(lrow(l.qRowReturn, fmtWon(-q.retCost), '', '#d35400', ''));
+    out.push(lrow(l.qRowCost + ' (' + fmtRmb(q.landedRmb) + ')', fmtWon(-q.landed), '', '#16a085', ''));
+    out.push(lrow(l.qRowTotal, fmtWon(q.profit), '', '', 'total ' + (q.profit < 0 ? 'bad' : 'good')));
+    return out.join('');
+  }
+  function updateQuick(){
+    var l = L(), q = calcQuick();
+    var badge = $('qBadge'), profit = $('qProfit'), rmb = $('qProfitRmb'), nm = $('qNetMargin'), be = $('qBeRoas'), roi = $('qRoi');
+    if (!badge) return;
+    if (!q){
+      badge.textContent = ''; badge.className = 'q-badge';
+      profit.textContent = '—'; profit.className = 'big'; rmb.textContent = '';
+      nm.textContent = '—'; nm.className = 'mv'; nm.style.color = '';
+      be.textContent = '—'; be.className = 'mv'; be.style.color = '';
+      roi.textContent = '—'; roi.className = 'mv'; roi.style.color = '';
+      $('qLedgerRows').innerHTML = '<div class="q-lrow"><span class="ll">' + esc(l.qNoPrice) + '</span></div>';
+      $('qSplit').innerHTML = '';
+      $('qNeedPrice').textContent = '—'; $('qMaxBuy').textContent = '—'; $('qGoalNote').textContent = '';
+      return;
+    }
+    var good = q.profit >= 0;
+    var badgeText = good ? (q.netMargin >= q.targetMargin ? l.qBadgeTarget : l.qBadgeGood + ' · ' + tpl(l.qBadgeSub, q.targetMargin, Math.round((q.targetMargin - q.netMargin) * 10) / 10)) : l.qBadgeBad;
+    badge.textContent = badgeText;
+    badge.className = 'q-badge' + (good ? '' : ' bad');
+    profit.textContent = fmtWon(q.profit); profit.className = 'big' + (good ? '' : ' bad');
+    rmb.textContent = '≈ ' + fmtRmb(q.profit / q.rate);
+    nm.textContent = fmtPct(q.netMargin / 100, 1); nm.className = 'mv ' + (good ? 'good' : 'bad'); nm.style.color = '';
+    be.textContent = q.beRoas === null ? l.qNoBe : fmtPct(q.beRoas / 100, 0); be.className = 'mv ' + (good ? 'good' : 'bad'); be.style.color = '';
+    roi.textContent = q.roi === null ? '—' : fmtPct(q.roi / 100, 0); roi.className = 'mv ' + (q.roi !== null && q.roi < 0 ? 'bad' : (good ? 'good' : '')); roi.style.color = '';
+
+    $('qLedgerRows').innerHTML = sampleText([q]);
+    var parts = [
+      {v: q.vat, c: '#95a4bb'}, {v: q.fee, c: '#4b7bec'}, {v: q.fulfill, c: '#8e7cc3'},
+      {v: q.ad, c: '#e67e22'}, {v: q.retCost, c: '#d35400'}, {v: q.landed, c: '#16a085'},
+      {v: Math.max(q.profit, 0), c: '#1b7a55'}
+    ];
+    var tot = 0; parts.forEach(function(p){ tot += Math.max(0, p.v); });
+    $('qSplit').innerHTML = tot > 0 ? parts.map(function(p){ return p.v > 0 ? '<i style="width:' + (Math.max(0, p.v) / tot * 100).toFixed(2) + '%;background:' + p.c + '"></i>' : ''; }).join('') : '';
+
+    $('qNeedPrice').textContent = q.needPrice === null ? '—' : fmtWon(q.needPrice);
+    $('qMaxBuy').textContent = q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1);
+    var goal;
+    if (q.needPrice === null && q.maxBuyRmb === null) goal = l.qGoalCannot;
+    else {
+      goal = q.needPrice === null ? l.qGoalCannot : tpl(l.qGoalNeed, q.targetMargin);
+      if (q.maxBuyRmb !== null){
+        var cur = q.costRmb;
+        if (cur > q.maxBuyRmb + 0.05) goal += ' ' + tpl(l.qGoalMaxNow, '', (cur - q.maxBuyRmb).toFixed(1), cur);
+        else goal += ' ' + l.qGoalMaxOk;
+      }
+    }
+    $('qGoalNote').textContent = goal;
+  }
+  function quickSummary(){
+    var l = L(), q = calcQuick(); if (!q) return '';
+    var lines = [];
+    lines.push(l.qCopyTitle);
+    lines.push((state.lang === 'zh' ? '售价 ' : '판매가 ') + fmtWon(q.P) + (state.lang === 'zh' ? ' · 采购+头程 ' : ' · 매입+운송 ') + fmtRmb(q.landedRmb) + ' × ' + q.rate + ' = ' + fmtWon(q.landed));
+    lines.push((state.lang === 'zh' ? '类目佣金 ' : '수수료 ') + q.feeRate + '% (+VAT) = ' + fmtWon(-q.fee) + (state.lang === 'zh' ? ' · 履约 ' : ' · 배송 ') + fmtWon(-q.fulfill) + (state.lang === 'zh' ? ' · 广告 ROAS ' : ' · 광고 ROAS ') + q.roas + '%' + (state.lang === 'zh' ? ' → ' : ' → ') + fmtWon(-q.ad));
+    lines.push((state.lang === 'zh' ? '单件净利 ' : '개당 순익 ') + fmtWon(q.profit) + (state.lang === 'zh' ? '（≈ ' : ' (≈ ') + fmtRmb(q.profit / q.rate) + (state.lang === 'zh' ? '）｜净利率 ' : ') | 순익률 ') + fmtPct(q.netMargin / 100, 1) + (state.lang === 'zh' ? '｜保本 ROAS ' : ' | 손익분기 ROAS ') + (q.beRoas === null ? l.qNoBe : fmtPct(q.beRoas / 100, 0)));
+    lines.push((state.lang === 'zh' ? '目标净利率 ' : '목표 순익률 ') + q.targetMargin + '% → ' + (state.lang === 'zh' ? '建议售价 ' : '권장 판매가 ') + (q.needPrice === null ? '—' : fmtWon(q.needPrice)) + (state.lang === 'zh' ? '｜最高采购价 ' : ' | 최대 매입가 ') + (q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1)));
+    lines.push(state.lang === 'zh' ? '实际结算以 Coupang Wing 为准。' : '실제 정산은 Coupang Wing 기준입니다.');
+    return lines.join('\n');
+  }
+  function copyText(text, okMsg, failMsg){
+    function done(){ toast(okMsg); }
+    function fail(){
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        if (ok) return done();
+      } catch(e){}
+      toast(failMsg || '');
+    }
+    if (text === '') return;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+    else fail();
+  }
+  function exportQuickCsv(){
+    var l = L(), q = calcQuick();
+    if (!q){ toast(l.qNoPrice); return; }
+    var zh = state.lang === 'zh';
+    var rows = [
+      [zh ? '项目' : '항목', zh ? '数值' : '값'],
+      [l.qPriceL, q.P], [zh ? '采购价 (RMB)' : '매입가 (RMB)', q.costRmb], [zh ? '头程 (RMB)' : '운송비 (RMB)', q.freightRmb],
+      [zh ? '汇率' : '환율', q.rate], [zh ? '类目佣金率 (不含VAT)' : '수수료율 (VAT 별도)', q.feeRate + '%'],
+      [zh ? '履约方式' : '배송 방식', state.quick.fulfill === 'seller' ? l.qSeller : l.qRocket], [l.qRowFulfill, Math.round(q.fulfill)],
+      [zh ? '广告 ROAS' : '광고 ROAS', q.roas + '%'], [l.qRowFee, Math.round(q.fee)], [l.qRowAd, Math.round(q.ad)],
+      [l.qRowReturn, Math.round(q.retCost)], [l.qRowCost + ' (RMB)', q.landedRmb], [l.qRowCost, Math.round(q.landed)],
+      [l.qProfitL, Math.round(q.profit)], [zh ? '单件净利 (RMB)' : '개당 순익 (RMB)', Math.round(q.profit / q.rate * 100) / 100],
+      [l.qNetMarginL, fmtPct(q.netMargin / 100, 1)], [l.qBeL, q.beRoas === null ? '' : fmtPct(q.beRoas / 100, 0)],
+      [zh ? '保本 ROAS (报表口径)' : '손익분기 ROAS (보고서 기준)', q.beRoas === null ? '' : Math.round(q.beRoas)],
+      [zh ? '目标净利率' : '목표 순익률', q.targetMargin + '%'], [zh ? '建议售价' : '권장 판매가', q.needPrice === null ? '' : q.needPrice],
+      [l.qMaxBuyL, q.maxBuyRmb === null ? '' : Math.round(q.maxBuyRmb * 100) / 100]
+    ];
+    downloadCsv('kpang-quick-profit.csv', rows);
+  }
+
   /* ---------- static texts ---------- */
   function applyStatic(){
     var l = L();
@@ -571,8 +1003,10 @@
       var key = el.getAttribute('data-i18n');
       if (l[key] !== undefined) el.innerHTML = l[key];
     });
+    $('tabBtnQuick').setAttribute('aria-selected', state.tab === 'quick' ? 'true' : 'false');
     $('tabBtnS1').setAttribute('aria-selected', state.tab === 's1' ? 'true' : 'false');
     $('tabBtnS2').setAttribute('aria-selected', state.tab === 's2' ? 'true' : 'false');
+    $('panelQuick').classList.toggle('hide', state.tab !== 'quick');
     $('panelS1').classList.toggle('hide', state.tab !== 's1');
     $('panelS2').classList.toggle('hide', state.tab !== 's2');
     $('langKo').setAttribute('aria-pressed', state.lang === 'ko' ? 'true' : 'false');
@@ -885,6 +1319,17 @@
     if (langEl){ state.lang = langEl.getAttribute('data-lang'); save(); renderAll(); return; }
     var btn = t.closest('button');
     if (!btn) return;
+    var preset = btn.getAttribute('data-preset');
+    if (preset !== null){
+      var pi = Number(preset);
+      if (QUICK_PRESETS[pi]){ state.quick = clone(QUICK_PRESETS[pi]); save(); renderQuickInputs(); }
+      return;
+    }
+    var fq = btn.getAttribute('data-qfulfill');
+    if (fq){ state.quick.fulfill = fq === 'seller' ? 'seller' : 'rocket'; save(); syncQuickFeeField(); updateQuick(); return; }
+    if (btn.id === 'qCopy'){ copyText(quickSummary(), L().qCopyDone, L().qCopyFail); return; }
+    if (btn.id === 'qCsv'){ exportQuickCsv(); return; }
+    if (btn.id === 'qPrint'){ window.print(); return; }
     if (btn.id === 'btnPrint'){ window.print(); return; }
     if (btn.id === 'btnReset'){ $('resetModal').hidden = false; return; }
     if (btn.id === 'resetCancel'){ $('resetModal').hidden = true; return; }
@@ -923,9 +1368,22 @@
   $('resetModal').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('resetModal').hidden) $('resetModal').hidden = true; });
 
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || t.id !== 'qCategory') return;
+    var c = CATEGORIES[Number(t.value)];
+    if (c && c.rate > 0){ state.quick.feeRate = c.rate; save(); $('qFeeRate').value = c.rate; updateQuick(); }
+  });
+
   document.addEventListener('input', function(e){
     var t = e.target;
     if (!t || !t.getAttribute) return;
+    var qField = t.getAttribute('data-q');
+    if (qField){ state.quick[qField] = t.value; save(); updateQuick(); return; }
+    if (t.id === 'qFulfillFee'){
+      var isRocket = state.quick.fulfill !== 'seller';
+      state.quick[isRocket ? 'rocketFee' : 'shipFee'] = t.value; save(); updateQuick(); return;
+    }
     if (t.id === 's1FeeRate'){
       state.feeRate = num(t.value); save();
       renderS1(); // recompute all rows
@@ -1026,6 +1484,7 @@
 
   function renderAll(){
     applyStatic();
+    renderQuickInputs();
     renderNotes();
     renderS1();
     renderChannel();

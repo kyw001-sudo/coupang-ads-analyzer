@@ -133,6 +133,8 @@
   .modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
   .modal-actions .btn{min-height:44px;padding:10px 14px;font-size:13px}
   .btn.danger-solid{background:var(--red);border-color:var(--red);color:#fff}
+  .copy-modal .modal-note{margin:0 0 9px;font-size:12.5px;line-height:1.5;color:var(--muted);font-weight:500}
+  .copy-modal textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","PingFang SC",sans-serif;color:var(--ink);background:#f7f9fc;white-space:pre;resize:vertical;user-select:text;-webkit-user-select:text}
   /* ---------- quick net-profit tab ---------- */
   .quick-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start}
   .q-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}
@@ -430,6 +432,16 @@
     </div>
   </div>
 </div>
+<div class="modal-backdrop" id="copyModal" hidden>
+  <div class="modal copy-modal" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <p id="copyModalTitle"></p>
+    <p class="modal-note" id="copyModalHint"></p>
+    <textarea id="copyModalText" readonly spellcheck="false"></textarea>
+    <div class="modal-actions">
+      <button class="btn" id="copyModalClose" type="button"></button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -476,6 +488,7 @@
       qGoalCannot: '현재 수수료·광고·목표 구조로는 판매가를 올려도 목표 순익률에 닿지 않아요.',
       qGoalMax: '목표 {t}% 기준, 현재 판매가에서 쓸 수 있는 최대 매입가(운송비 포함)예요.',
       qGoalMaxNow: '현재 매입가 {c}¥보다 {d}¥ 낮아야 목표를 지켜요.', qGoalMaxOk: '현재 매입가로도 목표를 지킬 수 있어요.',
+      copyTitle: '복사할 텍스트', copyHint: '아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.', close: '닫기',
       qRowPrice: '포함 판매가', qRowVat: 'VAT (10%)', qRowNet: '순매출 (VAT 제외)', qRowFee: '플랫폼 수수료 (VAT 포함)', qRowFulfill: '배송·처리비', qRowAd: '광고비 (VAT 포함, ROAS {r}%)', qRowReturn: '반품 예상 손실', qRowCost: '매입가 + 운송비', qRowTotal: '개당 순익',
       qRoasOff: '광고 없음', qCopyTitle: '[Kpang Coupang 순익 계산]',
       reset: '샘플로 되돌리기',
@@ -574,6 +587,7 @@
       qGoalCannot: '按当前佣金、广告和目标结构，售价再高也达不到目标净利率。',
       qGoalMax: '按目标 {t}% 算，当前售价下能承受的最高采购价（含头程）。',
       qGoalMaxNow: '当前采购价 ¥{c}，要再低 ¥{d} 才能守住目标。', qGoalMaxOk: '当前采购价可以守住目标。',
+      copyTitle: '可复制的文本', copyHint: '长按下面文本框，全选后点「拷贝」即可。', close: '关闭',
       qRowPrice: '含税售价', qRowVat: 'VAT（10%）', qRowNet: '净销售额（不含 VAT）', qRowFee: '平台佣金（含 10% VAT）', qRowFulfill: '履约 / 配送费', qRowAd: '广告费（含 VAT，ROAS {r}%）', qRowReturn: '退货预计损失', qRowCost: '采购 + 头程成本', qRowTotal: '单件净利',
       qRoasOff: '不投广告', qCopyTitle: '【Kpang Coupang 净利测算】',
       reset: '恢复示例',
@@ -960,18 +974,19 @@
     lines.push(state.lang === 'zh' ? '实际结算以 Coupang Wing 为准。' : '실제 정산은 Coupang Wing 기준입니다.');
     return lines.join('\n');
   }
+  function showCopyModal(text){
+    var l = L();
+    $('copyModalTitle').textContent = l.copyTitle;
+    $('copyModalHint').textContent = l.copyHint;
+    $('copyModalClose').textContent = l.close;
+    $('copyModalText').value = text;
+    $('copyModal').hidden = false;
+  }
   function copyText(text, okMsg, failMsg){
     function done(){ toast(okMsg); }
-    function fail(){
-      try {
-        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta);
-        if (ok) return done();
-      } catch(e){}
-      toast(failMsg || '');
-    }
+    function fail(){ showCopyModal(text); }
     if (text === '') return;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+    if (navigator.clipboard && navigator.clipboard.writeText){ try { navigator.clipboard.writeText(text).then(done, fail); } catch(e){ fail(); } }
     else fail();
   }
   function exportQuickCsv(){
@@ -1367,7 +1382,13 @@
   });
 
   $('resetModal').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('resetModal').hidden) $('resetModal').hidden = true; });
+  $('copyModal').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
+  $('copyModalClose').addEventListener('click', function(){ $('copyModal').hidden = true; });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (!$('resetModal').hidden) $('resetModal').hidden = true;
+    if (!$('copyModal').hidden) $('copyModal').hidden = true;
+  });
 
   document.addEventListener('change', function(e){
     var t = e.target;

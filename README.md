@@ -1,4 +1,4 @@
-# Kpang 쿠팡 툴 · Coupang 广告分析 + Kpang 利润计算器
+# Kpang 쿠팡 도구 · Coupang 广告分析 + Kpang 利润计算器
 
 한 페이지 안에서 두 도구를 탭으로 오갑니다.
 

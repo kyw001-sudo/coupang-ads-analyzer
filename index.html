@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Coupang 广告分析器 · 쿠팡 광고 분석기</title>
-<meta name="description" content="上传 Coupang(酷澎) Wing 广告报表 Excel，3 秒找出 0 广告订单烧钱词、低效词、黄金词，算出保本 ROAS 和广告后净利。中文/한국어，文件只在浏览器解析、不上传。">
+<title>Kpang 쿠팡 툴 · 广告分析 + 利润计算</title>
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Coupang 广告分析器">
-<meta property="og:title" content="Coupang 广告分析器 — 3 秒看穿广告费花在哪">
-<meta property="og:description" content="上传 Wing 广告报表，自动找出 0 广告订单烧钱词、低效词和黄金词，算出保本 ROAS 与广告后净利。数据不上传。">
+<meta property="og:site_name" content="Kpang 酷澎工具箱">
+<meta property="og:title" content="Kpang 酷澎工具箱 — Coupang 广告分析 + 利润计算">
+<meta property="og:description" content="广告分析与利润计算合在一个页面：找出烧钱词、算清保本 ROAS、单件净利和建议售价。数据不上传。">
 <meta property="og:url" content="https://kyw001-sudo.github.io/coupang-ads-analyzer/">
 <meta property="og:image" content="https://kyw001-sudo.github.io/coupang-ads-analyzer/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="Kpang 酷澎工具箱 — 上传 Coupang Wing 广告报表分析烧钱词、ROAS 与广告后净利，并用 Kpang 利润计算器算单件净利、保本 ROAS 和建议售价。中文/한국어，文件只在浏览器解析、不上传。">
 <style>
   :root{
     --bg:#f7f4ee; --card:#ffffff; --ink:#1b1a18; --muted:#7c756b; --line:#e7e0d4;
@@ -173,20 +173,292 @@
   @media (min-width:640px){
     .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
+
+/* ===== Kpang margin calculator (scoped under #suiteMargin) ===== */
+#suiteMargin{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#172033; --muted:#647089; --line:#dfe5ef;
+    --blue:#2f6fab; --blue-deep:#1f4f84; --blue-soft:#dceaf7;
+    --purple:#351c75; --purple-mid:#674ea7; --purple-soft:#e7e1f4;
+    --green:#1b7a55; --green-soft:#e3f3ec; --red:#c0392b; --red-soft:#fdecea;
+    --amber:#9a5b00; --amber-soft:#fff4d6; --orange-soft:#fce5cd;
+    --shadow:0 8px 24px rgba(23,32,51,.06);
+  }
+#suiteMargin *{box-sizing:border-box}
+#suiteMargin, #suiteMargin{margin:0;padding:0}
+#suiteMargin{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:14px; line-height:1.45; -webkit-text-size-adjust:100%;
+  }
+#suiteMargin button, #suiteMargin input{font:inherit}
+#suiteMargin button{cursor:pointer}
+#suiteMargin .wrap{max-width:1480px;margin:0 auto;padding:0 18px}
+#suiteMargin header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+#suiteMargin .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+#suiteMargin .brand{display:flex;align-items:center;gap:12px;min-width:0}
+#suiteMargin .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#3d85c6,#674ea7);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:24px;flex:0 0 auto;box-shadow:0 6px 14px rgba(61,110,170,.25)}
+#suiteMargin .brand h1{font-size:21px;line-height:1.2;margin:0;letter-spacing:-.4px}
+#suiteMargin .brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+#suiteMargin .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#suiteMargin .lang{display:flex;background:#eef2f8;border-radius:999px;padding:3px}
+#suiteMargin .lang button{border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700}
+#suiteMargin .lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(23,32,51,.12)}
+#suiteMargin .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;min-height:36px}
+#suiteMargin .btn:hover{border-color:#b9c6da}
+#suiteMargin .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+#suiteMargin .btn.primary:hover{background:var(--blue-deep)}
+#suiteMargin .btn.subtle{background:transparent}
+#suiteMargin .btn.danger{color:var(--red)}
+#suiteMargin main{padding:18px 0 56px}
+#suiteMargin .tabs{display:flex;gap:8px;margin:2px 0 16px;flex-wrap:wrap}
+#suiteMargin .tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:11px 16px;border-radius:999px;font-weight:800;font-size:13px}
+#suiteMargin .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#suiteMargin .tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:currentColor;opacity:.75}
+#suiteMargin .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+#suiteMargin .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#suiteMargin .card h2{font-size:17px;margin:0;letter-spacing:-.25px}
+#suiteMargin .card h2 .tag{display:inline-block;vertical-align:middle;margin-left:8px;background:#eef2f8;color:var(--muted);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;letter-spacing:0}
+#suiteMargin .desc{color:var(--muted);font-size:12.5px;margin:4px 0 0;max-width:900px}
+#suiteMargin .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#suiteMargin .toolbar .spacer{flex:1 1 auto}
+#suiteMargin .field-inline{display:flex;align-items:center;gap:7px;background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700;color:#35425a}
+#suiteMargin .field-inline input{width:74px;border:1px solid #cbd5e3;border-radius:8px;padding:6px 8px;text-align:right;background:#fff;color:var(--ink);font-weight:700}
+#suiteMargin .field-inline .unit{color:var(--muted);font-weight:600}
+#suiteMargin .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#suiteMargin .sum{background:#f8fafd;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+#suiteMargin .sum .lbl{font-size:11.5px;color:var(--muted);font-weight:700}
+#suiteMargin .sum .val{font-size:21px;font-weight:800;letter-spacing:-.5px;margin-top:2px;overflow-wrap:anywhere}
+#suiteMargin .sum .sub{font-size:11px;color:var(--muted);margin-top:2px}
+#suiteMargin .sum.good .val{color:var(--green)}
+#suiteMargin .sum.bad .val{color:var(--red)}
+#suiteMargin .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+#suiteMargin table.calc{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}
+#suiteMargin table.calc.s1{min-width:1810px}
+#suiteMargin table.calc.ch{min-width:1000px}
+#suiteMargin table.calc.roas{min-width:1610px}
+#suiteMargin table.calc.price{min-width:680px}
+#suiteMargin table.calc th, #suiteMargin table.calc td{border-right:1px solid #e8edf5;border-bottom:1px solid #e8edf5;padding:7px 8px;vertical-align:middle;white-space:nowrap}
+#suiteMargin table.calc tr:last-child td{border-bottom:0}
+#suiteMargin table.calc th:last-child, #suiteMargin table.calc td:last-child{border-right:0}
+#suiteMargin table.calc thead th{position:sticky;top:0;z-index:2}
+#suiteMargin table.calc thead tr.grp th{color:#fff;font-size:12.5px;font-weight:800;text-align:center;padding:9px 8px;border-color:rgba(255,255,255,.25);top:0}
+#suiteMargin table.calc thead tr.cols th{top:39px;font-weight:800;color:#1d2a3f;text-align:center;font-size:11.5px;line-height:1.3;padding:9px 6px;border-bottom:1px solid #cbd5e3}
+#suiteMargin table.calc th.blue, #suiteMargin table.calc th.grp-blue{background:var(--blue)}
+#suiteMargin table.calc th.col-blue{background:#cfe2f3}
+#suiteMargin table.calc th.col-return{background:#f2b6b6}
+#suiteMargin table.calc th.col-purple{background:#efeaf8}
+#suiteMargin table.calc th.grp-purple{background:var(--purple)}
+#suiteMargin table.calc th.col-violet{background:#b4a7d6;color:#fff}
+#suiteMargin table.calc td{background:#fff}
+#suiteMargin table.calc td.num{text-align:right;font-variant-numeric:tabular-nums}
+#suiteMargin table.calc td.center{text-align:center}
+#suiteMargin table.calc td.calc-cell{background:#f5f7fb;color:#25324a}
+#suiteMargin table.calc td.maxcost{background:#fce5cd}
+#suiteMargin table.calc td.margin-cell{background:#e3f3ec;font-weight:700}
+#suiteMargin table.calc td.profit-cell{background:#fff4d6;font-weight:800}
+#suiteMargin table.calc td.endroas{background:#fff4d6;font-weight:800}
+#suiteMargin table.calc td.maxcost2{background:#ffd8a8;font-weight:700}
+#suiteMargin table.calc td.neg{color:var(--red)}
+#suiteMargin table.calc td.pos{color:var(--green)}
+#suiteMargin table.calc td input{width:80px;border:1px solid #cbd5e3;border-radius:8px;padding:6px 7px;background:#fff;color:var(--ink);text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+#suiteMargin table.calc td input:focus{outline:2px solid rgba(47,111,171,.28);border-color:var(--blue)}
+#suiteMargin table.calc td input[data-field="name"]{width:112px;text-align:left}
+#suiteMargin table.calc td input[data-field="cost"], #suiteMargin table.calc td input[data-field="buy"]{width:86px}
+#suiteMargin table.calc td input[data-field="price"], #suiteMargin table.calc td input[data-field="price"], #suiteMargin table.calc td input[data-field="coupangPrice"]{width:88px}
+#suiteMargin table.calc td input[data-field="ad"]{width:102px}
+#suiteMargin table.calc td input[data-field="rocket"]{width:78px}
+#suiteMargin table.calc td input[data-field="units"], #suiteMargin table.calc td input[data-field="qty"]{width:66px}
+#suiteMargin table.calc td input[data-field="returnRate"]{width:58px}
+#suiteMargin table.calc th small{display:block;font-weight:500;font-size:10px;color:#5b6c85;margin-top:1px}
+#suiteMargin table.calc th.col-return small{color:#7a3838}
+#suiteMargin table.calc th.col-violet small{color:#f4f0ff}
+#suiteMargin .rowdel{border:0;background:transparent;color:#a3adbf;font-size:18px;line-height:1;padding:4px 6px;border-radius:8px}
+#suiteMargin .rowdel:hover{background:var(--red-soft);color:var(--red)}
+#suiteMargin .addrow{width:100%;border:1px dashed #b9c6da;background:#fbfcfe;color:#3d5173;border-radius:12px;padding:10px;font-weight:800;font-size:12.5px;margin-top:10px}
+#suiteMargin .addrow:hover{border-color:var(--blue);color:var(--blue);background:#f4f9ff}
+#suiteMargin .scroll-hint{font-size:11.5px;color:var(--muted);margin:0 2px 8px;font-weight:600}
+#suiteMargin .notes{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fafbfe;padding:0 14px}
+#suiteMargin .notes summary{cursor:pointer;font-weight:800;font-size:12.5px;padding:11px 0;color:#33435d}
+#suiteMargin .notes ul{margin:0 0 12px;padding-left:18px;color:#4e5d75;font-size:12px;line-height:1.65}
+#suiteMargin .notes li{margin:5px 0}
+#suiteMargin .mini-rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#suiteMargin .mini-rate .ratebox{display:flex;align-items:center;gap:6px;background:#f5f1fb;border:1px solid #d7cdec;border-radius:10px;padding:5px 8px;font-size:12px;font-weight:800;color:#3d2a70}
+#suiteMargin .mini-rate input{width:60px;border:1px solid #c7bbde;border-radius:7px;padding:5px 6px;text-align:right;background:#fff;font-weight:800;color:var(--ink)}
+#suiteMargin .channel-grid{display:grid;grid-template-columns:1fr;gap:14px}
+#suiteMargin .subcard{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;box-shadow:var(--shadow);margin-bottom:16px}
+#suiteMargin .subcard h3{font-size:16px;margin:0;letter-spacing:-.2px}
+#suiteMargin .subcard .desc{margin-top:3px}
+#suiteMargin .sub-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#suiteMargin .foot{color:var(--muted);font-size:11.5px;line-height:1.65;margin:22px 4px 0}
+#suiteMargin .foot a{color:#3c69a8}
+#suiteMargin .hide{display:none !important}
+#suiteMargin .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#172033;color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .2s ease;z-index:99}
+#suiteMargin .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#suiteMargin .modal-backdrop{position:fixed;inset:0;background:rgba(23,32,51,.42);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+#suiteMargin .modal-backdrop[hidden]{display:none}
+#suiteMargin .modal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%;box-shadow:0 18px 50px rgba(23,32,51,.25)}
+#suiteMargin .modal p{margin:0 0 16px;font-size:14px;line-height:1.55;font-weight:600}
+#suiteMargin .modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#suiteMargin .modal-actions .btn{min-height:44px;padding:10px 14px;font-size:13px}
+#suiteMargin .btn.danger-solid{background:var(--red);border-color:var(--red);color:#fff}
+#suiteMargin .copy-modal .modal-note{margin:0 0 9px;font-size:12.5px;line-height:1.5;color:var(--muted);font-weight:500}
+#suiteMargin .copy-modal textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","PingFang SC",sans-serif;color:var(--ink);background:#f7f9fc;white-space:pre;resize:vertical;user-select:text;-webkit-user-select:text}
+#suiteMargin .quick-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start}
+#suiteMargin .q-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}
+#suiteMargin .q-headline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 14px}
+#suiteMargin .q-headline h2{font-size:20px;margin:0;letter-spacing:-.4px}
+#suiteMargin .q-headline p{margin:4px 0 0;color:var(--muted);font-size:12.5px;max-width:700px;line-height:1.55}
+#suiteMargin .q-pill{display:inline-block;background:#e8f1fb;color:#1f4f84;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;margin-bottom:5px}
+#suiteMargin .q-presets{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px;font-size:11.5px;color:var(--muted);font-weight:700}
+#suiteMargin .q-preset{border:1px solid #d5dfed;background:#f7faff;color:#2c5685;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;min-height:34px}
+#suiteMargin .q-preset:hover{border-color:var(--blue);background:#edf5ff}
+#suiteMargin .q-sec{font-size:12px;font-weight:850;color:#34445d;margin:15px 0 8px;padding-top:12px;border-top:1px solid #edf1f7;display:flex;align-items:center;gap:7px}
+#suiteMargin .q-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+#suiteMargin .q-sec .n{width:19px;height:19px;border-radius:50%;background:#e7effa;color:#28527e;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:850}
+#suiteMargin .q-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#suiteMargin .q-field{display:block;min-width:0}
+#suiteMargin .q-field.full{grid-column:1/-1}
+#suiteMargin .q-field>span{display:block;font-size:12px;font-weight:750;color:#475872;margin-bottom:4px}
+#suiteMargin .q-field small{display:block;font-weight:500;color:#7d899b;margin-top:3px;font-size:10.5px;line-height:1.35}
+#suiteMargin .q-field input, #suiteMargin .q-field select{width:100%;min-height:44px;border:1px solid #cfd9e8;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+#suiteMargin .q-field input{text-align:right}
+#suiteMargin .q-field select{font-size:14px}
+#suiteMargin .q-inputwrap{position:relative}
+#suiteMargin .q-inputwrap .unit{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);font-weight:750;pointer-events:none}
+#suiteMargin .q-inputwrap input{padding-left:27px}
+#suiteMargin .q-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#suiteMargin .q-toggle button{min-height:44px;border:1px solid #cfd9e8;border-radius:10px;background:#fff;font-weight:800;font-size:12.5px;color:#4b5c75;padding:6px}
+#suiteMargin .q-toggle button[aria-pressed="true"]{border-color:var(--blue);background:#eaf3fd;color:#1f4f84;box-shadow:inset 0 0 0 1px var(--blue)}
+#suiteMargin .q-result{min-width:0}
+#suiteMargin .q-dark{background:linear-gradient(145deg,#101b2e,#1b355c);color:#fff;border-radius:20px;padding:18px;box-shadow:0 16px 36px rgba(17,29,49,.22);margin-bottom:14px}
+#suiteMargin .q-dark .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#suiteMargin .q-dark .lbl{font-size:12px;color:#a9b8cf;font-weight:750}
+#suiteMargin .q-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#174b3a;color:#b7f1da}
+#suiteMargin .q-badge.bad{background:#6e2b20;color:#ffd2c8}
+#suiteMargin .q-dark .big{font-size:38px;line-height:1.15;font-weight:850;letter-spacing:-1px;margin-top:6px;overflow-wrap:anywhere}
+#suiteMargin .q-dark .big.bad{color:#ff9b86}
+#suiteMargin .q-rmb{font-size:13px;color:#b9c6da;margin-top:2px}
+#suiteMargin .q-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+#suiteMargin .q-metrics .m{min-width:0}
+#suiteMargin .q-metrics .ml{font-size:10.5px;color:#9fb0c8;font-weight:750;line-height:1.3}
+#suiteMargin .q-metrics .mv{font-size:17px;font-weight:850;margin-top:3px;overflow-wrap:anywhere}
+#suiteMargin .q-metrics .mv.bad{color:#ff9b86}
+#suiteMargin .q-metrics .mv.good{color:#7fe0b8}
+#suiteMargin .q-ledger{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+#suiteMargin .q-ledger h3{font-size:15px;margin:0 0 10px}
+#suiteMargin .q-split{display:flex;height:9px;border-radius:99px;overflow:hidden;background:#e8edf5;margin-bottom:9px}
+#suiteMargin .q-split i{display:block;height:100%}
+#suiteMargin .q-lrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e5ebf3;font-size:12.5px}
+#suiteMargin .q-lrow .ll{color:#4d5d76;display:flex;align-items:center;gap:6px;min-width:0;line-height:1.4}
+#suiteMargin .q-lrow .lv{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#suiteMargin .q-lrow.sub{background:#f5f8fc;margin:0 -8px;padding:8px;border-radius:8px;border-bottom:0}
+#suiteMargin .q-lrow.sub .lv{color:#1f4f84}
+#suiteMargin .q-lrow.total{border-top:2px solid #172033;border-bottom:0;margin-top:5px;padding-top:10px;font-size:14px;font-weight:850}
+#suiteMargin .q-lrow.total.bad .lv{color:var(--red)}
+#suiteMargin .q-lrow.total.good .lv{color:var(--green)}
+#suiteMargin .q-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+#suiteMargin .q-goal{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+#suiteMargin .q-goal-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:#44546b}
+#suiteMargin .q-goal-row b{font-size:15px;color:var(--ink)}
+#suiteMargin .q-goal-row input{width:64px;min-height:38px;border:1px solid #cfd9e8;border-radius:8px;text-align:right;padding:5px 7px;font-size:16px;font-weight:800;background:#fff}
+#suiteMargin .q-goal-sub{font-size:11px;color:var(--muted);line-height:1.45}
+#suiteMargin .q-note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.55}
+#suiteMargin .q-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+#suiteMargin .q-actions .btn{min-height:44px;padding:9px 13px}
+#suiteMargin .q-details{margin-top:12px}
+@media (max-width:920px){
+#suiteMargin .quick-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+#suiteMargin .wrap{padding:0 12px}
+#suiteMargin .brand h1{font-size:18px}
+#suiteMargin .brand p{font-size:11px}
+#suiteMargin .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+#suiteMargin .sum .val{font-size:18px}
+#suiteMargin .card, #suiteMargin .subcard{padding:13px;border-radius:15px}
+#suiteMargin .topbar{padding:11px 0}
+#suiteMargin .tabs{gap:6px}
+#suiteMargin .tab{padding:9px 12px;font-size:12px}
+#suiteMargin table.calc td input{font-size:16px}
+#suiteMargin .q-card{padding:14px;border-radius:17px}
+#suiteMargin .q-headline h2{font-size:18px}
+#suiteMargin .q-dark{padding:16px;border-radius:18px}
+#suiteMargin .q-dark .big{font-size:32px}
+#suiteMargin .q-field small{display:none}
+#suiteMargin .q-sec{margin-top:12px;padding-top:10px}
+}
+@media print{
+#suiteMargin .q-actions, #suiteMargin .q-presets, #suiteMargin .q-toggle{display:none !important}
+#suiteMargin .q-dark{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media print{
+#suiteMargin{background:#fff}
+#suiteMargin header.top, #suiteMargin .tabs, #suiteMargin .toolbar, #suiteMargin .addrow, #suiteMargin .rowdel, #suiteMargin .top-actions, #suiteMargin .toast, #suiteMargin .modal-backdrop, #suiteMargin .q-actions, #suiteMargin .q-presets{display:none !important}
+#suiteMargin .wrap{max-width:none;padding:0}
+#suiteMargin .card, #suiteMargin .subcard{box-shadow:none;border-color:#bbb;break-inside:avoid}
+#suiteMargin .table-wrap{overflow:visible;border-color:#bbb}
+#suiteMargin table.calc{min-width:0 !important;font-size:9px}
+#suiteMargin table.calc th, #suiteMargin table.calc td{padding:3px 4px}
+#suiteMargin table.calc td input{border:0;padding:0;width:auto;background:transparent}
+}
+
+  /* ---------- combined suite shell ---------- */
+  .suite-bar{margin:0 0 14px}
+  .suite-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 10px}
+  .suite-brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .suite-logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#3d85c6,#674ea7);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:18px;flex:0 0 auto;box-shadow:0 5px 14px rgba(61,110,170,.22);letter-spacing:-.3px}
+  .suite-brand h1{font-size:19px;letter-spacing:-.45px;line-height:1.2}
+  .suite-brand p{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .suite-head .lang button{min-height:38px;padding:6px 12px;font-weight:700}
+  .suite-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--chip);padding:4px;border-radius:15px}
+  .suite-tabs button{border:0;background:transparent;color:var(--muted);font-size:13.5px;font-weight:750;padding:10px 8px;border-radius:11px;min-height:44px;cursor:pointer;transition:background .15s ease,color .15s ease}
+  .suite-tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(20,18,15,.12)}
+  .suite-tabs button:active{transform:scale(.985)}
+  .suite-pane{min-width:0}
+  #suiteMargin{background:transparent!important;padding:0!important}
+  #suiteMargin .wrap{max-width:none!important;padding:0!important;margin:0!important}
+  #suiteMargin .m-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+  #suiteMargin .m-actions .btn{min-height:44px}
+  @media print{
+    .suite-bar{display:none!important}
+    #suiteAds{display:none!important}
+    body{padding:0!important;background:#fff!important}
+    main{max-width:none!important}
+    #suiteMargin{display:block!important}
+  }
+
 </style>
 </head>
 <body>
 <main>
+  <div class="suite-bar">
+    <header class="suite-head">
+      <div class="suite-brand">
+        <div class="suite-logo" aria-hidden="true">K</div>
+        <div>
+          <h1 id="suiteTitle">Kpang 쿠팡 툴</h1>
+          <p id="suiteSub">광고 분석 · 마진 계산</p>
+        </div>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="langKo" data-lang="ko">한국어</button>
+        <button type="button" id="langZh" data-lang="zh">中文</button>
+      </div>
+    </header>
+    <nav class="suite-tabs" role="tablist" aria-label="Kpang tools">
+      <button type="button" id="suiteTabAds" role="tab" aria-controls="suiteAds" aria-selected="true" data-suite-tab="ads">광고 분석</button>
+      <button type="button" id="suiteTabMargin" role="tab" aria-controls="suiteMargin" aria-selected="false" data-suite-tab="margin">마진 계산</button>
+    </nav>
+  </div>
+
+  <section id="suiteAds" class="suite-pane" role="tabpanel" aria-labelledby="suiteTabAds">
   <header class="head">
     <div>
       <h1 id="hTitle">酷澎广告分析器</h1>
       <p class="sub" id="hSub"></p>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="zh">中文</button>
-      <button type="button" data-lang="ko">한국어</button>
-    </div>
   </header>
+
 
   <section class="card" id="drop">
     <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
@@ -238,6 +510,204 @@
   </section>
 
   <footer id="foot"></footer>
+  </section>
+
+  <section id="suiteMargin" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabMargin">
+    <div class="wrap">
+      <div class="m-actions">
+        <button class="btn subtle" id="btnReset" type="button" data-i18n="reset">샘플로 되돌리기</button>
+        <button class="btn subtle" id="btnPrint" type="button" data-i18n="print">인쇄</button>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="계산기 탭">
+        <button class="tab" role="tab" id="tabBtnQuick" data-tab="quick" type="button"><span class="dot"></span><span data-i18n="tabQuick">快速净利测算</span></button>
+        <button class="tab" role="tab" id="tabBtnS1" data-tab="s1" type="button"><span class="dot"></span><span data-i18n="tab1">2025 마진계산기</span></button>
+        <button class="tab" role="tab" id="tabBtnS2" data-tab="s2" type="button"><span class="dot"></span><span data-i18n="tab2">마진 계산기 · ROAS 순익</span></button>
+      </nav>
+
+      <section id="panelQuick" role="tabpanel" aria-labelledby="tabBtnQuick">
+        <div class="q-headline">
+          <div>
+            <span class="q-pill" data-i18n="qPill">Coupang 上架前 · 先算这一单</span>
+            <h2 data-i18n="qTitle">这个价格卖，最后能赚多少？</h2>
+            <p data-i18n="qIntro">输入人民币采购价、头程、汇率和广告 ROAS，马上看到单件到手净利、保本 ROAS、最高拿货价和建议售价。</p>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <div class="q-card">
+            <div class="q-presets">
+              <span data-i18n="qPresets">示例：</span>
+              <button type="button" class="q-preset" data-preset="0" data-i18n="qPreset1">保温杯</button>
+              <button type="button" class="q-preset" data-preset="1" data-i18n="qPreset2">厨房硅胶垫 4P</button>
+              <button type="button" class="q-preset" data-preset="2" data-i18n="qPreset3">露营收纳箱</button>
+            </div>
+            <div class="q-sec"><span class="n">1</span><span data-i18n="qSec1">售价与货源</span></div>
+            <div class="q-fields">
+              <label class="q-field full"><span data-i18n="qPriceL">前台含税售价</span><div class="q-inputwrap"><input id="qPrice" data-q="price" type="number" min="0" step="100" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qPriceHint">顾客实际支付的含 VAT 金额（扣完优惠券后的成交价）</small></label>
+              <label class="q-field"><span data-i18n="qCostL">采购价（人民币）</span><div class="q-inputwrap"><input id="qCostRmb" data-q="costRmb" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">¥</span></div><small data-i18n="qCostHint">1688 / 工厂拿货价</small></label>
+              <label class="q-field"><span data-i18n="qFreightL">头程运费 / 件（¥）</span><div class="q-inputwrap"><input id="qFreightRmb" data-q="freightRmb" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">¥</span></div><small data-i18n="qFreightHint">中韩干线、清关、国内段等</small></label>
+              <label class="q-field full"><span data-i18n="qRateL">汇率（1 元 = ? 韩元）</span><div class="q-inputwrap"><input id="qRate" data-q="rate" type="number" min="1" step="0.01" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qRateHint">按你实际的换汇成本改，默认 195</small></label>
+            </div>
+
+            <div class="q-sec"><span class="n">2</span><span data-i18n="qSec2">平台费用与履约</span></div>
+            <div class="q-fields">
+              <label class="q-field full"><span data-i18n="qCategoryL">商品类目（自动带出佣金率）</span><select id="qCategory"></select></label>
+              <label class="q-field"><span data-i18n="qFeeL">平台佣金率（不含 VAT）</span><div class="q-inputwrap"><input id="qFeeRate" data-q="feeRate" type="number" min="0" max="50" step="0.1" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qFeeHint">系统会另加 10% VAT：10.8% → 实扣 11.88%</small></label>
+              <div class="q-field"><span data-i18n="qFulfillL">履约方式</span><div class="q-toggle"><button type="button" id="qFulfillRocket" data-qfulfill="rocket" data-i18n="qRocket">火箭仓</button><button type="button" id="qFulfillSeller" data-qfulfill="seller" data-i18n="qSeller">卖家自发货</button></div></div>
+              <label class="q-field full"><span id="qFulfillFeeL"></span><div class="q-inputwrap"><input id="qFulfillFee" type="number" min="0" step="10" inputmode="decimal"><span class="unit">₩</span></div><small id="qFulfillFeeHint"></small></label>
+            </div>
+
+            <div class="q-sec"><span class="n">3</span><span data-i18n="qSec3">广告与退货</span></div>
+            <div class="q-fields">
+              <label class="q-field"><span data-i18n="qRoasL">广告 ROAS（报表口径）</span><div class="q-inputwrap"><input id="qRoas" data-q="roas" type="number" min="0" step="10" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qRoasHint">不投广告填 0；300% = 卖 10,000 花 3,333 广告费</small></label>
+              <label class="q-field"><span data-i18n="qReturnRateL">退货率</span><div class="q-inputwrap"><input id="qReturnRate" data-q="returnRate" type="number" min="0" max="100" step="0.1" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qReturnRateHint">按最近 3 个月退货件数 ÷ 销售件数</small></label>
+              <label class="q-field full"><span data-i18n="qReturnLossL">每次退货损失（₩ / 件）</span><div class="q-inputwrap"><input id="qReturnLoss" data-q="returnLoss" type="number" min="0" step="100" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qReturnLossHint">退回运费 + 取件 / 重新上架 + 无法再售的损耗</small></label>
+            </div>
+            <p class="q-note" data-i18n="qInputNote">采购价和头程按人民币填，其他按韩元填。所有数据只保存在当前浏览器。</p>
+          </div>
+
+          <div class="q-result">
+            <div class="q-dark">
+              <div class="top"><span class="lbl" data-i18n="qProfitL">单件到手净利</span><span class="q-badge" id="qBadge"></span></div>
+              <div class="big" id="qProfit">—</div>
+              <div class="q-rmb" id="qProfitRmb"></div>
+              <div class="q-metrics">
+                <div class="m"><div class="ml" data-i18n="qNetMarginL">净利率（按售价）</div><div class="mv" id="qNetMargin">—</div></div>
+                <div class="m"><div class="ml" data-i18n="qBeL">保本 ROAS</div><div class="mv" id="qBeRoas">—</div></div>
+                <div class="m"><div class="ml" data-i18n="qRoiL">投入回报 ROI</div><div class="mv" id="qRoi">—</div></div>
+              </div>
+            </div>
+            <div class="q-ledger">
+              <h3 data-i18n="qLedgerTitle">成本瀑布账本</h3>
+              <div class="q-split" id="qSplit"></div>
+              <div id="qLedgerRows"></div>
+              <div class="q-goal">
+                <div class="q-goal-row"><label for="qTargetMargin" data-i18n="qTargetL">目标净利率</label><span><input id="qTargetMargin" data-q="targetMargin" type="number" min="0" max="80" step="1" inputmode="decimal"> %</span></div>
+                <div class="q-goal-row"><span data-i18n="qNeedPriceL">达到目标净利率的建议售价</span><b id="qNeedPrice">—</b></div>
+                <div class="q-goal-row"><span data-i18n="qMaxBuyL">最高采购价（含头程）</span><b id="qMaxBuy">—</b></div>
+                <div class="q-goal-sub" id="qGoalNote"></div>
+              </div>
+              <p class="q-note" data-i18n="qLedgerNote">平台佣金按含 10% VAT 计；广告费按报表 ROAS 换算后再加 10% VAT；售价先扣 10% VAT 再算净销售额。实际结算以 Wing 为准。</p>
+            </div>
+            <div class="q-actions">
+              <button class="btn" id="qCopy" type="button" data-i18n="qCopyBtn">复制测算摘要</button>
+              <button class="btn" id="qCsv" type="button" data-i18n="qCsvBtn">导出测算 CSV</button>
+              <button class="btn" id="qPrint" type="button" data-i18n="qPrintBtn">打印</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelS1" role="tabpanel" aria-labelledby="tabBtnS1">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2><span data-i18n="s1Title">2025 마진계산기</span><span class="tag" data-i18n="s1Tag">원본 수식 그대로</span></h2>
+              <p class="desc" data-i18n="s1Desc">옵션명·원가·최종 판매가·로켓수수료·광고비·반품률을 넣으면 최대원가, 마진, 마진율, END ROAS, 총 순익까지 바로 계산됩니다.</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <label class="field-inline"><span data-i18n="feeLabel">마켓 수수료율</span><input id="s1FeeRate" type="number" min="0" max="100" step="0.1" value="11"><span class="unit">%</span></label>
+            <span class="desc" style="margin:0" data-i18n="feeHint">원본 기본값 11% · 카테고리 수수료에 맞게 바꾸세요</span>
+            <span class="spacer"></span>
+            <button class="btn" id="s1Csv" type="button" data-i18n="csv">CSV 저장</button>
+            <button class="btn primary" id="s1Add" type="button" data-i18n="addRow">＋ 행 추가</button>
+          </div>
+          <div class="summary" id="s1Summary"></div>
+          <div class="scroll-hint" data-i18n="scrollHint">↔ 표를 옆으로 밀면 전체 열이 보여요</div>
+          <div class="table-wrap" id="s1Table"></div>
+          <button class="addrow" id="s1AddBottom" type="button" data-i18n="addRow">＋ 행 추가</button>
+          <details class="notes" open>
+            <summary data-i18n="notesTitle">계산식·주의사항 보기</summary>
+            <ul id="s1Notes"></ul>
+          </details>
+        </div>
+      </section>
+
+      <section id="panelS2" role="tabpanel" aria-labelledby="tabBtnS2" class="hide">
+        <p class="desc" style="margin:0 4px 14px" data-i18n="tab2Intro">원본 2번째 시트의 세 가지 계산기(채널별 마진 · ROAS 순익 · 제품 등록 가격)를 옮겼어요.</p>
+
+        <div class="subcard">
+          <div class="sub-toolbar">
+            <div>
+              <h3 data-i18n="chTitle">판매 채널별 마진 계산기</h3>
+              <p class="desc" data-i18n="chDesc">네이버·쿠팡의 구매가·판매가·배송비를 넣고 마켓 수수료·부가세·종소세를 뺀 최종 마진을 비교합니다.</p>
+            </div>
+            <div class="mini-rate">
+              <span class="ratebox"><span data-i18n="chNaver">네이버</span><input id="rateNaver" type="number" min="0" max="100" step="0.1" value="6">%</span>
+              <span class="ratebox"><span data-i18n="chCoupang">쿠팡</span><input id="rateCoupang" type="number" min="0" max="100" step="0.1" value="11">%</span>
+            </div>
+          </div>
+          <div class="scroll-hint" data-i18n="scrollHint">↔ 표를 옆으로 밀면 전체 열이 보여요</div>
+          <div class="table-wrap" id="channelTable"></div>
+          <details class="notes">
+            <summary data-i18n="notesTitle">계산식·주의사항 보기</summary>
+            <ul><li data-i18n="chNote">원본 시트와 같은 수식이에요.</li></ul>
+          </details>
+        </div>
+
+        <div class="subcard">
+          <div class="sub-toolbar">
+            <div>
+              <h3 data-i18n="roasTitle">ROAS 순익 계산기</h3>
+              <p class="desc" data-i18n="roasDesc">제품별 판매갯수·광고비를 넣으면 개당 순익, 마진율, ROAS, END ROAS, 최대 원가를 계산합니다.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="roasCsv" type="button" data-i18n="csv">CSV 저장</button>
+              <button class="btn primary" id="roasAdd" type="button" data-i18n="addRow">＋ 행 추가</button>
+            </div>
+          </div>
+          <div class="summary" id="roasSummary"></div>
+          <div class="scroll-hint" data-i18n="scrollHint">↔ 표를 옆으로 밀면 전체 열이 보여요</div>
+          <div class="table-wrap" id="roasTable"></div>
+          <button class="addrow" id="roasAddBottom" type="button" data-i18n="addRow">＋ 행 추가</button>
+          <details class="notes">
+            <summary data-i18n="notesTitle">계산식·주의사항 보기</summary>
+            <ul id="roasNotes"></ul>
+          </details>
+        </div>
+
+        <div class="subcard">
+          <div class="sub-toolbar">
+            <div>
+              <h3 data-i18n="priceTitle">제품 등록 가격</h3>
+              <p class="desc" data-i18n="priceDesc">판매 가격에 쿠팡은 20%, 오픈마켓은 40%를 더한 등록 가격을 계산합니다.</p>
+            </div>
+            <button class="btn primary" id="priceAdd" type="button" data-i18n="addRow">＋ 행 추가</button>
+          </div>
+          <div class="table-wrap" id="priceTable"></div>
+          <details class="notes">
+            <summary data-i18n="notesTitle">계산식·주의사항 보기</summary>
+            <ul><li data-i18n="priceNote">판매 가격 × 1.2 = 쿠팡, 판매 가격 × 1.4 = 오픈마켓.</li></ul>
+          </details>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div data-i18n="footer">힘찬(빌리브로) 공개 Google Sheet 「빌리브로 마진 계산기」의 구조를 옮긴 웹 계산기예요. 실제 정산·세금과 차이가 있을 수 있으니 참고용으로만 써 주세요.</div>
+      </footer>
+    </div>
+    <div class="toast" id="mToast"></div>
+    <div class="modal-backdrop" id="resetModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetModalMsg">
+        <p id="resetModalMsg" data-i18n="resetConfirm"></p>
+        <div class="modal-actions">
+          <button class="btn" id="resetCancel" type="button" data-i18n="cancel"></button>
+          <button class="btn danger-solid" id="resetDo" type="button" data-i18n="resetDo"></button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="mCopyModal" hidden>
+      <div class="modal copy-modal" role="dialog" aria-modal="true" aria-labelledby="mCopyModalTitle">
+        <p id="mCopyModalTitle"></p>
+        <p class="modal-note" id="mCopyModalHint"></p>
+        <textarea id="mCopyModalText" readonly spellcheck="false"></textarea>
+        <div class="modal-actions">
+          <button class="btn" id="mCopyModalSelect" type="button"></button>
+          <button class="btn primary" id="mCopyModalClose" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 <div class="toast" id="toast"></div>
 <div class="cmodal" id="copyModal" hidden>
@@ -280,7 +750,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 기간: 2026-12-01 ~ 2026-12-14  |  기간 구분: 일별  |  보고서 구조: 캠페인 > 광고그룹 > 상품 > 키워드"], [], ["날짜", "캠페인 이름", "캠페인 유형", "광고그룹", "광고 집행 상품명", "광고 집행 옵션 ID", "광고 노출 지면", "키워드", "노출수", "클릭수", "클릭률", "광고비", "총 주문수 (1일)", "총 판매수량 (1일)", "총 전환 매출액 (1일)", "총 주문수 (14일)", "총 판매수량 (14일)", "총 전환 매출액 (14일)", "직접 전환 매출액 (14일)", "간접 전환 매출액 (14일)", "광고수익률 (14일)"], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1794, 37, 2.06, 14050, 4, 4, 79600, 5, 5, 99500, 99500, 0, 708.2], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1758, 33, 1.88, 14120, 3, 3, 59700, 4, 4, 79600, 79600, 0, 563.7], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1760, 32, 1.82, 13430, 4, 4, 79600, 5, 5, 99500, 99500, 0, 740.9], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1818, 38, 2.09, 14610, 4, 4, 79600, 5, 5, 99500, 99500, 0, 681.0], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1604, 36, 2.24, 14130, 3, 3, 59700, 4, 4, 79600, 79600, 0, 563.3], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1825, 34, 1.86, 12840, 4, 4, 79600, 5, 5, 99500, 99500, 0, 774.9], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1322, 31, 2.34, 12100, 2, 2, 39800, 3, 3, 59700, 59700, 0, 493.4], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1708, 32, 1.87, 13390, 3, 3, 59700, 4, 4, 79600, 79600, 0, 594.5], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1688, 29, 1.72, 11870, 3, 3, 59700, 4, 4, 79600, 79600, 0, 670.6], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1529, 33, 2.16, 13200, 3, 3, 59700, 4, 4, 79600, 79600, 0, 603.0], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1933, 31, 1.6, 11980, 4, 4, 79600, 5, 5, 99500, 99500, 0, 830.6], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1962, 43, 2.19, 15980, 3, 3, 59700, 4, 4, 79600, 79600, 0, 498.1], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1872, 37, 1.98, 14660, 3, 3, 59700, 4, 4, 79600, 79600, 0, 543.0], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 500ml", 1427, 34, 2.38, 14340, 3, 3, 59700, 4, 4, 79600, 79600, 0, 555.1], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1221, 21, 1.72, 8020, 2, 2, 39800, 3, 3, 59700, 59700, 0, 744.4], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1314, 17, 1.29, 6590, 1, 1, 19900, 2, 2, 39800, 39800, 0, 603.9], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1439, 22, 1.53, 8530, 2, 2, 39800, 3, 3, 59700, 59700, 0, 699.9], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1132, 25, 2.21, 9650, 2, 2, 39800, 3, 3, 59700, 59700, 0, 618.7], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1257, 26, 2.07, 10360, 3, 3, 59700, 4, 4, 79600, 79600, 0, 768.3], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1522, 25, 1.64, 10540, 1, 1, 19900, 2, 2, 39800, 39800, 0, 377.6], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1407, 18, 1.28, 7640, 1, 1, 19900, 2, 2, 39800, 39800, 0, 520.9], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1300, 18, 1.38, 7440, 1, 1, 19900, 2, 2, 39800, 39800, 0, 534.9], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1034, 20, 1.93, 7450, 1, 1, 19900, 2, 2, 39800, 39800, 0, 534.2], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1295, 23, 1.78, 9640, 1, 1, 19900, 2, 2, 39800, 39800, 0, 412.9], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1226, 19, 1.55, 7530, 2, 2, 39800, 3, 3, 59700, 59700, 0, 792.8], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1251, 23, 1.84, 9260, 2, 2, 39800, 3, 3, 59700, 59700, 0, 644.7], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1565, 26, 1.66, 11170, 1, 1, 19900, 2, 2, 39800, 39800, 0, 356.3], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스테인리스 텀블러", 1037, 17, 1.64, 7150, 2, 2, 39800, 3, 3, 59700, 59700, 0, 835.0], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1560, 19, 1.22, 5360, 1, 1, 19900, 1, 1, 19900, 19900, 0, 371.3], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1305, 19, 1.46, 5340, 1, 1, 19900, 1, 1, 19900, 19900, 0, 372.7], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1671, 23, 1.38, 6770, 1, 1, 19900, 1, 1, 19900, 19900, 0, 293.9], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1595, 25, 1.57, 7360, 1, 1, 19900, 1, 1, 19900, 19900, 0, 270.4], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1927, 27, 1.4, 7780, 1, 1, 19900, 2, 2, 39800, 39800, 0, 511.6], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1664, 23, 1.38, 6350, 1, 1, 19900, 1, 1, 19900, 19900, 0, 313.4], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1270, 20, 1.57, 5620, 1, 1, 19900, 1, 1, 19900, 19900, 0, 354.1], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1330, 17, 1.28, 5170, 1, 1, 19900, 1, 1, 19900, 19900, 0, 384.9], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1429, 18, 1.26, 5030, 1, 1, 19900, 1, 1, 19900, 19900, 0, 395.6], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1484, 22, 1.48, 7100, 1, 1, 19900, 1, 1, 19900, 19900, 0, 280.3], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1445, 21, 1.45, 6130, 1, 1, 19900, 1, 1, 19900, 19900, 0, 324.6], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1599, 27, 1.69, 8440, 1, 1, 19900, 2, 2, 39800, 39800, 0, 471.6], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1516, 20, 1.32, 5600, 1, 1, 19900, 1, 1, 19900, 19900, 0, 355.4], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병", 1205, 19, 1.58, 5740, 1, 1, 19900, 1, 1, 19900, 19900, 0, 346.7], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 384, 6, 1.56, 2170, 1, 1, 19900, 1, 1, 19900, 19900, 0, 917.1], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 485, 6, 1.24, 1990, 1, 1, 19900, 1, 1, 19900, 19900, 0, 1000.0], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 530, 7, 1.32, 2700, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 428, 6, 1.4, 2200, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 513, 8, 1.56, 2750, 1, 1, 19900, 1, 1, 19900, 19900, 0, 723.6], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 463, 7, 1.51, 2660, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 366, 6, 1.64, 1990, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 381, 7, 1.84, 2680, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 428, 5, 1.17, 1850, 1, 1, 19900, 1, 1, 19900, 19900, 0, 1075.7], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 390, 7, 1.79, 2400, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 534, 7, 1.31, 2710, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 471, 8, 1.7, 2970, 1, 1, 19900, 1, 1, 19900, 19900, 0, 670.0], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 425, 6, 1.41, 2100, 1, 1, 19900, 1, 1, 19900, 19900, 0, 947.6], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "등산 보온병", 402, 6, 1.49, 2250, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 437, 4, 0.92, 1550, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 412, 5, 1.21, 1930, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 583, 5, 0.86, 1880, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 470, 5, 1.06, 2040, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 601, 6, 1.0, 2400, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 586, 6, 1.02, 2410, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 403, 4, 0.99, 1520, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 425, 5, 1.18, 1860, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 496, 5, 1.01, 2070, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 571, 4, 0.7, 1710, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 521, 6, 1.15, 2420, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 582, 5, 0.86, 2100, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 533, 5, 0.94, 1980, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "아기 보온병", 480, 5, 1.04, 2110, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 198, 3, 1.52, 1390, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 191, 2, 1.05, 910, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 257, 3, 1.17, 1210, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 243, 3, 1.23, 1340, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 238, 3, 1.26, 1260, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 261, 3, 1.15, 1210, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 250, 3, 1.2, 1340, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 226, 3, 1.33, 1350, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 241, 3, 1.24, 1300, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 206, 3, 1.46, 1320, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 220, 3, 1.36, 1270, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 253, 3, 1.19, 1330, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 297, 4, 1.35, 1800, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 세척솔", 219, 3, 1.37, 1340, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 1568, 25, 1.59, 10720, 1, 1, 19900, 1, 1, 19900, 19900, 0, 185.6], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 2109, 24, 1.14, 10570, 1, 1, 19900, 2, 2, 39800, 39800, 0, 376.5], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 1681, 24, 1.43, 9490, 1, 1, 19900, 2, 2, 39800, 39800, 0, 419.4], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 1775, 26, 1.46, 10630, 1, 1, 19900, 1, 1, 19900, 19900, 0, 187.2], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 2570, 29, 1.13, 12790, 1, 1, 19900, 2, 2, 39800, 39800, 0, 311.2], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 1820, 25, 1.37, 10660, 1, 1, 19900, 2, 2, 39800, 39800, 0, 373.4], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 1722, 23, 1.34, 9280, 1, 1, 19900, 1, 1, 19900, 19900, 0, 214.4], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 1835, 20, 1.09, 8240, 1, 1, 19900, 2, 2, 39800, 39800, 0, 483.0], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 2171, 25, 1.15, 10640, 1, 1, 19900, 1, 1, 19900, 19900, 0, 187.0], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 2266, 25, 1.1, 10090, 1, 1, 19900, 1, 1, 19900, 19900, 0, 197.2], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 2047, 24, 1.17, 10020, 1, 1, 19900, 2, 2, 39800, 39800, 0, 397.2], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 2199, 31, 1.41, 12270, 1, 1, 19900, 2, 2, 39800, 39800, 0, 324.4], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 2269, 27, 1.19, 12040, 1, 1, 19900, 1, 1, 19900, 19900, 0, 165.3], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "텀블러", 1968, 22, 1.12, 9530, 1, 1, 19900, 2, 2, 39800, 39800, 0, 417.6], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 688, 7, 1.02, 2600, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 712, 7, 0.98, 2850, 1, 1, 19900, 1, 1, 19900, 19900, 0, 698.2], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 667, 7, 1.05, 2620, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 582, 7, 1.2, 2830, 1, 1, 19900, 1, 1, 19900, 19900, 0, 703.2], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 809, 7, 0.87, 2840, 1, 1, 19900, 1, 1, 19900, 19900, 0, 700.7], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 589, 8, 1.36, 3090, 1, 1, 19900, 1, 1, 19900, 19900, 0, 644.0], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 569, 8, 1.41, 3120, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 605, 8, 1.32, 3130, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 564, 8, 1.42, 3290, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 556, 8, 1.44, 3110, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 621, 8, 1.29, 3200, 1, 1, 19900, 1, 1, 19900, 19900, 0, 621.9], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 815, 8, 0.98, 3240, 1, 1, 19900, 1, 1, 19900, 19900, 0, 614.2], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 647, 7, 1.08, 2770, 1, 1, 19900, 1, 1, 19900, 19900, 0, 718.4], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "물병", 576, 7, 1.22, 2800, 1, 1, 19900, 1, 1, 19900, 19900, 0, 710.7], ["2026-12-01", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 2382, 25, 1.05, 9080, 1, 1, 19900, 2, 2, 39800, 39800, 0, 438.3], ["2026-12-02", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 2804, 31, 1.11, 10320, 1, 1, 19900, 1, 1, 19900, 19900, 0, 192.8], ["2026-12-03", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 2699, 27, 1.0, 9520, 1, 1, 19900, 1, 1, 19900, 19900, 0, 209.0], ["2026-12-04", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 3023, 28, 0.93, 10710, 1, 1, 19900, 1, 1, 19900, 19900, 0, 185.8], ["2026-12-05", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 3228, 33, 1.02, 12460, 1, 1, 19900, 2, 2, 39800, 39800, 0, 319.4], ["2026-12-06", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 3330, 36, 1.08, 13010, 1, 1, 19900, 2, 2, 39800, 39800, 0, 305.9], ["2026-12-07", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 2596, 30, 1.16, 10400, 1, 1, 19900, 1, 1, 19900, 19900, 0, 191.3], ["2026-12-08", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 2589, 25, 0.97, 8500, 1, 1, 19900, 2, 2, 39800, 39800, 0, 468.2], ["2026-12-09", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 3086, 25, 0.81, 9310, 1, 1, 19900, 2, 2, 39800, 39800, 0, 427.5], ["2026-12-10", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 3233, 32, 0.99, 11810, 1, 1, 19900, 1, 1, 19900, 19900, 0, 168.5], ["2026-12-11", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 3313, 33, 1.0, 12380, 1, 1, 19900, 1, 1, 19900, 19900, 0, 160.7], ["2026-12-12", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 3458, 33, 0.95, 11110, 1, 1, 19900, 2, 2, 39800, 39800, 0, 358.2], ["2026-12-13", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 3519, 32, 0.91, 10830, 1, 1, 19900, 2, 2, 39800, 39800, 0, 367.5], ["2026-12-14", "AI스마트_보온병_주력", "AI스마트광고", "보온병_자동", "스테인리스 보온병 500ml", "7712345678", "비검색 영역", "-", 2740, 30, 1.09, 10200, 1, 1, 19900, 2, 2, 39800, 39800, 0, 390.2], ["2026-12-01", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 583, 10, 1.72, 4790, 1, 1, 19900, 1, 1, 19900, 19900, 0, 415.4], ["2026-12-02", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 482, 11, 2.28, 5270, 1, 1, 19900, 2, 2, 39800, 39800, 0, 755.2], ["2026-12-03", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 622, 11, 1.77, 4890, 1, 1, 19900, 2, 2, 39800, 39800, 0, 813.9], ["2026-12-04", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 632, 11, 1.74, 5070, 1, 1, 19900, 2, 2, 39800, 39800, 0, 785.0], ["2026-12-05", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 551, 15, 2.72, 6550, 1, 1, 19900, 2, 2, 39800, 39800, 0, 607.6], ["2026-12-06", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 602, 13, 2.16, 6080, 1, 1, 19900, 2, 2, 39800, 39800, 0, 654.6], ["2026-12-07", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 588, 11, 1.87, 4930, 1, 1, 19900, 1, 1, 19900, 19900, 0, 403.7], ["2026-12-08", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 589, 10, 1.7, 4840, 1, 1, 19900, 2, 2, 39800, 39800, 0, 822.3], ["2026-12-09", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 535, 10, 1.87, 4280, 1, 1, 19900, 1, 1, 19900, 19900, 0, 465.0], ["2026-12-10", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 473, 12, 2.54, 5560, 1, 1, 19900, 1, 1, 19900, 19900, 0, 357.9], ["2026-12-11", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 609, 14, 2.3, 6440, 1, 1, 19900, 2, 2, 39800, 39800, 0, 618.0], ["2026-12-12", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 622, 13, 2.09, 5610, 1, 1, 19900, 2, 2, 39800, 39800, 0, 709.4], ["2026-12-13", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 560, 14, 2.5, 6270, 1, 1, 19900, 2, 2, 39800, 39800, 0, 634.8], ["2026-12-14", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "대용량 보온병", 552, 11, 1.99, 5040, 1, 1, 19900, 2, 2, 39800, 39800, 0, 789.7], ["2026-12-01", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 383, 7, 1.83, 3050, 1, 1, 19900, 1, 1, 19900, 19900, 0, 652.5], ["2026-12-02", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 362, 7, 1.93, 3340, 1, 1, 19900, 1, 1, 19900, 19900, 0, 595.8], ["2026-12-03", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 386, 9, 2.33, 3950, 1, 1, 19900, 1, 1, 19900, 19900, 0, 503.8], ["2026-12-04", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 483, 10, 2.07, 4820, 1, 1, 19900, 1, 1, 19900, 19900, 0, 412.9], ["2026-12-05", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 519, 9, 1.73, 4280, 1, 1, 19900, 1, 1, 19900, 19900, 0, 465.0], ["2026-12-06", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 387, 8, 2.07, 3620, 1, 1, 19900, 1, 1, 19900, 19900, 0, 549.7], ["2026-12-07", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 475, 8, 1.68, 3700, 1, 1, 19900, 1, 1, 19900, 19900, 0, 537.8], ["2026-12-08", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 443, 9, 2.03, 3930, 1, 1, 19900, 1, 1, 19900, 19900, 0, 506.4], ["2026-12-09", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 384, 9, 2.34, 4280, 1, 1, 19900, 1, 1, 19900, 19900, 0, 465.0], ["2026-12-10", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 435, 9, 2.07, 4200, 1, 1, 19900, 1, 1, 19900, 19900, 0, 473.8], ["2026-12-11", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 508, 8, 1.57, 3730, 1, 1, 19900, 1, 1, 19900, 19900, 0, 533.5], ["2026-12-12", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 467, 9, 1.93, 4200, 1, 1, 19900, 1, 1, 19900, 19900, 0, 473.8], ["2026-12-13", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 424, 9, 2.12, 3880, 1, 1, 19900, 1, 1, 19900, 19900, 0, 512.9], ["2026-12-14", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스텐 보온병", 444, 9, 2.03, 4050, 1, 1, 19900, 1, 1, 19900, 19900, 0, 491.4], ["2026-12-01", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 219, 3, 1.37, 1830, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 171, 3, 1.75, 1930, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 214, 3, 1.4, 1750, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 240, 4, 1.67, 2350, 1, 1, 19900, 1, 1, 19900, 19900, 0, 846.8], ["2026-12-05", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 222, 5, 2.25, 3020, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 196, 4, 2.04, 2560, 1, 1, 19900, 1, 1, 19900, 19900, 0, 777.3], ["2026-12-07", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 169, 4, 2.37, 2310, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 207, 4, 1.93, 2560, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 184, 3, 1.63, 1880, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 177, 4, 2.26, 2250, 1, 1, 19900, 1, 1, 19900, 19900, 0, 884.4], ["2026-12-11", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 186, 3, 1.61, 1670, 1, 1, 19900, 1, 1, 19900, 19900, 0, 1191.6], ["2026-12-12", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 263, 4, 1.52, 2420, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 272, 4, 1.47, 2270, 1, 1, 19900, 1, 1, 19900, 19900, 0, 876.7], ["2026-12-14", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 추천", 180, 4, 2.22, 2340, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 121, 3, 2.48, 1620, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 160, 3, 1.88, 1580, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 152, 3, 1.97, 1660, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 175, 3, 1.71, 1520, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 157, 3, 1.91, 1700, 1, 1, 19900, 1, 1, 19900, 19900, 0, 1170.6], ["2026-12-06", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 183, 3, 1.64, 1690, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 126, 3, 2.38, 1530, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 131, 3, 2.29, 1670, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 128, 3, 2.34, 1760, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 150, 2, 1.33, 1020, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 149, 3, 2.01, 1590, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 148, 3, 2.03, 1640, 1, 1, 19900, 1, 1, 19900, 19900, 0, 1213.4], ["2026-12-13", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 166, 3, 1.81, 1650, 1, 1, 19900, 1, 1, 19900, 19900, 0, 1206.1], ["2026-12-14", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보온병 선물", 154, 2, 1.3, 1170, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 147, 3, 2.04, 1450, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 133, 2, 1.5, 940, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 142, 2, 1.41, 1060, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 147, 3, 2.04, 1380, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 133, 3, 2.26, 1480, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 121, 3, 2.48, 1540, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 111, 3, 2.7, 1610, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 127, 3, 2.36, 1410, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 121, 2, 1.65, 970, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 121, 2, 1.65, 930, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 132, 3, 2.27, 1540, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 144, 3, 2.08, 1550, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 173, 3, 1.73, 1430, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "보냉병", 148, 3, 2.03, 1550, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 75, 2, 2.67, 960, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 72, 2, 2.78, 1030, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 95, 2, 2.11, 930, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 76, 2, 2.63, 930, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 88, 2, 2.27, 980, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 94, 2, 2.13, 1030, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 87, 1, 1.15, 460, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 78, 2, 2.56, 980, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 89, 1, 1.12, 500, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 79, 2, 2.53, 900, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 90, 2, 2.22, 910, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 97, 2, 2.06, 900, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 98, 2, 2.04, 970, 1, 1, 19900, 1, 1, 19900, 19900, 0, 2051.5], ["2026-12-14", "수동_보온병_핵심키워드", "수동성과형", "보온병_수동", "스테인리스 보온병 500ml", "7712345678", "검색 영역", "스포츠 보온병", 82, 1, 1.22, 510, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 1695, 36, 2.12, 14190, 1, 1, 32900, 2, 2, 65800, 65800, 0, 463.7], ["2026-12-02", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2164, 33, 1.52, 13640, 1, 1, 32900, 2, 2, 65800, 65800, 0, 482.4], ["2026-12-03", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2296, 32, 1.39, 12460, 1, 1, 32900, 2, 2, 65800, 65800, 0, 528.1], ["2026-12-04", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2180, 38, 1.74, 15890, 1, 1, 32900, 2, 2, 65800, 65800, 0, 414.1], ["2026-12-05", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2714, 41, 1.51, 16310, 1, 1, 32900, 2, 2, 65800, 65800, 0, 403.4], ["2026-12-06", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2526, 40, 1.58, 15960, 1, 1, 32900, 2, 2, 65800, 65800, 0, 412.3], ["2026-12-07", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2033, 32, 1.57, 12490, 1, 1, 32900, 2, 2, 65800, 65800, 0, 526.8], ["2026-12-08", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2133, 33, 1.55, 12450, 1, 1, 32900, 2, 2, 65800, 65800, 0, 528.5], ["2026-12-09", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2213, 36, 1.63, 15040, 1, 1, 32900, 2, 2, 65800, 65800, 0, 437.5], ["2026-12-10", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2155, 37, 1.72, 14510, 1, 1, 32900, 2, 2, 65800, 65800, 0, 453.5], ["2026-12-11", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2160, 42, 1.94, 17830, 1, 1, 32900, 2, 2, 65800, 65800, 0, 369.0], ["2026-12-12", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2436, 39, 1.6, 16170, 2, 2, 65800, 3, 3, 98700, 98700, 0, 610.4], ["2026-12-13", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 2324, 44, 1.89, 16910, 2, 2, 65800, 3, 3, 98700, 98700, 0, 583.7], ["2026-12-14", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디 블렌더", 1971, 37, 1.88, 15260, 1, 1, 32900, 2, 2, 65800, 65800, 0, 431.2], ["2026-12-01", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 663, 11, 1.66, 5370, 1, 1, 32900, 1, 1, 32900, 32900, 0, 612.7], ["2026-12-02", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 674, 11, 1.63, 5840, 1, 1, 32900, 1, 1, 32900, 32900, 0, 563.4], ["2026-12-03", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 652, 10, 1.53, 4650, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 689, 10, 1.45, 4630, 1, 1, 32900, 1, 1, 32900, 32900, 0, 710.6], ["2026-12-05", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 848, 11, 1.3, 5200, 1, 1, 32900, 1, 1, 32900, 32900, 0, 632.7], ["2026-12-06", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 814, 13, 1.6, 6380, 1, 1, 32900, 1, 1, 32900, 32900, 0, 515.7], ["2026-12-07", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 526, 9, 1.71, 4580, 1, 1, 32900, 1, 1, 32900, 32900, 0, 718.3], ["2026-12-08", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 525, 10, 1.9, 4780, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 668, 11, 1.65, 5300, 1, 1, 32900, 1, 1, 32900, 32900, 0, 620.8], ["2026-12-10", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 715, 11, 1.54, 5560, 1, 1, 32900, 1, 1, 32900, 32900, 0, 591.7], ["2026-12-11", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 795, 11, 1.38, 5690, 1, 1, 32900, 1, 1, 32900, 32900, 0, 578.2], ["2026-12-12", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 681, 14, 2.06, 6610, 1, 1, 32900, 1, 1, 32900, 32900, 0, 497.7], ["2026-12-13", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 696, 13, 1.87, 6340, 1, 1, 32900, 1, 1, 32900, 32900, 0, 518.9], ["2026-12-14", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "이유식 블렌더", 554, 10, 1.81, 5120, 1, 1, 32900, 1, 1, 32900, 32900, 0, 642.6], ["2026-12-01", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 593, 9, 1.52, 3690, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 563, 10, 1.78, 4120, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 641, 10, 1.56, 4220, 1, 1, 32900, 1, 1, 32900, 32900, 0, 779.6], ["2026-12-04", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 564, 13, 2.3, 4830, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 629, 14, 2.23, 5950, 1, 1, 32900, 1, 1, 32900, 32900, 0, 552.9], ["2026-12-06", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 708, 11, 1.55, 4640, 1, 1, 32900, 1, 1, 32900, 32900, 0, 709.1], ["2026-12-07", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 621, 9, 1.45, 3840, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 566, 10, 1.77, 3890, 1, 1, 32900, 1, 1, 32900, 32900, 0, 845.8], ["2026-12-09", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 663, 12, 1.81, 4860, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 580, 12, 2.07, 4730, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 541, 11, 2.03, 4480, 1, 1, 32900, 1, 1, 32900, 32900, 0, 734.4], ["2026-12-12", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 680, 11, 1.62, 4300, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 589, 11, 1.87, 4130, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "미니 믹서", 662, 11, 1.66, 4700, 1, 1, 32900, 1, 1, 32900, 32900, 0, 700.0], ["2026-12-01", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 743, 12, 1.62, 5550, 1, 1, 32900, 1, 1, 32900, 32900, 0, 592.8], ["2026-12-02", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 815, 12, 1.47, 5680, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 910, 15, 1.65, 7310, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 924, 16, 1.73, 7320, 1, 1, 32900, 1, 1, 32900, 32900, 0, 449.5], ["2026-12-05", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 1113, 17, 1.53, 8740, 1, 1, 32900, 1, 1, 32900, 32900, 0, 376.4], ["2026-12-06", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 1069, 17, 1.59, 7720, 1, 1, 32900, 1, 1, 32900, 32900, 0, 426.2], ["2026-12-07", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 987, 13, 1.32, 6330, 1, 1, 32900, 1, 1, 32900, 32900, 0, 519.7], ["2026-12-08", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 869, 16, 1.84, 8050, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 761, 14, 1.84, 6360, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 930, 14, 1.51, 6920, 1, 1, 32900, 1, 1, 32900, 32900, 0, 475.4], ["2026-12-11", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 942, 13, 1.38, 6390, 1, 1, 32900, 1, 1, 32900, 32900, 0, 514.9], ["2026-12-12", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 1166, 17, 1.46, 8640, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 915, 16, 1.75, 8010, 1, 1, 32900, 1, 1, 32900, 32900, 0, 410.7], ["2026-12-14", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "블렌더", 856, 13, 1.52, 5740, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 792, 12, 1.52, 6700, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 703, 13, 1.85, 7380, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 877, 12, 1.37, 6810, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 1004, 15, 1.49, 9400, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 882, 15, 1.7, 9590, 1, 1, 32900, 1, 1, 32900, 32900, 0, 343.1], ["2026-12-06", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 975, 13, 1.33, 7360, 1, 1, 32900, 1, 1, 32900, 32900, 0, 447.0], ["2026-12-07", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 838, 13, 1.55, 7990, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 938, 13, 1.39, 7450, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 830, 11, 1.33, 6850, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 757, 11, 1.45, 6200, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 916, 15, 1.64, 8320, 1, 1, 32900, 1, 1, 32900, 32900, 0, 395.4], ["2026-12-12", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 897, 14, 1.56, 9060, 1, 1, 32900, 1, 1, 32900, 32900, 0, 363.1], ["2026-12-13", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 849, 15, 1.77, 9000, 1, 1, 32900, 1, 1, 32900, 32900, 0, 365.6], ["2026-12-14", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "다지기", 742, 11, 1.48, 6270, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 241, 4, 1.66, 2110, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 299, 5, 1.67, 2610, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 247, 4, 1.62, 2080, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 262, 5, 1.91, 2610, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 400, 6, 1.5, 3040, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 288, 5, 1.74, 2480, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 280, 4, 1.43, 1900, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 332, 5, 1.51, 2480, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 302, 4, 1.32, 1960, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 331, 5, 1.51, 2590, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 281, 5, 1.78, 2410, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 337, 6, 1.78, 2900, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 303, 5, 1.65, 2770, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "핸디블렌더", 297, 5, 1.68, 2520, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 230, 4, 1.74, 2270, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 275, 3, 1.09, 1550, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 304, 4, 1.32, 2400, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 277, 4, 1.44, 2170, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 284, 5, 1.76, 2980, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 323, 3, 0.93, 1770, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 216, 4, 1.85, 2380, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 219, 3, 1.37, 1800, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 271, 3, 1.11, 1660, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 288, 4, 1.39, 2070, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 259, 4, 1.54, 2110, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 343, 4, 1.17, 2330, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 310, 4, 1.29, 2290, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "검색 영역", "전동 휘핑기", 301, 3, 1.0, 1580, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 2944, 25, 0.85, 6540, 1, 1, 32900, 1, 1, 32900, 32900, 0, 503.1], ["2026-12-02", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3487, 27, 0.77, 7110, 1, 1, 32900, 1, 1, 32900, 32900, 0, 462.7], ["2026-12-03", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3553, 22, 0.62, 5400, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3619, 30, 0.83, 7690, 1, 1, 32900, 1, 1, 32900, 32900, 0, 427.8], ["2026-12-05", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3735, 27, 0.72, 6940, 1, 1, 32900, 1, 1, 32900, 32900, 0, 474.1], ["2026-12-06", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3901, 29, 0.74, 7850, 1, 1, 32900, 1, 1, 32900, 32900, 0, 419.1], ["2026-12-07", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3375, 27, 0.8, 6660, 1, 1, 32900, 1, 1, 32900, 32900, 0, 494.0], ["2026-12-08", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3965, 28, 0.71, 6940, 1, 1, 32900, 1, 1, 32900, 32900, 0, 474.1], ["2026-12-09", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 4110, 24, 0.58, 6340, 1, 1, 32900, 1, 1, 32900, 32900, 0, 518.9], ["2026-12-10", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 4166, 29, 0.7, 6910, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3291, 27, 0.82, 6440, 1, 1, 32900, 1, 1, 32900, 32900, 0, 510.9], ["2026-12-12", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 4981, 31, 0.62, 8420, 1, 1, 32900, 1, 1, 32900, 32900, 0, 390.7], ["2026-12-13", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 3931, 29, 0.74, 6920, 1, 1, 32900, 1, 1, 32900, 32900, 0, 475.4], ["2026-12-14", "매출최적화_블렌더_확장", "매출최적화광고", "블렌더_자동", "무선 핸디 블렌더 400ml", "8823456123", "비검색 영역", "-", 2942, 25, 0.85, 6260, 1, 1, 32900, 1, 1, 32900, 32900, 0, 525.6], ["2026-12-01", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 752, 12, 1.6, 4720, 1, 1, 9900, 2, 2, 19800, 19800, 0, 419.5], ["2026-12-02", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 548, 12, 2.19, 5120, 1, 1, 9900, 1, 1, 9900, 9900, 0, 193.4], ["2026-12-03", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 638, 11, 1.72, 4310, 1, 1, 9900, 2, 2, 19800, 19800, 0, 459.4], ["2026-12-04", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 685, 12, 1.75, 5410, 1, 1, 9900, 2, 2, 19800, 19800, 0, 366.0], ["2026-12-05", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 753, 12, 1.59, 4860, 1, 1, 9900, 1, 1, 9900, 9900, 0, 203.7], ["2026-12-06", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 810, 11, 1.36, 4790, 1, 1, 9900, 2, 2, 19800, 19800, 0, 413.4], ["2026-12-07", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 601, 12, 2.0, 4890, 1, 1, 9900, 1, 1, 9900, 9900, 0, 202.5], ["2026-12-08", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 694, 10, 1.44, 3980, 1, 1, 9900, 2, 2, 19800, 19800, 0, 497.5], ["2026-12-09", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 545, 9, 1.65, 3660, 1, 1, 9900, 1, 1, 9900, 9900, 0, 270.5], ["2026-12-10", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 685, 12, 1.75, 4860, 1, 1, 9900, 2, 2, 19800, 19800, 0, 407.4], ["2026-12-11", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 785, 11, 1.4, 4390, 1, 1, 9900, 2, 2, 19800, 19800, 0, 451.0], ["2026-12-12", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 871, 12, 1.38, 5420, 1, 1, 9900, 2, 2, 19800, 19800, 0, 365.3], ["2026-12-13", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 811, 11, 1.36, 4980, 1, 1, 9900, 1, 1, 9900, 9900, 0, 198.8], ["2026-12-14", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱", 622, 10, 1.61, 4480, 1, 1, 9900, 1, 1, 9900, 9900, 0, 221.0], ["2026-12-01", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 341, 7, 2.05, 3650, 1, 1, 9900, 1, 1, 9900, 9900, 0, 271.2], ["2026-12-02", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 393, 6, 1.53, 3000, 1, 1, 9900, 1, 1, 9900, 9900, 0, 330.0], ["2026-12-03", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 292, 6, 2.05, 2830, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 386, 6, 1.55, 3140, 1, 1, 9900, 1, 1, 9900, 9900, 0, 315.3], ["2026-12-05", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 445, 7, 1.57, 3570, 1, 1, 9900, 1, 1, 9900, 9900, 0, 277.3], ["2026-12-06", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 425, 7, 1.65, 3460, 1, 1, 9900, 1, 1, 9900, 9900, 0, 286.1], ["2026-12-07", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 335, 6, 1.79, 3200, 1, 1, 9900, 1, 1, 9900, 9900, 0, 309.4], ["2026-12-08", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 384, 6, 1.56, 3020, 1, 1, 9900, 1, 1, 9900, 9900, 0, 327.8], ["2026-12-09", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 284, 6, 2.11, 3060, 1, 1, 9900, 1, 1, 9900, 9900, 0, 323.5], ["2026-12-10", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 308, 6, 1.95, 3210, 1, 1, 9900, 1, 1, 9900, 9900, 0, 308.4], ["2026-12-11", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 436, 7, 1.61, 3310, 1, 1, 9900, 1, 1, 9900, 9900, 0, 299.1], ["2026-12-12", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 431, 6, 1.39, 3160, 1, 1, 9900, 1, 1, 9900, 9900, 0, 313.3], ["2026-12-13", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 359, 6, 1.67, 2950, 1, 1, 9900, 1, 1, 9900, 9900, 0, 335.6], ["2026-12-14", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 스크레이퍼", 381, 6, 1.57, 2760, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 318, 5, 1.57, 2770, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 228, 5, 2.19, 2670, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 262, 6, 2.29, 3050, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 248, 5, 2.02, 2760, 1, 1, 9900, 1, 1, 9900, 9900, 0, 358.7], ["2026-12-05", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 275, 6, 2.18, 3390, 1, 1, 9900, 1, 1, 9900, 9900, 0, 292.0], ["2026-12-06", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 307, 5, 1.63, 2580, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 300, 5, 1.67, 2560, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 280, 4, 1.43, 2120, 1, 1, 9900, 1, 1, 9900, 9900, 0, 467.0], ["2026-12-09", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 290, 4, 1.38, 2160, 1, 1, 9900, 1, 1, 9900, 9900, 0, 458.3], ["2026-12-10", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 261, 5, 1.92, 2560, 1, 1, 9900, 1, 1, 9900, 9900, 0, 386.7], ["2026-12-11", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 324, 6, 1.85, 2970, 1, 1, 9900, 1, 1, 9900, 9900, 0, 333.3], ["2026-12-12", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 337, 5, 1.48, 2610, 1, 1, 9900, 1, 1, 9900, 9900, 0, 379.3], ["2026-12-13", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 369, 5, 1.36, 2730, 1, 1, 9900, 1, 1, 9900, 9900, 0, 362.6], ["2026-12-14", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "실리콘 주걱 세트", 301, 4, 1.33, 1980, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 326, 7, 2.15, 3730, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 311, 7, 2.25, 3740, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 341, 7, 2.05, 3640, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 395, 7, 1.77, 3400, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 422, 7, 1.66, 3810, 1, 1, 9900, 1, 1, 9900, 9900, 0, 259.8], ["2026-12-06", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 395, 8, 2.03, 3900, 1, 1, 9900, 1, 1, 9900, 9900, 0, 253.8], ["2026-12-07", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 320, 7, 2.19, 3780, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 394, 7, 1.78, 3460, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 321, 6, 1.87, 2920, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 367, 6, 1.63, 2990, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 438, 7, 1.6, 3550, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 436, 9, 2.06, 4710, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 391, 9, 2.3, 4990, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주걱", 343, 6, 1.75, 3150, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 158, 2, 1.27, 860, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 146, 3, 2.05, 1210, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 160, 2, 1.25, 870, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 160, 2, 1.25, 780, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 150, 3, 2.0, 1290, 1, 1, 9900, 1, 1, 9900, 9900, 0, 767.4], ["2026-12-06", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 153, 3, 1.96, 1320, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 130, 2, 1.54, 880, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 148, 3, 2.03, 1200, 1, 1, 9900, 1, 1, 9900, 9900, 0, 825.0], ["2026-12-09", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 125, 3, 2.4, 1290, 1, 1, 9900, 1, 1, 9900, 9900, 0, 767.4], ["2026-12-10", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 125, 2, 1.6, 830, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 184, 3, 1.63, 1240, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 197, 3, 1.52, 1310, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 196, 3, 1.53, 1290, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방 툴", 168, 2, 1.19, 880, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 292, 4, 1.37, 1970, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 283, 4, 1.41, 2190, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 314, 5, 1.59, 2760, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 287, 4, 1.39, 1940, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 366, 6, 1.64, 2960, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 312, 4, 1.28, 2040, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 304, 4, 1.32, 1910, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 279, 4, 1.43, 1940, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 319, 4, 1.25, 2230, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 248, 5, 2.02, 2390, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 352, 5, 1.42, 2510, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 325, 5, 1.54, 2450, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 342, 5, 1.46, 2530, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "주방용품", 277, 5, 1.81, 2740, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 200, 3, 1.5, 1610, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 182, 3, 1.65, 1480, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-03", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 159, 2, 1.26, 1080, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-04", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 223, 3, 1.35, 1520, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-05", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 234, 3, 1.28, 1420, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 203, 3, 1.48, 1610, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 161, 3, 1.86, 1560, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 156, 3, 1.92, 1620, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 162, 3, 1.85, 1580, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 215, 3, 1.4, 1530, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-11", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 220, 3, 1.36, 1550, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-12", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 204, 4, 1.96, 2090, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-13", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 188, 3, 1.6, 1600, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "검색 영역", "빵틀", 193, 3, 1.55, 1520, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-01", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1502, 11, 0.73, 2890, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-02", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1588, 10, 0.63, 2700, 1, 1, 9900, 1, 1, 9900, 9900, 0, 366.7], ["2026-12-03", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1390, 10, 0.72, 2750, 1, 1, 9900, 1, 1, 9900, 9900, 0, 360.0], ["2026-12-04", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1395, 14, 1.0, 3660, 1, 1, 9900, 1, 1, 9900, 9900, 0, 270.5], ["2026-12-05", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1746, 12, 0.69, 3240, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-06", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1660, 12, 0.72, 3280, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-07", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1437, 12, 0.84, 2860, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-08", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1359, 10, 0.74, 2500, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-09", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1513, 12, 0.79, 3150, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-10", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1221, 10, 0.82, 2500, 1, 1, 9900, 1, 1, 9900, 9900, 0, 396.0], ["2026-12-11", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1454, 13, 0.89, 3230, 1, 1, 9900, 1, 1, 9900, 9900, 0, 306.5], ["2026-12-12", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1687, 12, 0.71, 3030, 1, 1, 9900, 1, 1, 9900, 9900, 0, 326.7], ["2026-12-13", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1799, 11, 0.61, 2690, 0, 0, 0, 0, 0, 0, 0, 0, 0.0], ["2026-12-14", "AI스마트_주방용품_테스트", "AI스마트광고", "주방_테스트", "실리콘 주방 스크레이퍼 3종", "9934127788", "비검색 영역", "-", 1249, 11, 0.88, 3020, 0, 0, 0, 0, 0, 0, 0, 0, 0.0]];
 
 </script>
-<script>
+<script id="ads-script">
 (function(){
   'use strict';
 
@@ -870,7 +1340,6 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function applyStatic(){
     var l = L();
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'ko';
-    document.title = state.lang === 'zh' ? 'Coupang 广告分析器' : '쿠팡 광고 분석기';
     $('hTitle').textContent = l.title;
     $('hSub').textContent = l.sub;
     $('pickBtn').textContent = l.upload;
@@ -1482,6 +1951,1164 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   }
 
   boot();
+})();
+</script>
+<script id="margin-script">
+(function(){
+  'use strict';
+
+  var STORAGE_KEY = 'billybro_margin_calc_v1';
+
+  var I18N = {
+    ko: {
+      title: 'Kpang(케이팡) 마진 계산기',
+      sub: '힘찬의 2025 마진계산기 구조를 그대로 옮긴 웹 버전 · 입력 즉시 자동 계산',
+      tabQuick: '빠른 순익 계산',
+      tab1: '2025 마진계산기',
+      tab2: '마진 계산기 · ROAS 순익',
+      qPill: 'Coupang 상품 올리기 전 · 한 개부터 먼저 계산',
+      qTitle: '이 가격에 팔면, 한 개에 얼마 남을까요?',
+      qIntro: '위안 매입가·중국→한국 운송비·환율·광고 ROAS만 넣으면 개당 순익, 손익분기 ROAS, 최대 매입가, 목표 마진 판매가를 바로 보여드려요.',
+      qPresets: '예시:',
+      qPreset1: '보온병', qPreset2: '주방 실리콘 매트 4P', qPreset3: '캠핑 접이식 수납함',
+      qSec1: '판매가와 매입', qSec2: '수수료와 배송', qSec3: '광고와 반품', qSec4: '목표',
+      qPriceL: '프론트 포함 판매가', qPriceHint: '고객이 실제로 내는 VAT 포함 금액 (쿠폰 할인 반영)',
+      qCostL: '매입가 (위안)', qCostHint: '1688 / 공장 도매가',
+      qFreightL: '중국→한국 운송비 / 개 (¥)', qFreightHint: '항공·해운·통관·국내 구간 포함',
+      qRateL: '환율 (1위안 = ?원)', qRateHint: '실제 환전·결제 환율로 바꾸세요. 기본 195',
+      qCategoryL: '상품 카테고리 (수수료율 자동 입력)', qFeeL: '플랫폼 수수료율 (VAT 별도)',
+      qFeeHint: '10% VAT가 자동으로 붙어요. 10.8% → 실제 11.88%',
+      qFulfillL: '배송 방식', qRocket: '로켓그로스', qSeller: '셀러 자체배송',
+      qFulfillFeeRocket: '로켓그로스 입출고+배송비 (₩ / 개)', qFulfillFeeSeller: '택배비+포장비 (₩ / 개)',
+      qFulfillHintRocket: 'Wing의 실제 청구 금액을 넣으세요. 프로모션 최저가 약 1,950원', qFulfillHintSeller: '국내 택배비 + 포장재 비용',
+      qRoasL: '광고 ROAS (보고서 기준)', qRoasHint: '광고 안 하면 0. 300% = 10,000원 팔 때 광고비 3,333원',
+      qReturnRateL: '반품률', qReturnRateHint: '최근 3개월 반품 건수 ÷ 판매 건수',
+      qReturnLossL: '반품 1건당 손실 (₩)', qReturnLossHint: '왕복 배송 + 회수·재입고 + 재판매 불가 손실',
+      qInputNote: '매입가와 운송비는 위안, 나머지는 원으로 입력하세요. 입력값은 이 브라우저에만 저장됩니다.',
+      qProfitL: '개당 실제 순익', qNetMarginL: '순익률 (판매가 기준)', qBeL: '손익분기 ROAS', qRoiL: '투자수익률 ROI',
+      qLedgerTitle: '원가 흐름표', qTargetL: '목표 순익률',
+      qNeedPriceL: '목표 순익률에 맞는 권장 판매가', qMaxBuyL: '최대 매입가 (운송비 포함)',
+      qLedgerNote: '플랫폼 수수료에 10% VAT, 광고비는 보고서 ROAS로 환산한 뒤 10% VAT를 더했어요. 판매가는 10% VAT를 뺀 순매출로 계산합니다. 실제 정산은 Wing 기준입니다.',
+      qCopyBtn: '계산 요약 복사', qCsvBtn: '계산 CSV', qPrintBtn: '인쇄',
+      qCopyDone: '계산 요약을 복사했어요', qCopyFail: '복사하지 못했어요. 길게 눌러 직접 선택해 주세요.',
+      qBadgeGood: '흑자', qBadgeBad: '적자', qBadgeTarget: '목표 달성',
+      qNoPrice: '판매가를 입력하면 바로 계산돼요', qNoBe: '계산 불가 (광고 전 이익 ≤ 0)',
+      qBadgeSub: '목표 {t}%까지 {d}%p 남음', qBadgeOver: '목표보다 {d}%p 높음',
+      qGoalNeed: '현재 원가·광고·반품 조건에서 목표 {t}%를 남기려면 이 판매가가 필요해요.',
+      qGoalCannot: '현재 수수료·광고·목표 구조로는 판매가를 올려도 목표 순익률에 닿지 않아요.',
+      qGoalMax: '목표 {t}% 기준, 현재 판매가에서 쓸 수 있는 최대 매입가(운송비 포함)예요.',
+      qGoalMaxNow: '현재 매입가 {c}¥보다 {d}¥ 낮아야 목표를 지켜요.', qGoalMaxOk: '현재 매입가로도 목표를 지킬 수 있어요.',
+      copyTitle: '복사할 텍스트', copyHint: '아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.', close: '닫기', selectAll: '전체 선택',
+      qRowPrice: '포함 판매가', qRowVat: 'VAT (10%)', qRowNet: '순매출 (VAT 제외)', qRowFee: '플랫폼 수수료 (VAT 포함)', qRowFulfill: '배송·처리비', qRowAd: '광고비 (VAT 포함, ROAS {r}%)', qRowReturn: '반품 예상 손실', qRowCost: '매입가 + 운송비', qRowTotal: '개당 순익',
+      qRoasOff: '광고 없음', qCopyTitle: '[Kpang Coupang 순익 계산]',
+      reset: '샘플로 되돌리기',
+      print: '인쇄',
+      csv: 'CSV 저장',
+      addRow: '＋ 행 추가',
+      feeLabel: '마켓 수수료율',
+      feeHint: '원본 기본값 11% · 카테고리 수수료에 맞게 바꾸세요',
+      notesTitle: '계산식·주의사항 보기',
+      scrollHint: '↔ 표를 옆으로 밀면 전체 열이 보여요',
+      s1Title: '2025 마진계산기',
+      s1Tag: '원본 수식 그대로',
+      s1Desc: '옵션명·원가·최종 판매가·로켓수수료·광고비·반품률을 넣으면 최대원가, 마진, 마진율, END ROAS, 총 순익까지 바로 계산됩니다.',
+      s1Group1: '마진 체크',
+      s1Group2: 'ROAS 계산기',
+      s1Group3: '예상데이터',
+      s1Cols: ['옵션명','제품 원가','최종 판매가','최대원가','로켓수수료','마켓수수료','부가세','마진','마진율','END ROAS','판매갯수','광고비용','매출','총 순익','ROAS','반품율','반품 예상갯수','반품 회수비','반품 재입고비'],
+      s1ColSub: ['','','','20% 기준','','','','','','','','','','','','','','부가세 별도','부가세 별도'],
+      s1Notes: [
+        '<b>최대원가</b> = 최종 판매가 − 마켓수수료 − 최종 판매가 ÷ 4.5 − 로켓수수료. 원본 시트 기준으로 마진율 약 20%가 남는 최대 매입가예요.',
+        '<b>END ROAS</b> = 최종 판매가 ÷ 개당 마진. 광고 ROAS가 END ROAS보다 낮게 나오면 광고로는 손해라는 뜻이에요.',
+        '<b>부가세</b> = 판매가×10/110 − 원가×10/110 − 로켓수수료×10/110 − 마켓수수료×10/110. 실제 납부액은 세무사 확인이 필요해요.',
+        '<b>총 순익</b> = 판매가×갯수 − 원가×갯수 − 로켓수수료×갯수 − 마켓수수료×갯수 − 부가세×갯수 − 광고비용 − 반품 비용. 반품 비용은 회수비·재입고비에서 부가세 10%를 뺀 금액으로 계산해요.',
+        '마켓 수수료율 기본값은 11%예요. 카테고리별 실제 요율로 바꿔 주세요.'
+      ],
+      sumRevenue: '총 매출',
+      sumAd: '총 광고비',
+      sumProfit: '총 순익',
+      sumRoas: '전체 ROAS',
+      sumUnits: '판매 {n}개',
+      sumReturns: '예상 반품 {n}개',
+      sumProfitSub: '광고비·반품 비용 반영 후',
+      sumRoasSub: '총 매출 ÷ 총 광고비',
+      tab2Intro: '원본 2번째 시트의 세 가지 계산기(채널별 마진 · ROAS 순익 · 제품 등록 가격)를 옮겼어요.',
+      chTitle: '판매 채널별 마진 계산기',
+      chDesc: '네이버·쿠팡의 구매가·판매가·배송비를 넣고 마켓 수수료·부가세·종소세를 뺀 최종 마진을 비교합니다.',
+      chNaver: '네이버',
+      chCoupang: '쿠팡',
+      chCols: ['판매 채널','구매 가격','판매 가격','로켓 배송비','마켓 수수료','부가세','종소세','마진','최종 마진','마진율'],
+      chNote: '원본 시트와 같은 수식이에요. 네이버 행은 로켓 배송비를 더한 금액에 수수료·부가세가 붙고, 쿠팡 행은 로켓 배송비를 매출에서 빼는 원본 방식을 그대로 따릅니다. 종소세는 마진의 15%로 계산해요.',
+      roasTitle: 'ROAS 순익 계산기',
+      roasDesc: '제품별 판매갯수·광고비를 넣으면 개당 순익, 마진율, ROAS, END ROAS, 최대 원가를 계산합니다.',
+      roasCols: ['제품 명','제품 원가','갯수','실제 판매가격','쿠팡 판매가','수수료','부가세','1개당 순익','마진율','광고비용','매출','순익','ROAS','END ROAS','최대 원가'],
+      roasNotes: [
+        '수수료 = 실제 판매가격 × 11%, 부가세 = 실제 판매가격×10% − 제품 원가×10%.',
+        '1개당 순익 = 실제 판매가격 − 수수료 − 제품 원가 − 부가세. 마진율 = 1개당 순익 ÷ 실제 판매가격.',
+        '매출 = 갯수 × 실제 판매가격. 순익 = 매출 − 원가×갯수 − 광고비용 − 수수료×갯수 − 부가세×갯수. (원본에서 부가세가 1개분만 빠지던 부분은 갯수만큼 반영하도록 보정했어요.)',
+        'END ROAS = 쿠팡 판매가 ÷ 1개당 순익 × 1.1. 최대 원가 = 실제 판매가격 − 수수료 − 실제 판매가격 ÷ 3.4.'
+      ],
+      priceTitle: '제품 등록 가격',
+      priceDesc: '판매 가격에 쿠팡은 20%, 오픈마켓은 40%를 더한 등록 가격을 계산합니다.',
+      priceCols: ['판매 제품','구매 가격','판매 가격','쿠팡','오픈마켓'],
+      priceNote: '원본 시트 그대로 판매 가격 × 1.2 = 쿠팡, 판매 가격 × 1.4 = 오픈마켓으로 계산해요.',
+      footer: '힘찬(빌리브로) 공개 Google Sheet 「빌리브로 마진 계산기」의 구조를 옮긴 웹 계산기예요. 실제 정산·세금과 차이가 있을 수 있으니 참고용으로만 써 주세요.',
+      resetConfirm: '샘플 데이터로 되돌릴까요? 입력한 내용은 사라져요.',
+      cancel: '취소',
+      resetDo: '되돌리기',
+      saved: '저장했어요',
+      csvDone: 'CSV 파일을 만들었어요'
+    },
+    zh: {
+      title: 'Kpang(케이팡) 利润计算器',
+      sub: '按 힘찬(Billybro) 2025 利润表结构复刻 · 中文优化版',
+      tabQuick: '快速净利测算',
+      tab1: '2025 利润表（原版复刻）',
+      tab2: '渠道利润 · ROAS 净利润',
+      qPill: 'Coupang 上架前 · 先算这一单',
+      qTitle: '这个价格卖，最后能赚多少？',
+      qIntro: '输入人民币采购价、头程、汇率和广告 ROAS，马上看到单件到手净利、保本 ROAS、最高拿货价和建议售价。',
+      qPresets: '示例：',
+      qPreset1: '保温杯', qPreset2: '厨房硅胶垫 4P', qPreset3: '露营收纳箱',
+      qSec1: '售价与货源', qSec2: '平台费用与履约', qSec3: '广告与退货', qSec4: '目标',
+      qPriceL: '前台含税售价', qPriceHint: '顾客实际支付的含 VAT 金额（扣完优惠券后的成交价）',
+      qCostL: '采购价（人民币）', qCostHint: '1688 / 工厂拿货价',
+      qFreightL: '头程运费 / 件（¥）', qFreightHint: '中韩干线、清关、国内段等',
+      qRateL: '汇率（1 元 = ? 韩元）', qRateHint: '按你实际的换汇成本改，默认 195',
+      qCategoryL: '商品类目（自动带出佣金率）', qFeeL: '平台佣金率（不含 VAT）',
+      qFeeHint: '系统会另加 10% VAT：10.8% → 实扣 11.88%',
+      qFulfillL: '履约方式', qRocket: '火箭仓', qSeller: '卖家自发货',
+      qFulfillFeeRocket: '火箭仓入出库+配送费（₩ / 件）', qFulfillFeeSeller: '快递+包装费（₩ / 件）',
+      qFulfillHintRocket: '按 Wing 实际账单填；活动期最低约 1,950', qFulfillHintSeller: '韩国国内快递 + 包材',
+      qRoasL: '广告 ROAS（报表口径）', qRoasHint: '不投广告填 0；300% = 卖 10,000 花 3,333 广告费',
+      qReturnRateL: '退货率', qReturnRateHint: '按最近 3 个月退货件数 ÷ 销售件数',
+      qReturnLossL: '每次退货损失（₩ / 件）', qReturnLossHint: '往返运费 + 取件 / 重新上架 + 无法再售的损耗',
+      qInputNote: '采购价和头程按人民币填，其他按韩元填。所有数据只保存在当前浏览器。',
+      qProfitL: '单件到手净利', qNetMarginL: '净利率（按售价）', qBeL: '保本 ROAS', qRoiL: '投入回报 ROI',
+      qLedgerTitle: '成本瀑布账本', qTargetL: '目标净利率',
+      qNeedPriceL: '达到目标净利率的建议售价', qMaxBuyL: '最高采购价（含头程）',
+      qLedgerNote: '平台佣金按含 10% VAT 计；广告费按报表 ROAS 换算后再加 10% VAT；售价先扣 10% VAT 再算净销售额。实际结算以 Wing 为准。',
+      qCopyBtn: '复制测算摘要', qCsvBtn: '导出测算 CSV', qPrintBtn: '打印',
+      qCopyDone: '已复制测算摘要', qCopyFail: '复制失败，请长按选择文本手动复制。',
+      qBadgeGood: '盈利', qBadgeBad: '亏损', qBadgeTarget: '达到目标',
+      qNoPrice: '输入售价后马上显示结果', qNoBe: '无法计算（广告前利润 ≤ 0）',
+      qBadgeSub: '距目标 {t}% 还差 {d}%p', qBadgeOver: '高于目标 {d}%p',
+      qGoalNeed: '按当前成本、广告和退货条件，要留下 {t}% 净利率，需要卖到这个价。',
+      qGoalCannot: '按当前佣金、广告和目标结构，售价再高也达不到目标净利率。',
+      qGoalMax: '按目标 {t}% 算，当前售价下能承受的最高采购价（含头程）。',
+      qGoalMaxNow: '当前采购价 ¥{c}，要再低 ¥{d} 才能守住目标。', qGoalMaxOk: '当前采购价可以守住目标。',
+      copyTitle: '可复制的文本', copyHint: '长按下面文本框，全选后点「拷贝」即可。', close: '关闭', selectAll: '全选',
+      qRowPrice: '含税售价', qRowVat: 'VAT（10%）', qRowNet: '净销售额（不含 VAT）', qRowFee: '平台佣金（含 10% VAT）', qRowFulfill: '履约 / 配送费', qRowAd: '广告费（含 VAT，ROAS {r}%）', qRowReturn: '退货预计损失', qRowCost: '采购 + 头程成本', qRowTotal: '单件净利',
+      qRoasOff: '不投广告', qCopyTitle: '【Kpang Coupang 净利测算】',
+      reset: '恢复示例',
+      print: '打印',
+      csv: '导出 CSV',
+      addRow: '＋ 添加行',
+      feeLabel: '平台佣金率',
+      feeHint: '原表默认 11% · 请按自己类目的实际费率修改',
+      notesTitle: '查看公式与注意事项',
+      scrollHint: '↔ 左右滑动表格可查看全部列',
+      s1Title: '2025 利润计算器',
+      s1Tag: '沿用原表公式',
+      s1Desc: '输入选项名、成本、最终售价、火箭仓费用、广告费和退货率，自动算出最高成本、毛利、毛利率、保本 ROAS 和总净利润。',
+      s1Group1: '毛利检查',
+      s1Group2: 'ROAS 计算器',
+      s1Group3: '退货预估',
+      s1Cols: ['选项名','产品成本','最终售价','最高成本','火箭仓费用','平台佣金','增值税','单件毛利','毛利率','保本 ROAS','销量','广告费','销售额','总净利润','ROAS','退货率','预计退货数','退货取件费','退货重新上架费'],
+      s1ColSub: ['','','','20% 毛利','','','','','','','','','','','','','','不含增值税','不含增值税'],
+      s1Notes: [
+        '<b>最高成本</b> = 最终售价 − 平台佣金 − 最终售价 ÷ 4.5 − 火箭仓费用。按原表公式，是保持约 20% 毛利率的最高进货价。',
+        '<b>保本 ROAS</b> = 最终售价 ÷ 单件毛利。广告 ROAS 低于这个数，说明广告在亏钱。',
+        '<b>增值税</b> = 售价×10/110 − 成本×10/110 − 火箭仓费用×10/110 − 平台佣金×10/110。实际税额请咨询税务师。',
+        '<b>总净利润</b> = 售价×数量 − 成本×数量 − 火箭仓费用×数量 − 平台佣金×数量 − 增值税×数量 − 广告费 − 退货费用。退货费用按退回火箭仓时的取件费·重新上架费扣除 10% 增值税后的金额计算。',
+        '平台佣金率默认 11%，请按自己类目的实际费率修改。'
+      ],
+      sumRevenue: '总销售额',
+      sumAd: '总广告费',
+      sumProfit: '总净利润',
+      sumRoas: '整体 ROAS',
+      sumUnits: '销量 {n} 个',
+      sumReturns: '预计退货 {n} 个',
+      sumProfitSub: '已扣广告费·退货费用',
+      sumRoasSub: '总销售额 ÷ 总广告费',
+      tab2Intro: '这里放入了原表第 2 个工作表的三个计算器：渠道毛利、ROAS 净利润、商品上架价格。',
+      chTitle: '各销售渠道毛利计算器',
+      chDesc: '输入 Naver、Coupang 的采购价、售价和配送费，扣除平台佣金、增值税、综合所得税后比较最终毛利。',
+      chNaver: 'Naver',
+      chCoupang: 'Coupang',
+      chCols: ['销售渠道','采购价','售价','火箭配送费','平台佣金','增值税','综合所得税（15%）','毛利','最终毛利','毛利率'],
+      chNote: '沿用原表公式：Naver 行以含运费金额计算佣金和增值税；Coupang 行从销售额中扣除火箭配送费。综合所得税按毛利的 15% 计算。',
+      roasTitle: 'ROAS 净利润计算器',
+      roasDesc: '输入每个商品的销量和广告费，计算单件净利、利润率、ROAS、保本 ROAS 和最高成本。',
+      roasCols: ['商品名','产品成本','数量','实际售价','Coupang 售价','手续费','增值税','单件净利','利润率','广告费','销售额','净利润','ROAS','保本 ROAS','最高成本'],
+      roasNotes: [
+        '手续费 = 实际售价 × 11%，增值税 = 实际售价×10% − 产品成本×10%。',
+        '单件净利 = 实际售价 − 手续费 − 产品成本 − 增值税。利润率 = 单件净利 ÷ 实际售价。',
+        '销售额 = 数量 × 实际售价。净利润 = 销售额 − 成本×数量 − 广告费 − 手续费×数量 − 增值税×数量。（原表中增值税只扣 1 件的部分，这里已改为按数量扣除。）',
+        '保本 ROAS = Coupang 售价 ÷ 单件净利 × 1.1。最高成本 = 实际售价 − 手续费 − 实际售价 ÷ 3.4。'
+      ],
+      priceTitle: '商品上架价格',
+      priceDesc: '在售价基础上，Coupang 加 20%，开放平台加 40%，算出上架价格。',
+      priceCols: ['销售商品','采购价','售价','Coupang','开放平台'],
+      priceNote: '按原表：售价 × 1.2 = Coupang，售价 × 1.4 = 开放平台。',
+      footer: '这是把韩国博主 힘찬(Billybro) 公开的 Google Sheet「빌리브로 마진 계산기」结构搬过来的网页计算器，并另外加入了中文卖家常用的快速净利测算。实际结算和税额可能不同，仅供参考。',
+      resetConfirm: '恢复到示例数据吗？已输入的内容会消失。',
+      cancel: '取消',
+      resetDo: '恢复',
+      saved: '已保存',
+      csvDone: 'CSV 文件已生成'
+    }
+  };
+
+  function defaultLang(){
+    try {
+      var nav = (typeof navigator !== 'undefined' && navigator && navigator.language) ? String(navigator.language).toLowerCase() : '';
+      return nav.indexOf('ko') === 0 ? 'ko' : 'zh';
+    } catch(e){ return 'zh'; }
+  }
+  var QUICK_DEFAULT = {
+    price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8,
+    fulfill: 'rocket', rocketFee: 3800, shipFee: 3500,
+    roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15
+  };
+  var CATEGORIES = [
+    { rate: 7.8, zh: '生活用品 · 健康食品', ko: '생활용품 · 건강식품' },
+    { rate: 9.6, zh: '美妆 · 个人护理', ko: '뷰티 · 퍼스널케어' },
+    { rate: 10.5, zh: '服装 · 鞋包 · 时尚', ko: '패션 · 잡화' },
+    { rate: 10.6, zh: '食品', ko: '식품' },
+    { rate: 10.8, zh: '厨房 · 家具 · 宠物 · 运动 · 文具', ko: '주방 · 가구 · 반려동물 · 스포츠 · 문구' },
+    { rate: 5.8, zh: '数码 · 家电（参考）', ko: '디지털 · 가전 (참고)' },
+    { rate: 0, zh: '自定义（直接改下面的费率）', ko: '직접 입력 (아래 수수료율 수정)' }
+  ];
+  var QUICK_PRESETS = [
+    { price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15 },
+    { price: 11900, costRmb: 9, freightRmb: 3, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, roas: 350, returnRate: 3, returnLoss: 4000, targetMargin: 10 },
+    { price: 32500, costRmb: 42, freightRmb: 9, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 4200, shipFee: 3500, roas: 280, returnRate: 6, returnLoss: 4500, targetMargin: 15 }
+  ];
+
+  var DEFAULT_STATE = {
+    version: 2,
+    lang: defaultLang(),
+    tab: 'quick',
+    quick: clone(QUICK_DEFAULT),
+    feeRate: 11,
+    s1: [
+      { id: 1, name: '방음재', cost: 20000, price: 50000, rocket: 4100, units: 132, ad: 2200000, returnRate: 7, pickup: 3250, restock: 1000 }
+    ],
+    chRates: { naver: 6, coupang: 11 },
+    channels: {
+      naver: { buy: 19000, price: 34900, rocket: 4200 },
+      coupang: { buy: 10000, price: 27900, rocket: 4200 }
+    },
+    roasRows: [
+      { id: 2, name: '고양이 필통', cost: 5200, qty: 112, price: 10700, coupangPrice: 10700, ad: 340000 },
+      { id: 3, name: '구름가방', cost: 7700, qty: 31, price: 18700, coupangPrice: 18700, ad: 200000 },
+      { id: 4, name: '', cost: 58000, qty: 129, price: 105000, coupangPrice: 105000, ad: 5500000 }
+    ],
+    priceRows: [
+      { id: 5, name: '안경', buy: 3900, price: 15900 }
+    ],
+    _seq: 10
+  };
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return clone(DEFAULT_STATE);
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return clone(DEFAULT_STATE);
+      var d = clone(DEFAULT_STATE);
+      s.lang = (s.lang === 'zh') ? 'zh' : 'ko';
+      if (!s.version || Number(s.version) < 2){ s.version = 2; s.tab = 'quick'; }
+      if (s.tab !== 'quick' && s.tab !== 's1' && s.tab !== 's2') s.tab = 'quick';
+      var q = (s.quick && typeof s.quick === 'object') ? s.quick : {};
+      s.quick = clone(QUICK_DEFAULT);
+      for (var qk in QUICK_DEFAULT){ if (q[qk] !== undefined && q[qk] !== null) s.quick[qk] = q[qk]; }
+      if (s.quick.fulfill !== 'seller') s.quick.fulfill = 'rocket';
+      s.feeRate = isFinite(Number(s.feeRate)) ? Number(s.feeRate) : d.feeRate;
+      s.s1 = Array.isArray(s.s1) ? s.s1 : d.s1;
+      s.chRates = s.chRates && typeof s.chRates === 'object' ? s.chRates : d.chRates;
+      s.channels = s.channels && typeof s.channels === 'object' ? s.channels : d.channels;
+      s.roasRows = Array.isArray(s.roasRows) ? s.roasRows : d.roasRows;
+      s.priceRows = Array.isArray(s.priceRows) ? s.priceRows : d.priceRows;
+      if (!s.channels.naver) s.channels.naver = d.channels.naver;
+      if (!s.channels.coupang) s.channels.coupang = d.channels.coupang;
+      s._seq = Number(s._seq) || 10;
+      return s;
+    }catch(e){ return clone(DEFAULT_STATE); }
+  }
+  var state = loadState();
+  function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+  function nextId(){ state._seq = (state._seq || 10) + 1; return state._seq; }
+  function L(){ return I18N[state.lang] || I18N.ko; }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function num(v){
+    if (v === '' || v === null || typeof v === 'undefined') return 0;
+    var n = Number(String(v).replace(/,/g,''));
+    return isFinite(n) ? n : 0;
+  }
+  function isBlank(v){ return v === '' || v === null || typeof v === 'undefined'; }
+
+  var NF = new Intl.NumberFormat('ko-KR');
+  function fmtWon(v){
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    var n = Math.round(v);
+    return (n < 0 ? '-₩' : '₩') + NF.format(Math.abs(n));
+  }
+  function fmtPct(v, digits){
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    var f = Math.pow(10, digits);
+    var r = Math.round(v * 100 * f) / f;
+    return r.toLocaleString('ko-KR', {minimumFractionDigits: digits, maximumFractionDigits: digits}) + '%';
+  }
+  function fmtQty(v){
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    var r = Math.round(v * 100) / 100;
+    return r.toLocaleString('ko-KR', {maximumFractionDigits: 2});
+  }
+  function safeDiv(a,b){ return b ? a/b : null; }
+
+  function s1HasData(r){
+    return !!String(r.name || '').trim() || num(r.cost) || num(r.price) || num(r.units) || num(r.ad);
+  }
+  function calcS1(r){
+    var price = num(r.price), cost = num(r.cost), rocket = num(r.rocket);
+    var units = num(r.units), ad = num(r.ad), ret = num(r.returnRate)/100;
+    var feeRate = num(state.feeRate)/100;
+    var fee = price * feeRate;
+    var maxCost = price - fee - price/4.5 - rocket;
+    var vat = price*10/110 - cost*10/110 - rocket*10/110 - fee*10/110;
+    var margin = price - cost - rocket - fee - vat;
+    var marginRate = safeDiv(margin, price);
+    var endRoas = safeDiv(price, margin);
+    var revenue = price * units;
+    var returnCount = units * ret;
+    var returnCost = ((num(r.pickup)*returnCount) - (num(r.pickup)*returnCount)*0.10) + ((num(r.restock)*returnCount) - (num(r.restock)*returnCount)*0.10);
+    var totalProfit = price*units - cost*units - rocket*units - fee*units - vat*units - ad - returnCost;
+    var roas = safeDiv(revenue, ad);
+    return {
+      fee: fee, maxCost: maxCost, vat: vat, margin: margin, marginRate: marginRate,
+      endRoas: endRoas, revenue: revenue, returnCount: returnCount,
+      returnCost: returnCost, totalProfit: totalProfit, roas: roas
+    };
+  }
+
+  function chRates(){ return { naver: num(state.chRates.naver)/100, coupang: num(state.chRates.coupang)/100 }; }
+  function calcChannel(key, r){
+    var rates = chRates();
+    var buy = num(r.buy), price = num(r.price), rocket = num(r.rocket);
+    var rate = key === 'naver' ? rates.naver : rates.coupang;
+    var fee = (price + rocket) * rate;
+    var vat = (price + rocket) * 0.1 - buy * 0.1;
+    var margin = key === 'naver' ? ((price + rocket) - buy - fee - vat) : (price - rocket - buy - fee - vat);
+    var tax = margin * 0.15;
+    var finalMargin = margin - tax;
+    var marginRate = safeDiv(finalMargin, price);
+    return { fee: fee, vat: vat, margin: margin, tax: tax, finalMargin: finalMargin, marginRate: marginRate };
+  }
+
+  function roasHasData(r){
+    return !!String(r.name || '').trim() || num(r.cost) || num(r.qty) || num(r.price) || num(r.ad);
+  }
+  function calcRoasRow(r){
+    var cost = num(r.cost), qty = num(r.qty), price = num(r.price), cprice = num(r.coupangPrice), ad = num(r.ad);
+    var fee = price * 0.11;
+    var vat = price * 0.1 - cost * 0.1;
+    var unitProfit = price - fee - cost - vat;
+    var marginRate = safeDiv(unitProfit, price);
+    var revenue = qty * price;
+    var profit = revenue - cost*qty - ad - fee*qty - vat*qty;
+    var roas = safeDiv(revenue, ad);
+    var endRoas = unitProfit ? (cprice / unitProfit * 1.1) : null;
+    var maxCost = price - fee - price/3.4;
+    return { fee: fee, vat: vat, unitProfit: unitProfit, marginRate: marginRate, revenue: revenue, profit: profit, roas: roas, endRoas: endRoas, maxCost: maxCost };
+  }
+
+  function priceRowHasData(r){ return !!String(r.name || '').trim() || num(r.buy) || num(r.price); }
+  function calcPriceRow(r){
+    var price = num(r.price);
+    return { coupang: price * 1.2, openmarket: price * 1.4 };
+  }
+
+  /* ---------- quick net-profit calculator ---------- */
+  function tpl(s, a, b, c){
+    return String(s == null ? '' : s).replace('{t}', a == null ? '' : a).replace('{d}', b == null ? '' : b).replace('{c}', c == null ? '' : c);
+  }
+  function fmtRmb(v, digits){
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    var d = (digits === undefined) ? 2 : digits;
+    var n = Math.round(v * Math.pow(10,d)) / Math.pow(10,d);
+    return '¥' + n.toLocaleString('ko-KR', {minimumFractionDigits: d, maximumFractionDigits: d});
+  }
+  function calcQuick(){
+    var q = state.quick;
+    var P = num(q.price), costRmb = num(q.costRmb), freightRmb = num(q.freightRmb), rate = num(q.rate);
+    if (!(P > 0) || !(rate > 0)) return null;
+    var feeRate = num(q.feeRate) / 100, roas = num(q.roas);
+    var ret = num(q.returnRate) / 100, retLoss = num(q.returnLoss), target = num(q.targetMargin) / 100;
+    var fulfill = q.fulfill === 'seller' ? num(q.shipFee) : num(q.rocketFee);
+    var landedRmb = costRmb + freightRmb;
+    var landed = landedRmb * rate;
+    var vat = P - P / 1.1;
+    var netSales = P / 1.1;
+    var fee = P * feeRate * 1.1;
+    var ad = roas > 0 ? P * 110 / roas : 0;
+    var retCost = ret * retLoss;
+    var profit = netSales - fee - fulfill - ad - retCost - landed;
+    var netMargin = profit / P * 100;
+    var roi = landed > 0 ? profit / landed * 100 : null;
+    var preAd = netSales - fee - fulfill - retCost - landed;
+    var beRoas = preAd > 0 ? P * 110 / preAd : null;
+    var denom = 1 / 1.1 - feeRate * 1.1 - (roas > 0 ? 110 / roas : 0) - target;
+    var needPrice = denom > 0 ? Math.ceil((fulfill + landed + retCost) / denom / 100) * 100 : null;
+    var maxLanded = netSales - fee - fulfill - ad - retCost - target * P;
+    var maxBuyRmb = maxLanded > 0 ? maxLanded / rate - freightRmb : null;
+    return {
+      P: P, feeRate: num(q.feeRate), roas: roas, targetMargin: num(q.targetMargin),
+      costRmb: costRmb, freightRmb: freightRmb, landedRmb: landedRmb, rate: rate,
+      vat: vat, netSales: netSales, fee: fee, fulfill: fulfill, ad: ad, retCost: retCost, landed: landed,
+      profit: profit, netMargin: netMargin, roi: roi, preAd: preAd, beRoas: beRoas,
+      needPrice: needPrice, maxBuyRmb: maxBuyRmb
+    };
+  }
+
+  var QUICK_IDS = {
+    price: 'qPrice', costRmb: 'qCostRmb', freightRmb: 'qFreightRmb', rate: 'qRate', feeRate: 'qFeeRate',
+    roas: 'qRoas', returnRate: 'qReturnRate', returnLoss: 'qReturnLoss', targetMargin: 'qTargetMargin'
+  };
+  function syncQuickCategory(){
+    var sel = $('qCategory'); if (!sel) return;
+    var l = L(), cur = Math.round(num(state.quick.feeRate) * 10) / 10, idx = CATEGORIES.length - 1;
+    CATEGORIES.forEach(function(c, i){ if (c.rate > 0 && Math.abs(c.rate - cur) < 0.05) idx = i; });
+    sel.innerHTML = CATEGORIES.map(function(c, i){
+      var label = state.lang === 'zh' ? c.zh : c.ko;
+      var suffix = c.rate > 0 ? ' (' + c.rate + '% + VAT)' : '';
+      return '<option value="' + i + '">' + esc(label + suffix) + '</option>';
+    }).join('');
+    sel.value = String(idx);
+  }
+  function syncQuickFeeField(){
+    var l = L(), rocket = state.quick.fulfill !== 'seller';
+    $('qFulfillRocket').setAttribute('aria-pressed', rocket ? 'true' : 'false');
+    $('qFulfillSeller').setAttribute('aria-pressed', rocket ? 'false' : 'true');
+    $('qFulfillFeeL').textContent = rocket ? l.qFulfillFeeRocket : l.qFulfillFeeSeller;
+    $('qFulfillFeeHint').textContent = rocket ? l.qFulfillHintRocket : l.qFulfillHintSeller;
+    $('qFulfillFee').value = rocket ? state.quick.rocketFee : state.quick.shipFee;
+  }
+  function renderQuickInputs(){
+    syncQuickCategory();
+    for (var k in QUICK_IDS){ if ($(QUICK_IDS[k])) $(QUICK_IDS[k]).value = (state.quick[k] === undefined || state.quick[k] === null) ? '' : state.quick[k]; }
+    syncQuickFeeField();
+    updateQuick();
+  }
+  function sampleText(rows){
+    if (!rows || !rows.length) return '';
+    var l = L(), q = rows[0], out = [];
+    var lrow = function(label, val, pctv, color, cls){
+      return '<div class="q-lrow' + (cls ? ' ' + cls : '') + '"><span class="ll">' + (color ? '<i class="q-dot" style="background:' + color + '"></i>' : '') + esc(label) + '</span><span class="lv">' + val + '</span></div>';
+    };
+    out.push(lrow(l.qRowPrice, fmtWon(q.P), '', '', ''));
+    out.push(lrow(l.qRowVat, fmtWon(-q.vat), '', '#95a4bb', ''));
+    out.push(lrow(l.qRowNet, fmtWon(q.netSales), '', '', 'sub'));
+    out.push(lrow(l.qRowFee, fmtWon(-q.fee), '', '#4b7bec', ''));
+    out.push(lrow(l.qRowFulfill, fmtWon(-q.fulfill), '', '#8e7cc3', ''));
+    var adLabel = q.roas > 0 ? l.qRowAd.replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
+    out.push(lrow(adLabel, fmtWon(-q.ad), '', '#e67e22', ''));
+    out.push(lrow(l.qRowReturn, fmtWon(-q.retCost), '', '#d35400', ''));
+    out.push(lrow(l.qRowCost + ' (' + fmtRmb(q.landedRmb) + ')', fmtWon(-q.landed), '', '#16a085', ''));
+    out.push(lrow(l.qRowTotal, fmtWon(q.profit), '', '', 'total ' + (q.profit < 0 ? 'bad' : 'good')));
+    return out.join('');
+  }
+  function updateQuick(){
+    var l = L(), q = calcQuick();
+    var badge = $('qBadge'), profit = $('qProfit'), rmb = $('qProfitRmb'), nm = $('qNetMargin'), be = $('qBeRoas'), roi = $('qRoi');
+    if (!badge) return;
+    if (!q){
+      badge.textContent = ''; badge.className = 'q-badge';
+      profit.textContent = '—'; profit.className = 'big'; rmb.textContent = '';
+      nm.textContent = '—'; nm.className = 'mv'; nm.style.color = '';
+      be.textContent = '—'; be.className = 'mv'; be.style.color = '';
+      roi.textContent = '—'; roi.className = 'mv'; roi.style.color = '';
+      $('qLedgerRows').innerHTML = '<div class="q-lrow"><span class="ll">' + esc(l.qNoPrice) + '</span></div>';
+      $('qSplit').innerHTML = '';
+      $('qNeedPrice').textContent = '—'; $('qMaxBuy').textContent = '—'; $('qGoalNote').textContent = '';
+      return;
+    }
+    var good = q.profit >= 0;
+    var badgeText = good ? (q.netMargin >= q.targetMargin ? l.qBadgeTarget : l.qBadgeGood + ' · ' + tpl(l.qBadgeSub, q.targetMargin, Math.round((q.targetMargin - q.netMargin) * 10) / 10)) : l.qBadgeBad;
+    badge.textContent = badgeText;
+    badge.className = 'q-badge' + (good ? '' : ' bad');
+    profit.textContent = fmtWon(q.profit); profit.className = 'big' + (good ? '' : ' bad');
+    rmb.textContent = '≈ ' + fmtRmb(q.profit / q.rate);
+    nm.textContent = fmtPct(q.netMargin / 100, 1); nm.className = 'mv ' + (good ? 'good' : 'bad'); nm.style.color = '';
+    be.textContent = q.beRoas === null ? l.qNoBe : fmtPct(q.beRoas / 100, 0); be.className = 'mv ' + (good ? 'good' : 'bad'); be.style.color = '';
+    roi.textContent = q.roi === null ? '—' : fmtPct(q.roi / 100, 0); roi.className = 'mv ' + (q.roi !== null && q.roi < 0 ? 'bad' : (good ? 'good' : '')); roi.style.color = '';
+
+    $('qLedgerRows').innerHTML = sampleText([q]);
+    var parts = [
+      {v: q.vat, c: '#95a4bb'}, {v: q.fee, c: '#4b7bec'}, {v: q.fulfill, c: '#8e7cc3'},
+      {v: q.ad, c: '#e67e22'}, {v: q.retCost, c: '#d35400'}, {v: q.landed, c: '#16a085'},
+      {v: Math.max(q.profit, 0), c: '#1b7a55'}
+    ];
+    var tot = 0; parts.forEach(function(p){ tot += Math.max(0, p.v); });
+    $('qSplit').innerHTML = tot > 0 ? parts.map(function(p){ return p.v > 0 ? '<i style="width:' + (Math.max(0, p.v) / tot * 100).toFixed(2) + '%;background:' + p.c + '"></i>' : ''; }).join('') : '';
+
+    $('qNeedPrice').textContent = q.needPrice === null ? '—' : fmtWon(q.needPrice);
+    $('qMaxBuy').textContent = q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1);
+    var goal;
+    if (q.needPrice === null && q.maxBuyRmb === null) goal = l.qGoalCannot;
+    else {
+      goal = q.needPrice === null ? l.qGoalCannot : tpl(l.qGoalNeed, q.targetMargin);
+      if (q.maxBuyRmb !== null){
+        var cur = q.costRmb;
+        if (cur > q.maxBuyRmb + 0.05) goal += ' ' + tpl(l.qGoalMaxNow, '', (cur - q.maxBuyRmb).toFixed(1), cur);
+        else goal += ' ' + l.qGoalMaxOk;
+      }
+    }
+    $('qGoalNote').textContent = goal;
+  }
+  function quickSummary(){
+    var l = L(), q = calcQuick(); if (!q) return '';
+    var lines = [];
+    lines.push(l.qCopyTitle);
+    lines.push((state.lang === 'zh' ? '售价 ' : '판매가 ') + fmtWon(q.P) + (state.lang === 'zh' ? ' · 采购+头程 ' : ' · 매입+운송 ') + fmtRmb(q.landedRmb) + ' × ' + q.rate + ' = ' + fmtWon(q.landed));
+    lines.push((state.lang === 'zh' ? '类目佣金 ' : '수수료 ') + q.feeRate + '% (+VAT) = ' + fmtWon(-q.fee) + (state.lang === 'zh' ? ' · 履约 ' : ' · 배송 ') + fmtWon(-q.fulfill) + (state.lang === 'zh' ? ' · 广告 ROAS ' : ' · 광고 ROAS ') + q.roas + '%' + (state.lang === 'zh' ? ' → ' : ' → ') + fmtWon(-q.ad));
+    lines.push((state.lang === 'zh' ? '单件净利 ' : '개당 순익 ') + fmtWon(q.profit) + (state.lang === 'zh' ? '（≈ ' : ' (≈ ') + fmtRmb(q.profit / q.rate) + (state.lang === 'zh' ? '）｜净利率 ' : ') | 순익률 ') + fmtPct(q.netMargin / 100, 1) + (state.lang === 'zh' ? '｜保本 ROAS ' : ' | 손익분기 ROAS ') + (q.beRoas === null ? l.qNoBe : fmtPct(q.beRoas / 100, 0)));
+    lines.push((state.lang === 'zh' ? '目标净利率 ' : '목표 순익률 ') + q.targetMargin + '% → ' + (state.lang === 'zh' ? '建议售价 ' : '권장 판매가 ') + (q.needPrice === null ? '—' : fmtWon(q.needPrice)) + (state.lang === 'zh' ? '｜最高采购价 ' : ' | 최대 매입가 ') + (q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1)));
+    lines.push(state.lang === 'zh' ? '实际结算以 Coupang Wing 为准。' : '실제 정산은 Coupang Wing 기준입니다.');
+    return lines.join('\n');
+  }
+  function showCopyModal(text, okMsg){
+    var l = L();
+    $('mCopyModalTitle').textContent = l.copyTitle;
+    $('mCopyModalHint').textContent = l.copyHint;
+    $('mCopyModalSelect').textContent = l.selectAll;
+    $('mCopyModalClose').textContent = l.close;
+    var ta = $('mCopyModalText'); ta.value = text;
+    $('mCopyModal').hidden = false;
+    try {
+      ta.focus(); ta.select();
+      if (document.execCommand && document.execCommand('copy')) toast(okMsg);
+    } catch(e){}
+  }
+  function copyText(text, okMsg){
+    if (text) showCopyModal(text, okMsg);
+  }
+  function exportQuickCsv(){
+    var l = L(), q = calcQuick();
+    if (!q){ toast(l.qNoPrice); return; }
+    var zh = state.lang === 'zh';
+    var adLabel = q.roas > 0 ? l.qRowAd.replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
+    var rows = [
+      [zh ? '项目' : '항목', zh ? '数值' : '값'],
+      [l.qPriceL, q.P], [zh ? '采购价 (RMB)' : '매입가 (RMB)', q.costRmb], [zh ? '头程 (RMB)' : '운송비 (RMB)', q.freightRmb],
+      [zh ? '汇率' : '환율', q.rate], [zh ? '类目佣金率 (不含VAT)' : '수수료율 (VAT 별도)', q.feeRate + '%'],
+      [zh ? '履约方式' : '배송 방식', state.quick.fulfill === 'seller' ? l.qSeller : l.qRocket], [l.qRowFulfill, Math.round(q.fulfill)],
+      [zh ? '广告 ROAS' : '광고 ROAS', q.roas + '%'], [l.qRowFee, Math.round(q.fee)], [adLabel, Math.round(q.ad)],
+      [l.qRowReturn, Math.round(q.retCost)], [l.qRowCost + ' (RMB)', q.landedRmb], [l.qRowCost, Math.round(q.landed)],
+      [l.qProfitL, Math.round(q.profit)], [zh ? '单件净利 (RMB)' : '개당 순익 (RMB)', Math.round(q.profit / q.rate * 100) / 100],
+      [l.qNetMarginL, fmtPct(q.netMargin / 100, 1)], [l.qBeL, q.beRoas === null ? '' : fmtPct(q.beRoas / 100, 0)],
+      [zh ? '保本 ROAS (报表口径)' : '손익분기 ROAS (보고서 기준)', q.beRoas === null ? '' : Math.round(q.beRoas)],
+      [zh ? '目标净利率' : '목표 순익률', q.targetMargin + '%'], [zh ? '建议售价' : '권장 판매가', q.needPrice === null ? '' : q.needPrice],
+      [l.qMaxBuyL, q.maxBuyRmb === null ? '' : Math.round(q.maxBuyRmb * 100) / 100]
+    ];
+    downloadCsv('kpang-quick-profit.csv', rows);
+  }
+
+  /* ---------- static texts ---------- */
+  function applyStatic(){
+    var l = L();
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'ko';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if (l[key] !== undefined) el.innerHTML = l[key];
+    });
+    $('tabBtnQuick').setAttribute('aria-selected', state.tab === 'quick' ? 'true' : 'false');
+    $('tabBtnS1').setAttribute('aria-selected', state.tab === 's1' ? 'true' : 'false');
+    $('tabBtnS2').setAttribute('aria-selected', state.tab === 's2' ? 'true' : 'false');
+    $('panelQuick').classList.toggle('hide', state.tab !== 'quick');
+    $('panelS1').classList.toggle('hide', state.tab !== 's1');
+    $('panelS2').classList.toggle('hide', state.tab !== 's2');
+    $('langKo').setAttribute('aria-pressed', state.lang === 'ko' ? 'true' : 'false');
+    $('langZh').setAttribute('aria-pressed', state.lang === 'zh' ? 'true' : 'false');
+    $('s1FeeRate').value = state.feeRate;
+    $('rateNaver').value = state.chRates.naver;
+    $('rateCoupang').value = state.chRates.coupang;
+    $('btnReset').textContent = l.reset;
+    $('btnPrint').textContent = l.print;
+    $('s1Add').textContent = l.addRow;
+    $('s1AddBottom').textContent = l.addRow;
+    $('roasAdd').textContent = l.addRow;
+    $('roasAddBottom').textContent = l.addRow;
+    $('priceAdd').textContent = l.addRow;
+    $('s1Csv').textContent = l.csv;
+    $('roasCsv').textContent = l.csv;
+  }
+  function $(id){ return document.getElementById(id); }
+  function val(v){ return isBlank(v) ? '' : esc(v); }
+  function inNum(v){ return isBlank(v) ? '' : esc(v); }
+
+  function renderNotes(){
+    var l = L();
+    $('s1Notes').innerHTML = l.s1Notes.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+    $('roasNotes').innerHTML = l.roasNotes.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+  }
+
+  /* ---------- tab 1 ---------- */
+  function renderS1(){
+    var l = L();
+    var rows = state.s1;
+    var html = '<table class="calc s1"><thead><tr class="grp">' +
+      '<th colspan="8" class="blue">' + esc(l.s1Group1) + '</th>' +
+      '<th colspan="6" class="blue">' + esc(l.s1Group2) + '</th>' +
+      '<th colspan="5" class="blue">' + esc(l.s1Group3) + '</th>' +
+      '<th rowspan="2" style="background:#f1f5fa;width:36px"></th></tr><tr class="cols">';
+    var classes = ['col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-blue','col-return','col-return','col-return','col-return'];
+    for (var i=0; i<l.s1Cols.length; i++){
+      var sub = (l.s1ColSub && l.s1ColSub[i]) ? '<small>' + esc(l.s1ColSub[i]) + '</small>' : '';
+      html += '<th class="' + classes[i] + '">' + esc(l.s1Cols[i]) + sub + '</th>';
+    }
+    html += '</tr></thead><tbody>';
+    for (var j=0; j<rows.length; j++){
+      html += renderS1Row(rows[j]);
+    }
+    html += '</tbody></table>';
+    $('s1Table').innerHTML = html;
+    updateS1Summary();
+  }
+
+  function renderS1Row(r){
+    var c = calcS1(r), show = s1HasData(r);
+    var f = function(k){ return show ? c[k] : null; };
+    return '<tr data-id="' + r.id + '">' +
+      '<td><input data-field="name" type="text" value="' + val(r.name) + '" placeholder="' + (state.lang === 'zh' ? '选项名' : '옵션명') + '"></td>' +
+      '<td><input data-field="cost" type="number" step="any" inputmode="decimal" value="' + inNum(r.cost) + '"></td>' +
+      '<td><input data-field="price" type="number" step="any" inputmode="decimal" value="' + inNum(r.price) + '"></td>' +
+      '<td class="num maxcost" data-out="maxCost">' + fmtWon(f('maxCost')) + '</td>' +
+      '<td><input data-field="rocket" type="number" step="any" inputmode="decimal" value="' + inNum(r.rocket) + '"></td>' +
+      '<td class="num calc-cell" data-out="fee">' + fmtWon(f('fee')) + '</td>' +
+      '<td class="num calc-cell" data-out="vat">' + fmtWon(f('vat')) + '</td>' +
+      '<td class="num margin-cell" data-out="margin">' + fmtWon(f('margin')) + '</td>' +
+      '<td class="num margin-cell" data-out="marginRate">' + fmtPct(f('marginRate'), 1) + '</td>' +
+      '<td class="num calc-cell" data-out="endRoas">' + fmtPct(f('endRoas'), 0) + '</td>' +
+      '<td><input data-field="units" type="number" step="any" inputmode="decimal" value="' + inNum(r.units) + '"></td>' +
+      '<td><input data-field="ad" type="number" step="any" inputmode="decimal" value="' + inNum(r.ad) + '"></td>' +
+      '<td class="num calc-cell" data-out="revenue">' + fmtWon(f('revenue')) + '</td>' +
+      '<td class="num profit-cell" data-out="totalProfit">' + (f('totalProfit') === null ? '—' : fmtWon(f('totalProfit'))) + '</td>' +
+      '<td class="num calc-cell" data-out="roas">' + fmtPct(f('roas'), 0) + '</td>' +
+      '<td><input data-field="returnRate" type="number" step="any" inputmode="decimal" value="' + inNum(r.returnRate) + '"></td>' +
+      '<td class="num calc-cell" data-out="returnCount">' + (f('returnCount') === null ? '—' : fmtQty(f('returnCount'))) + '</td>' +
+      '<td><input data-field="pickup" type="number" step="any" inputmode="decimal" value="' + inNum(r.pickup) + '"></td>' +
+      '<td><input data-field="restock" type="number" step="any" inputmode="decimal" value="' + inNum(r.restock) + '"></td>' +
+      '<td class="center"><button type="button" class="rowdel" data-del="s1" data-id="' + r.id + '" aria-label="delete">×</button></td>' +
+      '</tr>';
+  }
+
+  function updateS1Row(id){
+    var r = state.s1.filter(function(x){ return x.id === id; })[0];
+    if (!r) return;
+    var tr = document.querySelector('#s1Table tr[data-id="' + id + '"]');
+    if (!tr) return;
+    var c = calcS1(r), show = s1HasData(r);
+    var f = function(k){ return show ? c[k] : null; };
+    setOut(tr, 'maxCost', fmtWon(f('maxCost')), 'num maxcost');
+    setOut(tr, 'fee', fmtWon(f('fee')), 'num calc-cell');
+    setOut(tr, 'vat', fmtWon(f('vat')), 'num calc-cell');
+    setOut(tr, 'margin', fmtWon(f('margin')), 'num margin-cell');
+    setOut(tr, 'marginRate', fmtPct(f('marginRate'), 1), 'num margin-cell');
+    setOut(tr, 'endRoas', fmtPct(f('endRoas'), 0), 'num calc-cell');
+    setOut(tr, 'revenue', fmtWon(f('revenue')), 'num calc-cell');
+    var tp = f('totalProfit');
+    var tpEl = tr.querySelector('[data-out="totalProfit"]');
+    if (tpEl){ tpEl.textContent = tp === null ? '—' : fmtWon(tp); tpEl.className = 'num profit-cell' + (tp !== null && tp < 0 ? ' neg' : ''); }
+    setOut(tr, 'roas', fmtPct(f('roas'), 0), 'num calc-cell');
+    var rc = f('returnCount');
+    setOut(tr, 'returnCount', rc === null ? '—' : fmtQty(rc), 'num calc-cell');
+    updateS1Summary();
+  }
+
+  function setOut(tr, key, text, cls){
+    var el = tr.querySelector('[data-out="' + key + '"]');
+    if (!el) return;
+    el.textContent = text;
+    if (cls) el.className = cls;
+  }
+
+  function updateS1Summary(){
+    var l = L();
+    var t = { rev: 0, ad: 0, profit: 0, units: 0, returns: 0 };
+    state.s1.forEach(function(r){
+      if (!s1HasData(r)) return;
+      var c = calcS1(r);
+      t.rev += c.revenue; t.ad += num(r.ad); t.profit += c.totalProfit;
+      t.units += num(r.units); t.returns += c.returnCount;
+    });
+    var roas = t.ad ? t.rev / t.ad : null;
+    $('s1Summary').innerHTML =
+      '<div class="sum"><div class="lbl">' + esc(l.sumRevenue) + '</div><div class="val">' + fmtWon(t.rev) + '</div><div class="sub">' + esc(l.sumUnits.replace('{n}', fmtQty(t.units))) + '</div></div>' +
+      '<div class="sum"><div class="lbl">' + esc(l.sumAd) + '</div><div class="val">' + fmtWon(t.ad) + '</div><div class="sub">' + esc(l.sumReturns.replace('{n}', fmtQty(t.returns))) + '</div></div>' +
+      '<div class="sum ' + (t.profit >= 0 ? 'good' : 'bad') + '"><div class="lbl">' + esc(l.sumProfit) + '</div><div class="val">' + fmtWon(t.profit) + '</div><div class="sub">' + esc(l.sumProfitSub) + '</div></div>' +
+      '<div class="sum"><div class="lbl">' + esc(l.sumRoas) + '</div><div class="val">' + fmtPct(roas, 0) + '</div><div class="sub">' + esc(l.sumRoasSub) + '</div></div>';
+  }
+
+  /* ---------- tab 2: channel ---------- */
+  function renderChannel(){
+    var l = L();
+    var html = '<table class="calc ch"><thead><tr class="grp"><th colspan="10" class="grp-purple">' + esc(l.chTitle) + '</th></tr><tr class="cols">';
+    var cl = ['col-purple','col-purple','col-purple','col-purple','col-violet','col-violet','col-violet','col-violet','col-purple','col-purple'];
+    for (var i=0; i<l.chCols.length; i++) html += '<th class="' + cl[i] + '">' + esc(l.chCols[i]) + '</th>';
+    html += '</tr></thead><tbody>';
+    ['naver','coupang'].forEach(function(key){
+      var r = state.channels[key], c = calcChannel(key, r);
+      var nm = key === 'naver' ? l.chNaver : l.chCoupang;
+      html += '<tr data-ch="' + key + '">' +
+        '<td class="center" style="font-weight:800">' + esc(nm) + '</td>' +
+        '<td><input data-ch-field="buy" type="number" step="any" inputmode="decimal" value="' + inNum(r.buy) + '"></td>' +
+        '<td><input data-ch-field="price" type="number" step="any" inputmode="decimal" value="' + inNum(r.price) + '"></td>' +
+        '<td><input data-ch-field="rocket" type="number" step="any" inputmode="decimal" value="' + inNum(r.rocket) + '"></td>' +
+        '<td class="num calc-cell" data-ch-out="fee">' + fmtWon(c.fee) + '</td>' +
+        '<td class="num calc-cell" data-ch-out="vat">' + fmtWon(c.vat) + '</td>' +
+        '<td class="num calc-cell" data-ch-out="tax">' + fmtWon(c.tax) + '</td>' +
+        '<td class="num calc-cell" data-ch-out="margin">' + fmtWon(c.margin) + '</td>' +
+        '<td class="num margin-cell" data-ch-out="finalMargin">' + fmtWon(c.finalMargin) + '</td>' +
+        '<td class="num calc-cell" data-ch-out="marginRate">' + fmtPct(c.marginRate, 2) + '</td>' +
+        '</tr>';
+    });
+    html += '</tbody></table>';
+    $('channelTable').innerHTML = html;
+  }
+  function updateChannelRow(key){
+    var r = state.channels[key], c = calcChannel(key, r);
+    var tr = document.querySelector('#channelTable tr[data-ch="' + key + '"]');
+    if (!tr) return;
+    setChOut(tr, 'fee', fmtWon(c.fee));
+    setChOut(tr, 'vat', fmtWon(c.vat));
+    setChOut(tr, 'tax', fmtWon(c.tax));
+    setChOut(tr, 'margin', fmtWon(c.margin));
+    setChOut(tr, 'finalMargin', fmtWon(c.finalMargin));
+    setChOut(tr, 'marginRate', fmtPct(c.marginRate, 2));
+  }
+  function setChOut(tr, key, text){
+    var el = tr.querySelector('[data-ch-out="' + key + '"]'); if (el) el.textContent = text;
+  }
+
+  /* ---------- tab 2: roas rows ---------- */
+  function renderRoas(){
+    var l = L();
+    var html = '<table class="calc roas"><thead><tr class="grp">' +
+      '<th colspan="5" class="grp-purple">' + esc(l.roasTitle) + '</th>' +
+      '<th colspan="5" class="col-violet">' + esc(state.lang === 'zh' ? '自动计算' : '자동 계산') + '</th>' +
+      '<th colspan="4" class="grp-purple">' + esc(state.lang === 'zh' ? 'ROAS' : 'ROAS') + '</th>' +
+      '<th colspan="1" class="col-violet">' + esc(state.lang === 'zh' ? '参考' : '참고') + '</th>' +
+      '<th rowspan="2" style="background:#f1f5fa;width:36px"></th></tr><tr class="cols">';
+    for (var i=0; i<l.roasCols.length; i++){
+      var cls = (i === 13) ? 'col-purple' : (i === 14 ? 'col-violet' : 'col-purple');
+      var sub = '';
+      if (i === 14) sub = '<small>' + (state.lang === 'zh' ? '/3.4' : '÷3.4') + '</small>';
+      if (i === 13) sub = '<small>×1.1</small>';
+      html += '<th class="' + cls + '">' + esc(l.roasCols[i]) + sub + '</th>';
+    }
+    html += '</tr></thead><tbody>';
+    state.roasRows.forEach(function(r){ html += renderRoasRow(r); });
+    html += '</tbody></table>';
+    $('roasTable').innerHTML = html;
+    updateRoasSummary();
+  }
+  function renderRoasRow(r){
+    var c = calcRoasRow(r), show = roasHasData(r);
+    var f = function(k){ return show ? c[k] : null; };
+    var profit = f('profit');
+    return '<tr data-id="' + r.id + '">' +
+      '<td><input data-field="name" type="text" value="' + val(r.name) + '" placeholder="' + (state.lang === 'zh' ? '商品名' : '제품명') + '"></td>' +
+      '<td><input data-field="cost" type="number" step="any" inputmode="decimal" value="' + inNum(r.cost) + '"></td>' +
+      '<td><input data-field="qty" type="number" step="any" inputmode="decimal" value="' + inNum(r.qty) + '"></td>' +
+      '<td><input data-field="price" type="number" step="any" inputmode="decimal" value="' + inNum(r.price) + '"></td>' +
+      '<td><input data-field="coupangPrice" type="number" step="any" inputmode="decimal" value="' + inNum(r.coupangPrice) + '"></td>' +
+      '<td class="num calc-cell" data-out="fee">' + fmtWon(f('fee')) + '</td>' +
+      '<td class="num calc-cell" data-out="vat">' + fmtWon(f('vat')) + '</td>' +
+      '<td class="num margin-cell" data-out="unitProfit">' + fmtWon(f('unitProfit')) + '</td>' +
+      '<td class="num margin-cell" data-out="marginRate">' + fmtPct(f('marginRate'), 2) + '</td>' +
+      '<td><input data-field="ad" type="number" step="any" inputmode="decimal" value="' + inNum(r.ad) + '"></td>' +
+      '<td class="num calc-cell" data-out="revenue">' + fmtWon(f('revenue')) + '</td>' +
+      '<td class="num profit-cell" data-out="profit">' + (profit === null ? '—' : fmtWon(profit)) + '</td>' +
+      '<td class="num calc-cell" data-out="roas">' + fmtPct(f('roas'), 2) + '</td>' +
+      '<td class="num endroas" data-out="endRoas">' + fmtPct(f('endRoas'), 2) + '</td>' +
+      '<td class="num maxcost2" data-out="maxCost">' + fmtWon(f('maxCost')) + '</td>' +
+      '<td class="center"><button type="button" class="rowdel" data-del="roas" data-id="' + r.id + '" aria-label="delete">×</button></td>' +
+      '</tr>';
+  }
+  function updateRoasRow(id){
+    var r = state.roasRows.filter(function(x){ return x.id === id; })[0];
+    if (!r) return;
+    var tr = document.querySelector('#roasTable tr[data-id="' + id + '"]');
+    if (!tr) return;
+    var c = calcRoasRow(r), show = roasHasData(r);
+    var f = function(k){ return show ? c[k] : null; };
+    setOut(tr, 'fee', fmtWon(f('fee')), 'num calc-cell');
+    setOut(tr, 'vat', fmtWon(f('vat')), 'num calc-cell');
+    setOut(tr, 'unitProfit', fmtWon(f('unitProfit')), 'num margin-cell');
+    setOut(tr, 'marginRate', fmtPct(f('marginRate'), 2), 'num margin-cell');
+    setOut(tr, 'revenue', fmtWon(f('revenue')), 'num calc-cell');
+    var p = f('profit');
+    var pEl = tr.querySelector('[data-out="profit"]');
+    if (pEl){ pEl.textContent = p === null ? '—' : fmtWon(p); pEl.className = 'num profit-cell' + (p !== null && p < 0 ? ' neg' : ''); }
+    setOut(tr, 'roas', fmtPct(f('roas'), 2), 'num calc-cell');
+    setOut(tr, 'endRoas', fmtPct(f('endRoas'), 2), 'num endroas');
+    setOut(tr, 'maxCost', fmtWon(f('maxCost')), 'num maxcost2');
+    updateRoasSummary();
+  }
+  function updateRoasSummary(){
+    var l = L();
+    var t = { rev: 0, ad: 0, profit: 0, qty: 0 };
+    state.roasRows.forEach(function(r){
+      if (!roasHasData(r)) return;
+      var c = calcRoasRow(r);
+      t.rev += c.revenue; t.ad += num(r.ad); t.profit += c.profit; t.qty += num(r.qty);
+    });
+    var roas = t.ad ? t.rev / t.ad : null;
+    $('roasSummary').innerHTML =
+      '<div class="sum"><div class="lbl">' + esc(l.sumRevenue) + '</div><div class="val">' + fmtWon(t.rev) + '</div><div class="sub">' + esc((state.lang === 'zh' ? '销量 ' : '판매 ') + fmtQty(t.qty) + (state.lang === 'zh' ? ' 个' : '개')) + '</div></div>' +
+      '<div class="sum"><div class="lbl">' + esc(l.sumAd) + '</div><div class="val">' + fmtWon(t.ad) + '</div><div class="sub">' + esc(l.sumRoasSub) + '</div></div>' +
+      '<div class="sum ' + (t.profit >= 0 ? 'good' : 'bad') + '"><div class="lbl">' + esc(l.sumProfit) + '</div><div class="val">' + fmtWon(t.profit) + '</div><div class="sub">' + esc(l.sumProfitSub) + '</div></div>' +
+      '<div class="sum"><div class="lbl">' + esc(l.sumRoas) + '</div><div class="val">' + fmtPct(roas, 2) + '</div><div class="sub">' + esc(l.sumRoasSub) + '</div></div>';
+  }
+
+  /* ---------- tab 2: price rows ---------- */
+  function renderPrice(){
+    var l = L();
+    var html = '<table class="calc price"><thead><tr class="grp"><th colspan="5" class="grp-purple">' + esc(l.priceTitle) + '</th><th rowspan="2" style="background:#f1f5fa;width:36px"></th></tr><tr class="cols">';
+    var cl = ['col-purple','col-purple','col-purple','col-violet','col-violet'];
+    for (var i=0; i<l.priceCols.length; i++) html += '<th class="' + cl[i] + '">' + esc(l.priceCols[i]) + '</th>';
+    html += '</tr></thead><tbody>';
+    state.priceRows.forEach(function(r){ html += renderPriceRow(r); });
+    html += '</tbody></table>';
+    $('priceTable').innerHTML = html;
+  }
+  function renderPriceRow(r){
+    var c = calcPriceRow(r), show = priceRowHasData(r);
+    var f = function(k){ return show ? c[k] : null; };
+    return '<tr data-id="' + r.id + '">' +
+      '<td><input data-field="name" type="text" value="' + val(r.name) + '" placeholder="' + (state.lang === 'zh' ? '商品名' : '제품명') + '"></td>' +
+      '<td><input data-field="buy" type="number" step="any" inputmode="decimal" value="' + inNum(r.buy) + '"></td>' +
+      '<td><input data-field="price" type="number" step="any" inputmode="decimal" value="' + inNum(r.price) + '"></td>' +
+      '<td class="num calc-cell" data-out="coupang">' + fmtWon(f('coupang')) + '</td>' +
+      '<td class="num calc-cell" data-out="openmarket">' + fmtWon(f('openmarket')) + '</td>' +
+      '<td class="center"><button type="button" class="rowdel" data-del="price" data-id="' + r.id + '" aria-label="delete">×</button></td>' +
+      '</tr>';
+  }
+  function updatePriceRow(id){
+    var r = state.priceRows.filter(function(x){ return x.id === id; })[0];
+    if (!r) return;
+    var tr = document.querySelector('#priceTable tr[data-id="' + id + '"]');
+    if (!tr) return;
+    var c = calcPriceRow(r), show = priceRowHasData(r);
+    setOut(tr, 'coupang', fmtWon(show ? c.coupang : null), 'num calc-cell');
+    setOut(tr, 'openmarket', fmtWon(show ? c.openmarket : null), 'num calc-cell');
+  }
+
+  /* ---------- events ---------- */
+  function switchTab(tab){
+    state.tab = tab; save(); applyStatic();
+  }
+  function addS1Row(){
+    state.s1.push({ id: nextId(), name: '', cost: '', price: '', rocket: 4200, units: '', ad: '', returnRate: 10, pickup: 1720, restock: 1000 });
+    save(); renderS1();
+    var last = document.querySelector('#s1Table tbody tr:last-child input[data-field="name"]');
+    if (last) last.focus();
+  }
+  function addRoasRow(){
+    state.roasRows.push({ id: nextId(), name: '', cost: '', qty: '', price: '', coupangPrice: '', ad: '' });
+    save(); renderRoas();
+    var last = document.querySelector('#roasTable tbody tr:last-child input[data-field="name"]');
+    if (last) last.focus();
+  }
+  function addPriceRow(){
+    state.priceRows.push({ id: nextId(), name: '', buy: '', price: '' });
+    save(); renderPrice();
+    var last = document.querySelector('#priceTable tbody tr:last-child input[data-field="name"]');
+    if (last) last.focus();
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return;
+    var tabEl = t.closest('[data-tab]');
+    if (tabEl){ switchTab(tabEl.getAttribute('data-tab')); return; }
+    var langEl = t.closest('[data-lang]');
+    if (langEl){ state.lang = langEl.getAttribute('data-lang'); save(); renderAll(); return; }
+    var btn = t.closest('button');
+    if (!btn) return;
+    var preset = btn.getAttribute('data-preset');
+    if (preset !== null){
+      var pi = Number(preset);
+      if (QUICK_PRESETS[pi]){ state.quick = clone(QUICK_PRESETS[pi]); save(); renderQuickInputs(); }
+      return;
+    }
+    var fq = btn.getAttribute('data-qfulfill');
+    if (fq){ state.quick.fulfill = fq === 'seller' ? 'seller' : 'rocket'; save(); syncQuickFeeField(); updateQuick(); return; }
+    if (btn.id === 'qCopy'){ copyText(quickSummary(), L().qCopyDone, L().qCopyFail); return; }
+    if (btn.id === 'qCsv'){ exportQuickCsv(); return; }
+    if (btn.id === 'qPrint'){ window.print(); return; }
+    if (btn.id === 'btnPrint'){ window.print(); return; }
+    if (btn.id === 'btnReset'){ $('resetModal').hidden = false; return; }
+    if (btn.id === 'resetCancel'){ $('resetModal').hidden = true; return; }
+    if (btn.id === 'resetDo'){
+      $('resetModal').hidden = true;
+      var keepLang = state.lang, keepTab = state.tab;
+      state = clone(DEFAULT_STATE);
+      state.lang = keepLang; state.tab = keepTab;
+      save(); renderAll(); return;
+    }
+    if (btn.id === 's1Add' || btn.id === 's1AddBottom'){ addS1Row(); return; }
+    if (btn.id === 'roasAdd' || btn.id === 'roasAddBottom'){ addRoasRow(); return; }
+    if (btn.id === 'priceAdd'){ addPriceRow(); return; }
+    var del = btn.getAttribute('data-del');
+    if (del){
+      var id = Number(btn.getAttribute('data-id'));
+      if (del === 's1'){
+        if (state.s1.length <= 1){ state.s1[0] = { id: state.s1[0].id, name: '', cost: '', price: '', rocket: 4200, units: '', ad: '', returnRate: 10, pickup: 1720, restock: 1000 }; }
+        else state.s1 = state.s1.filter(function(x){ return x.id !== id; });
+        save(); renderS1();
+      } else if (del === 'roas'){
+        if (state.roasRows.length <= 1){ state.roasRows[0] = { id: state.roasRows[0].id, name: '', cost: '', qty: '', price: '', coupangPrice: '', ad: '' }; }
+        else state.roasRows = state.roasRows.filter(function(x){ return x.id !== id; });
+        save(); renderRoas();
+      } else if (del === 'price'){
+        if (state.priceRows.length <= 1){ state.priceRows[0] = { id: state.priceRows[0].id, name: '', buy: '', price: '' }; }
+        else state.priceRows = state.priceRows.filter(function(x){ return x.id !== id; });
+        save(); renderPrice();
+      }
+      return;
+    }
+    if (btn.id === 's1Csv'){ exportS1Csv(); return; }
+    if (btn.id === 'roasCsv'){ exportRoasCsv(); return; }
+  });
+
+  $('resetModal').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
+  $('mCopyModal').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
+  $('mCopyModalClose').addEventListener('click', function(){ $('mCopyModal').hidden = true; });
+  $('mCopyModalSelect').addEventListener('click', function(){ var ta = $('mCopyModalText'); try { ta.focus(); ta.select(); } catch(e){} });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (!$('resetModal').hidden) $('resetModal').hidden = true;
+    if (!$('mCopyModal').hidden) $('mCopyModal').hidden = true;
+  });
+
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || t.id !== 'qCategory') return;
+    var c = CATEGORIES[Number(t.value)];
+    if (c && c.rate > 0){ state.quick.feeRate = c.rate; save(); $('qFeeRate').value = c.rate; updateQuick(); }
+  });
+
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var qField = t.getAttribute('data-q');
+    if (qField){ state.quick[qField] = t.value; save(); if (qField === 'feeRate') syncQuickCategory(); updateQuick(); return; }
+    if (t.id === 'qFulfillFee'){
+      var isRocket = state.quick.fulfill !== 'seller';
+      state.quick[isRocket ? 'rocketFee' : 'shipFee'] = t.value; save(); updateQuick(); return;
+    }
+    if (t.id === 's1FeeRate'){
+      state.feeRate = num(t.value); save();
+      renderS1(); // recompute all rows
+      return;
+    }
+    if (t.id === 'rateNaver'){
+      state.chRates.naver = num(t.value); save(); renderChannel(); updateChannelRow('naver'); return;
+    }
+    if (t.id === 'rateCoupang'){
+      state.chRates.coupang = num(t.value); save(); renderChannel(); updateChannelRow('coupang'); return;
+    }
+    var chField = t.getAttribute('data-ch-field');
+    if (chField){
+      var tr = t.closest('tr'), key = tr && tr.getAttribute('data-ch');
+      if (key && state.channels[key]){
+        state.channels[key][chField] = t.value; save(); updateChannelRow(key);
+      }
+      return;
+    }
+    var field = t.getAttribute('data-field');
+    if (!field) return;
+    var rowEl = t.closest('tr');
+    if (!rowEl) return;
+    var id = Number(rowEl.getAttribute('data-id'));
+    if (rowEl.closest('#s1Table')){
+      var r1 = state.s1.filter(function(x){ return x.id === id; })[0];
+      if (r1){ r1[field] = t.value; save(); updateS1Row(id); }
+    } else if (rowEl.closest('#roasTable')){
+      var r2 = state.roasRows.filter(function(x){ return x.id === id; })[0];
+      if (r2){ r2[field] = t.value; save(); updateRoasRow(id); }
+    } else if (rowEl.closest('#priceTable')){
+      var r3 = state.priceRows.filter(function(x){ return x.id === id; })[0];
+      if (r3){ r3[field] = t.value; save(); updatePriceRow(id); }
+    }
+  });
+
+  /* ---------- CSV ---------- */
+  function csvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"'; }
+  function downloadCsv(name, rows){
+    var csv = '\uFEFF' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 200);
+    toast(L().csvDone);
+  }
+  function csvNum(v, digits){
+    if (v === null || v === undefined || !isFinite(v)) return '';
+    var f = Math.pow(10, digits || 0);
+    return Math.round(v * f) / f;
+  }
+  function csvPct(v, digits){
+    if (v === null || v === undefined || !isFinite(v)) return '';
+    return fmtPct(v, digits);
+  }
+  function exportS1Csv(){
+    var l = L();
+    var rows = [l.s1Cols.slice()];
+    state.s1.forEach(function(r){
+      var c = calcS1(r), show = s1HasData(r);
+      rows.push([
+        r.name || '', num(r.cost), num(r.price),
+        show ? csvNum(c.maxCost, 0) : '', num(r.rocket),
+        show ? csvNum(c.fee, 0) : '', show ? csvNum(c.vat, 0) : '',
+        show ? csvNum(c.margin, 0) : '', show ? csvPct(c.marginRate, 1) : '',
+        show ? csvPct(c.endRoas, 0) : '', num(r.units), num(r.ad),
+        show ? csvNum(c.revenue, 0) : '', show ? csvNum(c.totalProfit, 0) : '',
+        show ? csvPct(c.roas, 0) : '', num(r.returnRate) + '%',
+        show ? csvNum(c.returnCount, 2) : '', num(r.pickup), num(r.restock)
+      ]);
+    });
+    downloadCsv('margin-calculator-2025.csv', rows);
+  }
+  function exportRoasCsv(){
+    var l = L();
+    var rows = [l.roasCols.slice()];
+    state.roasRows.forEach(function(r){
+      var c = calcRoasRow(r), show = roasHasData(r);
+      rows.push([
+        r.name || '', num(r.cost), num(r.qty), num(r.price), num(r.coupangPrice),
+        show ? csvNum(c.fee, 0) : '', show ? csvNum(c.vat, 0) : '',
+        show ? csvNum(c.unitProfit, 0) : '', show ? csvPct(c.marginRate, 2) : '',
+        num(r.ad), show ? csvNum(c.revenue, 0) : '', show ? csvNum(c.profit, 0) : '',
+        show ? csvPct(c.roas, 2) : '', show ? csvPct(c.endRoas, 2) : '',
+        show ? csvNum(c.maxCost, 0) : ''
+      ]);
+    });
+    downloadCsv('roas-profit-calculator.csv', rows);
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('mToast'); if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+  }
+
+  function renderAll(){
+    applyStatic();
+    renderQuickInputs();
+    renderNotes();
+    renderS1();
+    renderChannel();
+    renderRoas();
+    renderPrice();
+  }
+
+  renderAll();
+})();
+</script>
+<script id="suite-script">
+(function(){
+  'use strict';
+  var COPY = {
+    ko: {
+      title: 'Kpang 쿠팡 툴',
+      sub: '광고 분석 · 마진 계산 한 곳에서',
+      ads: '광고 분석',
+      margin: '마진 계산',
+      doc: 'Kpang 쿠팡 툴 — 광고 분석 · 마진 계산'
+    },
+    zh: {
+      title: 'Kpang 酷澎工具箱',
+      sub: '广告分析 · 利润计算，一处搞定',
+      ads: '广告分析',
+      margin: '利润计算',
+      doc: 'Kpang 酷澎工具箱 — 广告分析 · 利润计算'
+    }
+  };
+  function $(id){ return document.getElementById(id); }
+  function applyShellLang(lang){
+    var c = COPY[lang === 'zh' ? 'zh' : 'ko'];
+    if ($('suiteTitle')) $('suiteTitle').textContent = c.title;
+    if ($('suiteSub')) $('suiteSub').textContent = c.sub;
+    if ($('suiteTabAds')) $('suiteTabAds').textContent = c.ads;
+    if ($('suiteTabMargin')) $('suiteTabMargin').textContent = c.margin;
+    if ($('langKo')) $('langKo').setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
+    if ($('langZh')) $('langZh').setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false');
+    document.title = c.doc;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'ko';
+  }
+  function activateSuiteTab(tab, fromClick){
+    if (tab !== 'margin') tab = 'ads';
+    if ($('suiteAds')) $('suiteAds').classList.toggle('hidden', tab !== 'ads');
+    if ($('suiteMargin')) $('suiteMargin').classList.toggle('hidden', tab !== 'margin');
+    if ($('suiteTabAds')) $('suiteTabAds').setAttribute('aria-selected', tab === 'ads' ? 'true' : 'false');
+    if ($('suiteTabMargin')) $('suiteTabMargin').setAttribute('aria-selected', tab === 'margin' ? 'true' : 'false');
+    try { sessionStorage.setItem('kpang_suite_tab', tab); } catch(e){}
+    if (fromClick) { try { window.scrollTo(0, 0); } catch(e){} }
+  }
+  var initial = 'ads';
+  try {
+    var params = new URLSearchParams(location.search || '');
+    var qtab = params.get('tool') || params.get('tab') || '';
+    var htab = String(location.hash || '').replace('#', '');
+    if (qtab === 'margin' || htab === 'margin') initial = 'margin';
+    else if (qtab === 'ads' || htab === 'ads') initial = 'ads';
+    else initial = sessionStorage.getItem('kpang_suite_tab') || 'ads';
+  } catch(e){}
+  activateSuiteTab(initial);
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || !t.closest) return;
+    var tabBtn = t.closest('[data-suite-tab]');
+    if (tabBtn){ activateSuiteTab(tabBtn.getAttribute('data-suite-tab'), true); return; }
+    var langBtn = t.closest('.lang [data-lang]');
+    if (langBtn){ applyShellLang(langBtn.getAttribute('data-lang')); return; }
+  });
+
+  var lang = '';
+  try {
+    var raw = localStorage.getItem('billybro_margin_calc_v1');
+    if (raw) {
+      var saved = JSON.parse(raw);
+      if (saved && (saved.lang === 'ko' || saved.lang === 'zh')) lang = saved.lang;
+    }
+  } catch(e){}
+  if (!lang) {
+    try {
+      var s = sessionStorage.getItem('ca_lang');
+      if (s === 'ko' || s === 'zh') lang = s;
+    } catch(e){}
+  }
+  if (!lang) {
+    var nav = (navigator && navigator.language) ? String(navigator.language).toLowerCase() : '';
+    lang = nav.indexOf('ko') === 0 ? 'ko' : 'zh';
+  }
+  var langBtn0 = $(lang === 'zh' ? 'langZh' : 'langKo');
+  if (langBtn0 && langBtn0.click) langBtn0.click(); else applyShellLang(lang);
 })();
 </script>
 </body>

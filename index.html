@@ -647,6 +647,8 @@
 #suiteSourcing .src-btn.small{padding:8px 11px;font-size:13px;min-height:40px}
 #suiteSourcing .src-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 #suiteSourcing .src-suggest-wrap{margin-top:14px}
+#suiteSourcing .src-sug-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+#suiteSourcing .src-sug-head .src-sug-title{margin:0}
 #suiteSourcing .src-sug-title{font-size:13.5px;font-weight:800;color:#33445e;margin:0 0 7px}
 #suiteSourcing .src-chips{display:flex;gap:8px;flex-wrap:wrap}
 #suiteSourcing .src-chip{border:1.5px solid #9fb5d1;background:#f5f9ff;color:#18497c;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:800;line-height:1.25;min-height:42px}
@@ -775,6 +777,7 @@
 @media print{
   #suiteSourcing{display:none!important}
 }
+
 </style>
 </head>
 <body>
@@ -1098,8 +1101,8 @@
 
       <section id="srcPanelMarket" class="src-panel" role="tabpanel" aria-labelledby="srcTabMarket">
         <div class="src-card">
-          <h3 data-src-i18n="kwTitle">1. 키워드 확장 — 연관 검색어 찾기</h3>
-          <p class="src-desc" data-src-i18n="kwDesc">한국어 키워드는 네이버 자동완성, 중국어 키워드는 淘宝 联想词를 실시간으로 가져옵니다. 검색량이 아니라 실제 사람들이 이어서 검색하는 말이에요.</p>
+          <h3 data-src-i18n="kwTitle">1. 쿠팡 키워드 확장 — 연관 검색어 찾기</h3>
+          <p class="src-desc" data-src-i18n="kwDesc">한국어 키워드를 넣으면 쿠팡 검색창의 추천 키워드와 검색 결과의 연관 검색어를 실시간으로 가져와요. 중국어 키워드는 淘宝 联想词를 함께 보여드립니다.</p>
           <div class="src-searchrow">
             <input id="srcKw" class="src-input" type="search" placeholder="예: 보온병 / 保温杯" autocomplete="off">
             <button type="button" class="src-btn primary" id="srcKwBtn" data-src-i18n="kwBtn">시장 데이터 찾기</button>
@@ -1113,8 +1116,14 @@
           </div>
           <div class="src-error hidden" id="srcSugError"></div>
           <div class="src-suggest-wrap hidden" id="srcSuggestWrap">
-            <p class="src-sug-title" id="srcSugKrTitle" data-src-i18n="sugKr">네이버 연관 검색어</p>
+            <div class="src-sug-head">
+              <p class="src-sug-title" id="srcSugKrTitle" data-src-i18n="sugKr">쿠팡 검색창 — 입력할 때 뜨는 추천 키워드</p>
+              <button type="button" class="src-btn small" id="srcSugCopy" data-src-i18n="sugCopy">전체 복사</button>
+            </div>
             <div class="src-chips" id="srcSugKr"></div>
+            <p class="src-sug-title" id="srcSugRelatedTitle" style="margin-top:14px" data-src-i18n="sugRelated">쿠팡 검색 결과 — 연관 검색어</p>
+            <div class="src-chips" id="srcSugRelated"></div>
+            <p class="src-note hidden" id="srcSugRelatedEmpty" data-src-i18n="suggRelatedEmpty">쿠팡 검색 결과 페이지는 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.</p>
             <p class="src-sug-title" id="srcSugZhTitle" style="margin-top:14px" data-src-i18n="sugZh">淘宝 联想词</p>
             <div class="src-chips" id="srcSugZh"></div>
             <p class="src-note" id="srcSugNote"></p>
@@ -4063,15 +4072,15 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       title: '팔 상품, 데이터로 고르고 마진까지 확인하세요',
       intro: '키워드 확장 → 시장 후보 → 1688 소싱 링크 → 리뷰 개선점까지 한곳에서 정리합니다. 모든 계산은 기기 안에서 즉시 이뤄집니다.',
       tabMarket: '시장 탐색', tabBoard: '소싱 보드', tabReviews: '리뷰 분석',
-      kwTitle: '1. 골든 키워드 찾기 — 시장 데이터 불러오기',
-      kwDesc: '한국어 검색어를 넣으면 네이버 쇼핑 상위 상품의 구매수·리뷰·가격을 모아 골든 키워드 후보와 잘 팔리는 제품을 보여드려요. 자동완성 연관 검색어도 함께 가져옵니다.',
+      kwTitle: '1. 쿠팡 키워드 확장 — 연관 검색어 찾기',
+      kwDesc: '한국어 키워드를 넣으면 쿠팡 검색창의 추천 키워드와 검색 결과의 연관 검색어를 실시간으로 가져와요. 중국어 키워드는 淘宝 联想词를 함께 보여드립니다.',
       kwBtn: '시장 데이터 찾기', openCoupang: '쿠팡에서 검색', openNaver: '네이버에서 검색', open1688: '1688에서 검색',
       seedHint: '추천 검색어를 누르면 바로 불러와요. 중국어 대표 검색어는 한국어로 바꿔서 찾아요.',
       goldenTitle: '골든 키워드 후보 & 잘 팔리는 제품',
-      goldenDesc: '한국어 검색어를 넣으면 네이버 쇼핑 상위 상품의 실제 구매수·리뷰·가격을 모아 수요와 경쟁을 비교하고, 구매가 많은 상품을 보여드려요.',
-      goldenRefresh: '다시 불러오기', goldenLoading: '네이버 쇼핑에서 골든 키워드 후보와 인기 상품을 불러오는 중…',
+      goldenDesc: '쿠팡 연관 키워드로 후보를 찾고, 각 키워드의 네이버 쇼핑 상위 상품 구매수·리뷰·가격을 모아 골든 키워드 후보와 잘 팔리는 제품을 보여드려요.',
+      goldenRefresh: '다시 불러오기', goldenLoading: '쿠팡 연관 키워드와 네이버 쇼핑 인기 상품을 불러오는 중…',
       goldenListTitle: '골든 키워드 후보', topProductsTitle: '잘 팔리는 제품',
-      goldenNote: '점수는 네이버 쇼핑 상위 상품의 구매수·리뷰·가격으로 계산한 참고 지표예요. 쿠팡 검색량·전환율 데이터가 아니며, 쿠팡에서 확인할 때는 각 키워드의 「쿠팡 검색」을 눌러 주세요.',
+      goldenNote: '점수는 각 키워드의 네이버 쇼핑 상위 상품 구매수·리뷰·가격으로 계산한 참고 지표예요. 쿠팡 검색량·전환율 데이터가 아니며, 쿠팡에서 확인할 때는 각 키워드의 「쿠팡 검색」을 눌러 주세요.',
       goldenErr: '시장 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
       goldenErrWeb: '웹 정적 버전에서는 시장 데이터 서버에 연결할 수 없어요. Pickle 미니앱에서 확인해 주세요.',
       goldenNeedKorean: '이 중국어 검색어는 한국어 변환이 없어요. 추천 검색어를 누르거나 한국어 키워드로 검색해 주세요.',
@@ -4082,7 +4091,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       prodAddToast: '소싱 보드에 상품을 채워 넣었어요. 원가·수수료 확인 후 저장하세요.', prodNoImage: '이미지 없음',
       marketTitle: '4. 직접 입력 시장 점수 (보조)',
       marketDesc: '쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 데이터는 위의 골든 키워드 카드를 쓰고, 여기는 직접 조사한 숫자로 비교할 때 쓰세요.',
-      sugKr: '네이버 연관 검색어', sugZh: '淘宝 联想词',
+      sugKr: '쿠팡 검색창 — 입력할 때 뜨는 추천 키워드', sugRelated: '쿠팡 검색 결과 — 연관 검색어', sugZh: '淘宝 联想词',
+      sugCopy: '전체 복사', sugCopyTitle: '쿠팡 연관 키워드',
       comboTitle: '2. 상품명 조합기',
       comboDesc: '핵심 키워드에 수식어를 붙여 상품명 후보를 만듭니다. 마음에 드는 문구는 복사해 상품명·광고 키워드로 써 보세요.',
       comboSeedL: '핵심 키워드', comboModL: '붙일 수식어 (여러 개 선택)', comboBtn: '조합 만들기', comboResult: '생성된 상품명 후보', copy: '복사',
@@ -4107,12 +4117,13 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       revDesc: '쿠팡 상품 리뷰를 한 줄에 하나씩 붙여 넣으세요. 별점이 있으면 `1|내용`처럼 앞에 숫자를 붙이면 됩니다. 단어 빈도와 부정 표현을 기기 안에서 분석합니다.',
       revRun: '리뷰 분석', revSample: '예시 채우기', clear: '지우기', revResultTitle: '분석 결과', revEmpty: '리뷰를 붙여 넣고 「리뷰 분석」을 눌러 주세요.',
       revNote: '리뷰 원문은 저장·전송하지 않습니다. 분석 결과는 이 화면에만 표시돼요.',
-      footer: '키워드 자동완성은 네이버·淘宝 공개 API, 골든 키워드·인기 상품 신호는 네이버 쇼핑 공개 검색 결과, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 네이버 쇼핑 수치는 쿠팡 검색량·전환율·판매량이 아닌 참고 지표이며, 쿠팡·1688의 실시간 판매 데이터는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.',
+      footer: '키워드 자동완성과 연관 검색어는 쿠팡, 중국어 联想词는 淘宝에서 가져옵니다. 골든 키워드·인기 상품 지표는 네이버 쇼핑 공개 검색 결과, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 네이버 쇼핑 수치는 쿠팡 검색량·전환율·판매량이 아닌 참고 지표이며, 쿠팡·1688의 실시간 판매 데이터는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.',
       selectAll: '전체 선택', close: '닫기',
-      suggErr: '연관어를 불러오지 못했어요. 잠시 후 다시 시도하거나 검색어를 직접 바꿔 보세요.',
-      suggErrWeb: '웹 정적 버전에서는 자동완성 서버에 연결할 수 없어요. Pickle 미니앱에서 자동으로 불러오거나, 검색어를 직접 입력해 주세요.',
-      suggEmpty: '자동완성 결과가 없어요. 더 짧은 핵심 단어로 다시 찾아보세요.',
-      suggLoading: '연관어 찾는 중…', suggSource: '출처: {s} · 자동완성 기준이라 검색량과는 달라요.',
+      suggErr: '쿠팡 연관어를 불러오지 못했어요. 잠시 후 다시 시도하거나 검색어를 직접 바꿔 보세요.',
+      suggErrWeb: '웹 정적 버전에서는 쿠팡 연관어 서버에 연결할 수 없어요. Pickle 미니앱에서 자동으로 불러오거나, 검색어를 직접 입력해 주세요.',
+      suggEmpty: '쿠팡에서 연관 검색어를 찾지 못했어요. 더 짧은 핵심 단어로 다시 찾아보세요.',
+      suggLoading: '쿠팡 연관어 찾는 중…', suggSource: '출처: {s} · 쿠팡이 제시하는 키워드라 검색량과는 달라요.',
+      suggRelatedEmpty: '쿠팡 검색 결과 페이지는 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.',
       addCandSaved: '소싱 후보를 저장했어요.', addCandUpdated: '소싱 후보를 수정했어요.', candDeleted: '후보를 삭제했어요.',
       confirmDelete: '한 번 더 누르면 삭제', dataMissing: '일부 추정', recGood: '추천', recCheck: '검토', recCare: '주의', recLoss: '적자',
       boardEmpty: '아직 저장한 소싱 후보가 없어요. 「＋ 후보 추가」로 첫 상품을 넣어 보세요.',
@@ -4134,15 +4145,15 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       title: '用数据选品，顺手算清利润',
       intro: '关键词扩展 → 市场候选 → 1688 货源链接 → 评论改进点，在一处整理。所有计算都在本机立即完成。',
       tabMarket: '市场探索', tabBoard: '选品看板', tabReviews: '评论分析',
-      kwTitle: '1. 找黄金关键词 — 加载市场数据',
-      kwDesc: '输入韩语关键词后，汇总 Naver Shopping 顶部商品的真实购买数、评论数和价格，展示黄金关键词候选和热销商品，同时获取自动补全联想词。',
+      kwTitle: '1. Coupang 关键词扩展 — 查找关联词',
+      kwDesc: '输入韩语关键词后，实时获取 Coupang 搜索框的自动补全推荐词和搜索结果页的关联搜索词。中文关键词同时显示淘宝联想词。',
       kwBtn: '加载市场数据', openCoupang: '在 Coupang 搜索', openNaver: '在 Naver 搜索', open1688: '在 1688 搜',
       seedHint: '点击推荐词即可加载。中文代表词会先换成韩语再查。',
       goldenTitle: '黄金关键词候选 & 热销商品',
-      goldenDesc: '输入韩语关键词，汇总 Naver Shopping 顶部商品的购买数、评论数和价格，对比需求与竞争，并展示购买量高的商品。',
-      goldenRefresh: '重新加载', goldenLoading: '正在从 Naver Shopping 加载黄金关键词和热销商品…',
+      goldenDesc: '输入韩语关键词后，用 Coupang 关联词找候选，并汇总每个关键词在 Naver Shopping 顶部商品的购买数、评论数和价格，展示黄金关键词候选和热销商品。',
+      goldenRefresh: '重新加载', goldenLoading: '正在加载 Coupang 关联词和 Naver Shopping 热销商品…',
       goldenListTitle: '黄金关键词候选', topProductsTitle: '热销商品',
-      goldenNote: '分数是根据 Naver Shopping 顶部商品的购买数、评论数、价格计算的参考指标，不是 Coupang 搜索量或转化率。想核对 Coupang 情况请点各关键词的「Coupang 搜索」。',
+      goldenNote: '分数是根据各关键词在 Naver Shopping 顶部商品的购买数、评论数、价格计算的参考指标，不是 Coupang 搜索量或转化率。想核对 Coupang 情况请点各关键词的「Coupang 搜索」。',
       goldenErr: '市场数据没拉到，请稍后再试。',
       goldenErrWeb: '网页静态版无法连接市场数据服务器，请在 Pickle 迷你应用里查看。',
       goldenNeedKorean: '这个中文词没有对应韩语，请点推荐词或用韩语关键词搜索。',
@@ -4153,7 +4164,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       prodAddToast: '已把商品填入选品看板，确认成本·佣金后保存。', prodNoImage: '无图片',
       marketTitle: '4. 手动输入市场评分（辅助）',
       marketDesc: '填入自己在 Coupang 查到的数字，系统把需求、竞争、价格、评论门槛合成机会分。自动数据请用上面的黄金关键词卡片，这里适合用自己查到的数字对比。',
-      sugKr: 'Naver 联想搜索词', sugZh: '淘宝联想词',
+      sugKr: 'Coupang 搜索框 — 输入时推荐的关键词', sugRelated: 'Coupang 搜索结果 — 关联搜索词', sugZh: '淘宝联想词',
+      sugCopy: '复制全部', sugCopyTitle: 'Coupang 关联关键词',
       comboTitle: '2. 商品名组合器',
       comboDesc: '在核心关键词上叠加修饰词，生成商品名候选。喜欢的文案可复制到商品名或广告关键词测试。',
       comboSeedL: '核心关键词', comboModL: '叠加修饰词（可多选）', comboBtn: '生成组合', comboResult: '生成的商品名候选', copy: '复制',
@@ -4178,12 +4190,13 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       revDesc: '把 Coupang 商品评论一行一条粘进来。有星级就写成 `1|内容`。词频与负面表达只在本机分析。',
       revRun: '分析评论', revSample: '填入示例', clear: '清空', revResultTitle: '分析结果', revEmpty: '粘贴评论后点击「分析评论」。',
       revNote: '评论原文不会保存或上传，分析结果只显示在当前画面。',
-      footer: '关键词自动补全来自 Naver·淘宝公开接口，黄金关键词·热销商品信号来自 Naver Shopping 公开搜索结果，汇率来自 Frankfurter（ECB 参考）。Naver Shopping 数据不是 Coupang 搜索量·转化率·销量，仅供参考；Coupang·1688 的实时销售数据不会自动抓取。计算与保存均以输入值为准。',
+      footer: '关键词自动补全和关联搜索词来自 Coupang，中文联想词来自淘宝，黄金关键词·热销商品信号来自 Naver Shopping 公开搜索结果，汇率来自 Frankfurter（ECB 参考）。Naver Shopping 数据不是 Coupang 搜索量·转化率·销量，仅供参考；Coupang·1688 的实时销售数据不会自动抓取。计算与保存均以输入值为准。',
       selectAll: '全选', close: '关闭',
-      suggErr: '联想词暂时没拉到。请稍后再试，或直接修改关键词。',
-      suggErrWeb: '网页静态版没有自动补全接口。请在 Pickle 迷你应用里自动获取，或直接手动输入关键词。',
-      suggEmpty: '没有自动补全结果，换更短的核心词试试。',
-      suggLoading: '正在找联想词…', suggSource: '来源：{s} · 自动补全词不是搜索量。',
+      suggErr: '暂时没拉到 Coupang 关联词，请稍后再试，或直接修改关键词。',
+      suggErrWeb: '网页静态版没有 Coupang 关联词接口。请在 Pickle 迷你应用里自动获取，或直接手动输入关键词。',
+      suggEmpty: 'Coupang 没有返回关联词，换更短的核心词试试。',
+      suggLoading: '正在查找 Coupang 关联词…', suggSource: '来源：{s} · 这是 Coupang 给出的关键词，不是搜索量。',
+      suggRelatedEmpty: '暂时无法加载 Coupang 搜索结果页的关联搜索词，仅显示搜索框推荐词。',
       addCandSaved: '已保存选品候选。', addCandUpdated: '已修改选品候选。', candDeleted: '已删除候选。',
       confirmDelete: '再点一次删除', dataMissing: '部分估算', recGood: '推荐', recCheck: '评估', recCare: '注意', recLoss: '亏损',
       boardEmpty: '还没有保存的选品候选。点「＋ 添加候选」录入第一个商品吧。',
@@ -4348,6 +4361,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if ($('srcKw')) $('srcKw').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); loadMarket(); } });
     if ($('srcKw')) $('srcKw').addEventListener('input', updateOpenLinks);
     if ($('srcGoldenRefresh')) $('srcGoldenRefresh').addEventListener('click', fetchGolden);
+    if ($('srcSugCopy')) $('srcSugCopy').addEventListener('click', copySuggested);
     if ($('srcComboBtn')) $('srcComboBtn').addEventListener('click', makeCombos);
     if ($('srcComboCopy')) $('srcComboCopy').addEventListener('click', function(){ if (!lastCombo.length){ makeCombos(); } if (lastCombo.length) openCopy(t('comboResult'), t('copyHint'), lastCombo.join('\n')); });
     if ($('srcComboBox')) $('srcComboBox').addEventListener('click', function(e){ var sp = e.target.closest('span[data-combo]'); if (sp){ openCopy(t('comboResult'), t('copyHint'), sp.getAttribute('data-combo')); } });
@@ -4524,27 +4538,52 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       if (btn){ btn.disabled = false; btn.textContent = t('kwBtn'); }
       if (!data || !data.ok){ showSugError(t(isStaticWeb() ? 'suggErrWeb' : 'suggErr')); return; }
       suggested = data;
-      var kr = Array.isArray(data.kr) ? data.kr : [];
+      var auto = Array.isArray(data.coupang_auto) ? data.coupang_auto : (Array.isArray(data.kr) ? data.kr : []);
+      var related = Array.isArray(data.coupang_related) ? data.coupang_related : [];
       var zh = Array.isArray(data.zh) ? data.zh : [];
-      renderChips('srcSugKr', kr);
+      var hasHanzi = /[\u4e00-\u9fff]/.test(kw);
+      var hasHangul = /[\uac00-\ud7a3]/.test(kw);
+      var showCoupang = hasHangul || !hasHanzi;
+      renderChips('srcSugKr', auto);
+      renderChips('srcSugRelated', related);
       renderChips('srcSugZh', zh);
       if ($('srcSugKrTitle')) $('srcSugKrTitle').textContent = t('sugKr');
+      if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').textContent = t('sugRelated');
       if ($('srcSugZhTitle')) $('srcSugZhTitle').textContent = t('sugZh');
-      if (!kr.length && !zh.length){
+      if (!auto.length && !related.length && !zh.length){
         if ($('srcSuggestWrap')) $('srcSuggestWrap').classList.add('hidden');
         showSugError(t('suggEmpty')); return;
       }
       if ($('srcSuggestWrap')) $('srcSuggestWrap').classList.remove('hidden');
-      var src = (data.sources || []).map(function(x){ return x === 'naver' ? 'Naver' : x === 'taobao' ? '淘宝' : x === 'google' ? 'Google' : x; }).join(' · ');
+      var labels = S.lang === 'zh' ? {coupang_auto:'Coupang 搜索框', coupang_related:'Coupang 搜索结果', taobao:'淘宝'} : {coupang_auto:'쿠팡 검색창', coupang_related:'쿠팡 검색 결과', taobao:'淘宝'};
+      var src = (data.sources || []).map(function(x){ return labels[x] || x; }).join(' · ');
       if ($('srcSugNote')) $('srcSugNote').textContent = src ? tpl('suggSource', {s: src}) : '';
-      if ($('srcSugKrTitle')) $('srcSugKrTitle').classList.toggle('hidden', !kr.length);
+      var showAuto = showCoupang && auto.length > 0;
+      var showRelatedTitle = showCoupang && (auto.length > 0 || related.length > 0);
+      var showRelated = showCoupang && related.length > 0;
+      var showRelatedEmpty = showCoupang && !related.length && auto.length > 0;
+      if ($('srcSugKrTitle')) $('srcSugKrTitle').classList.toggle('hidden', !showAuto);
+      if ($('srcSugKr')) $('srcSugKr').classList.toggle('hidden', !showAuto);
+      if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').classList.toggle('hidden', !showRelatedTitle);
+      if ($('srcSugRelated')) $('srcSugRelated').classList.toggle('hidden', !showRelated);
+      if ($('srcSugRelatedEmpty')) $('srcSugRelatedEmpty').classList.toggle('hidden', !showRelatedEmpty);
       if ($('srcSugZhTitle')) $('srcSugZhTitle').classList.toggle('hidden', !zh.length);
-      if ($('srcSugKr')) $('srcSugKr').classList.toggle('hidden', !kr.length);
       if ($('srcSugZh')) $('srcSugZh').classList.toggle('hidden', !zh.length);
+      var anyCoupang = showCoupang && (auto.length > 0 || related.length > 0);
+      if ($('srcSugCopy')) $('srcSugCopy').classList.toggle('hidden', !anyCoupang);
     };
     try {
       fetch(url).then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); });
     } catch(e){ done(null); }
+  }
+  function copySuggested(){
+    if (!suggested) return;
+    var auto = Array.isArray(suggested.coupang_auto) ? suggested.coupang_auto : (Array.isArray(suggested.kr) ? suggested.kr : []);
+    var related = Array.isArray(suggested.coupang_related) ? suggested.coupang_related : [];
+    var out = [];
+    auto.concat(related).forEach(function(w){ if (w && out.indexOf(w) < 0) out.push(w); });
+    if (!out.length) return;
+    openCopy(t('sugCopyTitle'), t('copyHint'), out.join('\n'));
   }
   function showSugError(msg){ if ($('srcSugError')){ $('srcSugError').textContent = msg; $('srcSugError').classList.remove('hidden'); } }
   function renderChips(id, list){
@@ -5006,6 +5045,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   init();
 })();
 </script>
+
 
 <script id="suite-script">
 (function(){

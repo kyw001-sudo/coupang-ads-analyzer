@@ -319,10 +319,17 @@
 #suiteMargin .q-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
 #suiteMargin .q-sec .n{width:24px;height:24px;border-radius:50%;background:#dceafb;color:#18477a;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:850}
 #suiteMargin .q-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#suiteMargin .q-lookup-row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#suiteMargin .q-lookup-row[hidden]{display:none}
+#suiteMargin .q-lookup-row .q-note{grid-column:1/-1;margin:0}
 #suiteMargin .q-field{display:block;min-width:0}
 #suiteMargin .q-field.full{grid-column:1/-1}
 #suiteMargin .q-field>span{display:block;font-size:15px;font-weight:750;color:#16263c;margin-bottom:6px;line-height:1.4}
 #suiteMargin .q-field small{display:block;font-weight:550;color:#3b4c64;margin-top:5px;font-size:13.5px;line-height:1.5}
+#suiteMargin .q-rate-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+#suiteMargin .q-rate-meta small{margin:0;flex:1 1 220px}
+#suiteMargin .q-rate-refresh{border:1.5px solid #9fb0c7;background:#fff;color:#18497c;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:800;min-height:44px;white-space:nowrap}
+#suiteMargin .q-rate-refresh[disabled]{opacity:.6}
 #suiteMargin .q-field input, #suiteMargin .q-field select{width:100%;min-height:50px;border:1.5px solid #9fb0c7;border-radius:10px;padding:10px 12px;background:#fff;color:#0f172a;font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
 #suiteMargin .q-field input{text-align:right}
 #suiteMargin .q-field select{font-size:16px}
@@ -369,6 +376,12 @@
 #suiteMargin .q-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 #suiteMargin .q-actions .btn{min-height:46px;padding:10px 14px;font-size:14px}
 #suiteMargin .q-details{margin-top:12px}
+#suiteMargin #qCategorySearch{text-align:left;margin-bottom:8px;font-size:15px;font-weight:700}
+#suiteMargin .q-fee-extra{margin-top:14px;border:1.5px solid #b9c8dc;border-radius:14px;background:#f8fbff;padding:0 13px}
+#suiteMargin .q-fee-extra summary{font-size:15px;font-weight:850;color:#173b63;padding:13px 0;cursor:pointer;min-height:44px;display:flex;align-items:center;line-height:1.4}
+#suiteMargin .q-fee-extra .q-fields{padding:2px 0 14px}
+#suiteMargin .q-fee-extra .q-note{margin-top:0;margin-bottom:10px}
+#suiteMargin .q-fee-detail{margin-top:8px;font-weight:700;color:#173b63}
 @media (max-width:920px){
 #suiteMargin .quick-grid{grid-template-columns:1fr}
 }
@@ -398,6 +411,7 @@
 @media (max-width:560px){
 #suiteMargin .q-fields{grid-template-columns:1fr}
 #suiteMargin .q-field.full{grid-column:auto}
+#suiteMargin .q-lookup-row{grid-template-columns:1fr}
 #suiteMargin .q-headline h2{font-size:20px}
 #suiteMargin .q-dark .big{font-size:34px}
 #suiteMargin .q-metrics{gap:8px}
@@ -590,6 +604,177 @@
   #suiteSourcing{display:none!important}
 }
 
+
+/* refreshed sourcing css */
+/* ===== Kpang sourcing workbench (scoped under #suiteSourcing) ===== */
+#suiteSourcing{
+  --src-ink:#0f172a; --src-mut:#34425a; --src-line:#c8d3e3; --src-card:#fff;
+  background:#f3f6fb; padding:12px; border-radius:18px; color-scheme:light;
+  --src-blue:#2f6fab; --src-blue-deep:#1f4f84; --src-soft:#e8f1fb;
+  --src-green:#16704f; --src-green-soft:#e2f3ea; --src-red:#b83227; --src-red-soft:#fdebe8;
+  --src-amber:#8a5200; --src-amber-soft:#fff1cc; --src-purple:#4b3a8f; --src-purple-soft:#eee9fa;
+  color:var(--src-ink); font-size:16px; line-height:1.55;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Microsoft YaHei","PingFang SC",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+#suiteSourcing *{box-sizing:border-box}
+#suiteSourcing button, #suiteSourcing input, #suiteSourcing select, #suiteSourcing textarea{font:inherit}
+#suiteSourcing button{cursor:pointer}
+#suiteSourcing .src-head{margin:4px 2px 16px}
+#suiteSourcing .src-pill{display:inline-block;background:#e1edfb;color:#123f6e;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:850;margin-bottom:7px}
+#suiteSourcing .src-head h2{font-size:23px;line-height:1.3;letter-spacing:-.4px;margin:0;color:var(--src-ink)}
+#suiteSourcing .src-head p{margin:6px 0 0;color:#26364d;font-size:15px;line-height:1.6}
+#suiteSourcing .src-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#suiteSourcing .src-tab{border:1.5px solid #b7c5d9;background:#fff;color:#26364d;padding:11px 16px;border-radius:999px;font-weight:800;font-size:14px;min-height:44px}
+#suiteSourcing .src-tab[aria-selected="true"]{background:var(--src-ink);border-color:var(--src-ink);color:#fff}
+#suiteSourcing .src-card{background:var(--src-card);border:1px solid var(--src-line);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(23,32,51,.06);margin-bottom:16px;min-width:0}
+#suiteSourcing .src-card h3{font-size:18px;margin:0 0 5px;letter-spacing:-.25px;color:var(--src-ink)}
+#suiteSourcing .src-desc{color:#26364d;font-size:14.5px;line-height:1.6;margin:0 0 14px}
+#suiteSourcing .src-note{color:#34445d;font-size:13px;line-height:1.55;margin:8px 0 0}
+#suiteSourcing .src-error{background:var(--src-red-soft);border:1px solid #e7b1a8;color:#7e241d;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+#suiteSourcing .src-ok{background:var(--src-green-soft);border:1px solid #a9d2bf;color:#14553d;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+#suiteSourcing .src-searchrow{display:flex;gap:8px;flex-wrap:wrap}
+#suiteSourcing .src-searchrow input{flex:1 1 240px;min-width:0}
+#suiteSourcing .src-input, #suiteSourcing .src-select, #suiteSourcing .src-textarea{width:100%;min-height:48px;border:1.5px solid #9fb0c7;border-radius:10px;padding:10px 12px;background:#fff;color:var(--src-ink);font-size:16px;font-weight:650}
+#suiteSourcing .src-input:focus, #suiteSourcing .src-select:focus, #suiteSourcing .src-textarea:focus{outline:2px solid rgba(47,111,171,.3);border-color:var(--src-blue)}
+#suiteSourcing .src-textarea{min-height:150px;line-height:1.6;resize:vertical}
+#suiteSourcing .src-btn{border:1.5px solid #b7c5d9;background:#fff;color:var(--src-ink);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;min-height:46px}
+#suiteSourcing .src-btn:active{transform:scale(.985)}
+#suiteSourcing .src-btn.primary{background:var(--src-blue);border-color:var(--src-blue);color:#fff}
+#suiteSourcing .src-btn.primary:hover{background:var(--src-blue-deep)}
+#suiteSourcing .src-btn.good{background:var(--src-green);border-color:var(--src-green);color:#fff}
+#suiteSourcing .src-btn.danger{color:var(--src-red);border-color:#e0b1aa}
+#suiteSourcing .src-btn.small{padding:8px 11px;font-size:13px;min-height:40px}
+#suiteSourcing .src-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#suiteSourcing .src-suggest-wrap{margin-top:14px}
+#suiteSourcing .src-sug-title{font-size:13.5px;font-weight:800;color:#33445e;margin:0 0 7px}
+#suiteSourcing .src-chips{display:flex;gap:8px;flex-wrap:wrap}
+#suiteSourcing .src-chip{border:1.5px solid #9fb5d1;background:#f5f9ff;color:#18497c;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:800;line-height:1.25;min-height:42px}
+#suiteSourcing .src-chip:hover{border-color:var(--src-blue);background:#eaf3fe}
+#suiteSourcing .src-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#suiteSourcing .src-grid2>.src-card{margin-bottom:0}
+#suiteSourcing .src-modgroup{margin:10px 0 0}
+#suiteSourcing .src-modlabel{font-size:13.5px;font-weight:800;color:#33445e;margin:0 0 6px}
+#suiteSourcing .src-checks{display:flex;flex-wrap:wrap;gap:8px}
+#suiteSourcing .src-check{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #b7c5d9;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700;background:#fff;color:#1f2e44;min-height:42px}
+#suiteSourcing .src-check input{width:18px;height:18px;accent-color:var(--src-blue)}
+#suiteSourcing .src-resultbox{background:#f0f5fc;border:1.5px solid #b9c9dd;border-radius:12px;padding:12px;margin-top:14px}
+#suiteSourcing .src-resultbox h4{font-size:14px;margin:0 0 8px;color:#1b2c44}
+#suiteSourcing .src-combo{display:flex;flex-wrap:wrap;gap:8px}
+#suiteSourcing .src-combo span{background:#fff;border:1px solid #c6d3e3;border-radius:8px;padding:7px 10px;font-size:14px;font-weight:650;color:#1d304a}
+#suiteSourcing .src-table-wrap{overflow-x:auto;border:1.5px solid var(--src-line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+#suiteSourcing table.src-table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;min-width:760px}
+#suiteSourcing table.src-table th,#suiteSourcing table.src-table td{border-right:1px solid #dce4ef;border-bottom:1px solid #dce4ef;padding:9px 10px;text-align:left;white-space:nowrap;vertical-align:middle}
+#suiteSourcing table.src-table tr:last-child td{border-bottom:0}
+#suiteSourcing table.src-table th:last-child,#suiteSourcing table.src-table td:last-child{border-right:0}
+#suiteSourcing table.src-table th{background:#eaf2fb;color:#14243b;font-size:13px;font-weight:850}
+#suiteSourcing table.src-table input{width:100%;min-width:86px;min-height:42px;border:1.5px solid #aebdd2;border-radius:8px;padding:7px 9px;font-size:16px;color:var(--src-ink);text-align:right;background:#fff}
+#suiteSourcing table.src-table input[data-mf="keyword"]{min-width:150px;text-align:left}
+#suiteSourcing table.src-table td.score{font-weight:850;font-size:16px}
+#suiteSourcing .src-empty{border:1.5px dashed #9fb2ca;background:#f8fbff;border-radius:14px;padding:22px 16px;text-align:center;color:#2d4059;font-size:15px}
+#suiteSourcing .src-summarybar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#suiteSourcing .src-stat{background:#f8fafd;border:1.5px solid var(--src-line);border-radius:13px;padding:12px 13px;min-width:0}
+#suiteSourcing .src-stat .sl{font-size:13px;font-weight:750;color:#33445e}
+#suiteSourcing .src-stat .sv{font-size:22px;font-weight:850;margin-top:3px;color:var(--src-ink);overflow-wrap:anywhere}
+#suiteSourcing .src-stat .ss{font-size:12.5px;color:#40516a;margin-top:2px}
+#suiteSourcing .src-stat.good .sv{color:var(--src-green)}
+#suiteSourcing .src-stat.bad .sv{color:var(--src-red)}
+#suiteSourcing .src-cand{border:1.5px solid #c2cfe1;background:#fff;border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 5px 16px rgba(23,32,51,.05)}
+#suiteSourcing .src-cand-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+#suiteSourcing .src-cand-name{font-size:18px;font-weight:850;color:var(--src-ink);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+#suiteSourcing .src-cand-kw{font-size:13px;color:#34445d;margin-top:2px}
+#suiteSourcing .src-badges{display:flex;gap:6px;flex-wrap:wrap}
+#suiteSourcing .src-badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:850;white-space:nowrap}
+#suiteSourcing .src-badge.good{background:var(--src-green-soft);color:#12533b}
+#suiteSourcing .src-badge.warn{background:var(--src-amber-soft);color:#724200}
+#suiteSourcing .src-badge.bad{background:var(--src-red-soft);color:#8f251c}
+#suiteSourcing .src-badge.neutral{background:#eaf2fb;color:#1d4c7e}
+#suiteSourcing .src-cand-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+#suiteSourcing .src-cm{background:#f4f8fd;border:1px solid #d2ddeb;border-radius:10px;padding:9px 10px;min-width:0}
+#suiteSourcing .src-cm .cl{font-size:12px;font-weight:750;color:#3b4c64}
+#suiteSourcing .src-cm .cv{font-size:18px;font-weight:850;margin-top:2px;color:var(--src-ink);overflow-wrap:anywhere}
+#suiteSourcing .src-cm .cv.good{color:var(--src-green)}
+#suiteSourcing .src-cm .cv.bad{color:var(--src-red)}
+#suiteSourcing .src-cand-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px}
+#suiteSourcing .src-cand-note{font-size:13px;color:#34445d;line-height:1.5;flex:1 1 220px;word-break:keep-all;overflow-wrap:anywhere}
+#suiteSourcing .src-cand-actions{display:flex;gap:8px;flex-wrap:wrap}
+#suiteSourcing .src-link{color:#1c5894;font-weight:800;text-decoration:none;border-bottom:1px solid #8fb1d6}
+#suiteSourcing .src-form{background:#f6f9fe;border:1.5px solid #b9c9dd;border-radius:16px;padding:16px;margin-bottom:16px}
+#suiteSourcing .src-form h3{margin-top:0}
+#suiteSourcing .src-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#suiteSourcing .src-field{display:block;min-width:0}
+#suiteSourcing .src-field.full{grid-column:1/-1}
+#suiteSourcing .src-field>span{display:block;font-size:13.5px;font-weight:800;color:#16263c;margin-bottom:5px;line-height:1.4}
+#suiteSourcing .src-field small{display:block;font-size:12.5px;color:#3b4c64;margin-top:4px;line-height:1.45;font-weight:550}
+#suiteSourcing .src-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#suiteSourcing .src-inline .src-input{flex:1 1 110px;min-width:0}
+#suiteSourcing .src-review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+#suiteSourcing .src-review-layout>.src-card{margin-bottom:0}
+#suiteSourcing .src-review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#suiteSourcing .src-keywordbars{display:flex;flex-direction:column;gap:8px}
+#suiteSourcing .src-kbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#suiteSourcing .src-kbar .kb-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:750;color:#1b2b42}
+#suiteSourcing .src-kbar .kb-track{height:8px;background:#e4ebf4;border-radius:999px;overflow:hidden;margin-top:4px}
+#suiteSourcing .src-kbar .kb-fill{height:100%;background:var(--src-blue);border-radius:999px}
+#suiteSourcing .src-painlist{display:flex;flex-direction:column;gap:9px}
+#suiteSourcing .src-pain{border:1px solid #d2ddeb;border-radius:11px;padding:10px 11px;background:#f7faff}
+#suiteSourcing .src-pain b{font-size:14px;color:#182a43}
+#suiteSourcing .src-pain p{font-size:13.5px;color:#2d3f57;margin:4px 0 0;line-height:1.5}
+#suiteSourcing .src-copybox{white-space:pre-wrap;background:#f0f5fc;border:1.5px solid #b9c9dd;border-radius:12px;padding:12px;font-size:14px;line-height:1.65;color:#16263d;margin-top:12px}
+#suiteSourcing .src-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:750;opacity:0;pointer-events:none;transition:all .2s ease;z-index:130}
+#suiteSourcing .src-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#suiteSourcing .src-modal{position:fixed;inset:0;background:rgba(15,23,42,.48);display:flex;align-items:center;justify-content:center;padding:18px;z-index:140}
+#suiteSourcing .src-modal[hidden]{display:none}
+#suiteSourcing .src-modalbox{background:#fff;border:1.5px solid var(--src-line);border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(15,23,42,.3);color:var(--src-ink)}
+#suiteSourcing .src-modalbox h4{font-size:17px;margin:0 0 8px}
+#suiteSourcing .src-modalbox p{font-size:14px;color:#34445d;margin:0 0 10px}
+#suiteSourcing .src-modalbox textarea{width:100%;min-height:180px;border:1.5px solid #b7c5d9;border-radius:10px;padding:10px;font-size:14px;line-height:1.55;color:var(--src-ink);background:#f7f9fc;white-space:pre;resize:vertical;user-select:text;-webkit-user-select:text}
+#suiteSourcing .src-modalactions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px}
+#suiteSourcing .src-footer{color:#33445d;font-size:13px;line-height:1.65;margin:18px 4px 0}
+#suiteSourcing .src-subhead{font-size:16px;font-weight:850;margin:16px 0 8px;color:#13243d}
+#suiteSourcing .src-golden-list{display:flex;flex-direction:column;gap:10px}
+#suiteSourcing .src-golden{border:1.5px solid #c2cfe1;border-radius:14px;padding:12px 13px;background:#f8fbff}
+#suiteSourcing .src-golden.top{border-color:#7fb59b;background:#f1faf5}
+#suiteSourcing .src-golden-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#suiteSourcing .src-golden-kw{font-size:17px;font-weight:850;color:#10243c;overflow-wrap:anywhere}
+#suiteSourcing .src-score{display:inline-flex;align-items:baseline;gap:3px;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:850;background:#e2f3ea;color:#12533b;white-space:nowrap}
+#suiteSourcing .src-score b{font-size:16px}
+#suiteSourcing .src-score.warn{background:#fff1cc;color:#724200}
+#suiteSourcing .src-score.mid{background:#e8f1fb;color:#1d4c7e}
+#suiteSourcing .src-golden-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px}
+#suiteSourcing .src-gm{background:#fff;border:1px solid #d2ddeb;border-radius:9px;padding:7px 8px;min-width:0}
+#suiteSourcing .src-gm .gl{font-size:11.5px;color:#3b4c64;font-weight:750}
+#suiteSourcing .src-gm .gv{font-size:14.5px;color:#0f172a;font-weight:850;overflow-wrap:anywhere}
+#suiteSourcing .src-golden-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
+#suiteSourcing .src-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:9px}
+#suiteSourcing .src-prod{border:1.5px solid #c2cfe1;border-radius:14px;background:#fff;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#suiteSourcing .src-prod-top{display:flex;gap:10px;align-items:flex-start;min-width:0}
+#suiteSourcing .src-prod img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #d2ddeb;flex:0 0 76px;background:#f1f5f9}
+#suiteSourcing .src-prod-ph{width:76px;height:76px;border-radius:10px;border:1px solid #d2ddeb;background:#e8f1fb;flex:0 0 76px;display:flex;align-items:center;justify-content:center;color:#46618a;font-weight:850;font-size:12px;text-align:center}
+#suiteSourcing .src-prod-info{min-width:0;flex:1 1 auto}
+#suiteSourcing .src-prod-name{font-size:14.5px;font-weight:800;line-height:1.4;color:#10243c;overflow-wrap:anywhere}
+#suiteSourcing .src-prod-price{font-size:17px;font-weight:850;margin-top:3px;color:#10243c}
+#suiteSourcing .src-prod-meta{font-size:12.5px;color:#34445d;line-height:1.5;margin-top:2px}
+#suiteSourcing .src-prod-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (max-width:720px){
+  #suiteSourcing .src-head h2{font-size:21px}
+  #suiteSourcing .src-card{padding:14px;border-radius:15px}
+  #suiteSourcing .src-grid2, #suiteSourcing .src-review-layout{grid-template-columns:1fr}
+  #suiteSourcing .src-summarybar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #suiteSourcing .src-cand-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #suiteSourcing .src-golden-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #suiteSourcing .src-product-grid{grid-template-columns:1fr}
+  #suiteSourcing .src-form-grid{grid-template-columns:1fr}
+  #suiteSourcing .src-field.full{grid-column:auto}
+  #suiteSourcing .src-tab{padding:10px 13px;font-size:13.5px}
+}
+@media (max-width:480px){
+  #suiteSourcing .src-review-stats{grid-template-columns:1fr}
+  #suiteSourcing .src-head h2{font-size:20px}
+}
+@media print{
+  #suiteSourcing{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -709,18 +894,43 @@
               <label class="q-field full"><span data-i18n="qPriceL">前台含税售价</span><div class="q-inputwrap"><input id="qPrice" data-q="price" type="number" min="0" step="100" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qPriceHint">顾客实际支付的含 VAT 金额（扣完优惠券后的成交价）</small></label>
               <label class="q-field"><span data-i18n="qCostL">采购价（人民币）</span><div class="q-inputwrap"><input id="qCostRmb" data-q="costRmb" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">¥</span></div><small data-i18n="qCostHint">1688 / 工厂拿货价</small></label>
               <label class="q-field"><span data-i18n="qFreightL">头程运费 / 件（¥）</span><div class="q-inputwrap"><input id="qFreightRmb" data-q="freightRmb" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">¥</span></div><small data-i18n="qFreightHint">中韩干线、清关、国内段等</small></label>
-              <label class="q-field full"><span data-i18n="qRateL">汇率（1 元 = ? 韩元）</span><div class="q-inputwrap"><input id="qRate" data-q="rate" type="number" min="1" step="0.01" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qRateHint">按你实际的换汇成本改，默认 195</small></label>
+              <div class="q-field full"><span data-i18n="qRateL">汇率（1 元 = ? 韩元）</span><div class="q-inputwrap"><input id="qRate" data-q="rate" type="number" min="1" step="0.01" inputmode="decimal"><span class="unit">₩</span></div><div class="q-rate-meta"><small id="qRateStatus"></small><button type="button" class="q-rate-refresh" id="qRateRefresh" data-i18n="qRateRefresh">获取今日汇率</button></div><small data-i18n="qRateHint">每天自动获取最新汇率。也可以手动修改，第二天会自动更新。</small></div>
             </div>
 
-            <div class="q-sec"><span class="n">2</span><span data-i18n="qSec2">平台费用与履约</span></div>
+            <div class="q-sec"><span class="n">2</span><span data-i18n="qSec2">플랫폼 수수료와 배송</span></div>
             <div class="q-fields">
-              <label class="q-field full"><span data-i18n="qCategoryL">商品类目（自动带出佣金率）</span><select id="qCategory"></select></label>
-              <label class="q-field"><span data-i18n="qFeeL">平台佣金率（不含 VAT）</span><div class="q-inputwrap"><input id="qFeeRate" data-q="feeRate" type="number" min="0" max="50" step="0.1" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qFeeHint">系统会另加 10% VAT：10.8% → 实扣 11.88%</small></label>
-              <div class="q-field"><span data-i18n="qFulfillL">履约方式</span><div class="q-toggle"><button type="button" id="qFulfillRocket" data-qfulfill="rocket" data-i18n="qRocket">火箭仓</button><button type="button" id="qFulfillSeller" data-qfulfill="seller" data-i18n="qSeller">卖家自发货</button></div></div>
+              <div class="q-field full">
+                <span data-i18n="qCategoryL">상품 카테고리 (수수료율 자동 입력)</span>
+                <input id="qCategorySearch" type="search" autocomplete="off" placeholder="카테고리 검색 / 搜索类目">
+                <select id="qCategory"></select>
+                <small data-i18n="qCategoryHint">쿠팡 공식 카테고리별 판매수수료표 125개 기준이에요. 위 검색창에 카테고리 이름을 넣으면 목록을 좁혀서 고를 수 있어요.</small>
+              </div>
+              <label class="q-field"><span data-i18n="qFeeL">플랫폼 수수료율 (VAT 별도)</span><div class="q-inputwrap"><input id="qFeeRate" data-q="feeRate" type="number" min="0" max="50" step="0.1" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qFeeHint">10% VAT가 자동으로 붙어요. 10.8% → 실제 11.88%</small></label>
+              <div class="q-field"><span data-i18n="qFulfillL">배송 방식</span><div class="q-toggle"><button type="button" id="qFulfillRocket" data-qfulfill="rocket" data-i18n="qRocket">로켓그로스</button><button type="button" id="qFulfillSeller" data-qfulfill="seller" data-i18n="qSeller">셀러 자체배송</button></div></div>
               <label class="q-field full"><span id="qFulfillFeeL"></span><div class="q-inputwrap"><input id="qFulfillFee" type="number" min="0" step="10" inputmode="decimal"><span class="unit">₩</span></div><small id="qFulfillFeeHint"></small></label>
+              <div class="q-lookup-row" id="qRocketLookup">
+                <label class="q-field"><span data-i18n="qRocketTableL">로켓그로스 요금표</span><select id="qRocketFeeTable"></select></label>
+                <label class="q-field"><span data-i18n="qRocketSizeL">상품 사이즈</span><select id="qRocketSize"></select></label>
+                <p class="q-note" id="qRocketFeeCalc"></p>
+              </div>
+              <label class="q-field"><span data-i18n="qShipChargeL">고객 부담 배송비 (별도, 선택)</span><div class="q-inputwrap"><input id="qShipCharge" data-q="shipCharge" type="number" min="0" step="100" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qShipChargeHint">제품값과 별도로 고객이 내는 배송비. 판매수수료와 별도로 배송비 수수료 3% + VAT가 붙어요.</small></label>
+              <label class="q-field"><span data-i18n="qMonthlyQtyL">이 상품 월 예상 판매 수량</span><div class="q-inputwrap"><input id="qMonthlyQty" data-q="monthlyQty" type="number" min="0" step="1" inputmode="decimal"><span class="unit" data-i18n="qQtyUnit">개</span></div><small data-i18n="qMonthlyQtyHint">배송비 제외 월 매출 100만원(가전디지털 500만원) 이상이면 판매자 서비스 이용료 월 55,000원을 수량으로 나눠 반영해요.</small></label>
             </div>
+            <details class="q-fee-extra" id="qRocketExtra">
+              <summary data-i18n="qRocketExtraTitle">로켓그로스 보관·반품·기타 수수료 더 반영</summary>
+              <p class="q-note" data-i18n="qRocketExtraNote">아래 값은 Wing의 해당 카테고리·상품 기준 실제 청구 금액을 넣으세요. 모두 VAT 별도 기준입니다. 무료 프로모션(보관 30일/45일, 반품 회수·재입고 등)이 적용되면 0원으로 둬도 됩니다.</p>
+              <div class="q-fields">
+                <label class="q-field"><span data-i18n="qRocketStorageL">보관비 (₩ / 개)</span><div class="q-inputwrap"><input id="qRocketStorage" data-q="rocketStorage" type="number" min="0" step="10" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qRocketStorageHint">30일(의류·신발·액세서리 45일) 무료 보관 이후 부과분</small></label>
+                <label class="q-field"><span data-i18n="qRocketPickupL">반품 회수비 (₩ / 건)</span><div class="q-inputwrap"><input id="qRocketPickup" data-q="rocketPickup" type="number" min="0" step="10" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qRocketPickupHint">반품 회수 시 건당, VAT 별도</small></label>
+                <label class="q-field"><span data-i18n="qRocketRestockL">반품 재입고비 (₩ / 개)</span><div class="q-inputwrap"><input id="qRocketRestock" data-q="rocketRestock" type="number" min="0" step="10" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qRocketRestockHint">반품 재입고 시 개당, VAT 별도</small></label>
+                <label class="q-field"><span data-i18n="qRocketOutboundL">반출비 (₩ / 개)</span><div class="q-inputwrap"><input id="qRocketOutbound" data-q="rocketOutbound" type="number" min="0" step="10" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qRocketOutboundHint">반출·폐기 처리 시, VAT 별도</small></label>
+                <label class="q-field"><span data-i18n="qRocketOtherL">기타 로켓그로스 비용 (₩ / 개)</span><div class="q-inputwrap"><input id="qRocketOther" data-q="rocketOther" type="number" min="0" step="10" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qRocketOtherHint">바코드·부가서비스 등 그 밖의 비용</small></label>
+                <label class="q-field"><span data-i18n="qSaverFeeL">로켓그로스 세이버 월 이용료 (0=미사용)</span><div class="q-inputwrap"><input id="qSaverFee" data-q="saverFee" type="number" min="0" step="1000" inputmode="decimal"><span class="unit">₩</span></div><small data-i18n="qSaverFeeHint">가입한 경우 Wing에 표시된 월 이용료를 넣으면 월 예상 수량으로 나눠 반영해요.</small></label>
+              </div>
+            </details>
+            <p class="q-note q-fee-detail" id="qFeeDetail"></p>
 
-            <div class="q-sec"><span class="n">3</span><span data-i18n="qSec3">广告与退货</span></div>
+            <div class="q-sec"><span class="n">3</span><span data-i18n="qSec3">광고와 반품</span></div>
             <div class="q-fields">
               <label class="q-field"><span data-i18n="qRoasL">广告 ROAS（报表口径）</span><div class="q-inputwrap"><input id="qRoas" data-q="roas" type="number" min="0" step="10" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qRoasHint">不投广告填 0；300% = 卖 10,000 花 3,333 广告费</small></label>
               <label class="q-field"><span data-i18n="qReturnRateL">退货率</span><div class="q-inputwrap"><input id="qReturnRate" data-q="returnRate" type="number" min="0" max="100" step="0.1" inputmode="decimal"><span class="unit">%</span></div><small data-i18n="qReturnRateHint">按最近 3 个月退货件数 ÷ 销售件数</small></label>
@@ -892,8 +1102,10 @@
           <p class="src-desc" data-src-i18n="kwDesc">한국어 키워드는 네이버 자동완성, 중국어 키워드는 淘宝 联想词를 실시간으로 가져옵니다. 검색량이 아니라 실제 사람들이 이어서 검색하는 말이에요.</p>
           <div class="src-searchrow">
             <input id="srcKw" class="src-input" type="search" placeholder="예: 보온병 / 保温杯" autocomplete="off">
-            <button type="button" class="src-btn primary" id="srcKwBtn" data-src-i18n="kwBtn">연관어 찾기</button>
+            <button type="button" class="src-btn primary" id="srcKwBtn" data-src-i18n="kwBtn">시장 데이터 찾기</button>
           </div>
+          <div class="src-chips" id="srcSeedChips" style="margin-top:10px"></div>
+          <p class="src-note" data-src-i18n="seedHint">추천 검색어를 누르면 바로 골든 키워드 후보와 잘 팔리는 제품을 불러와요. 중국어 검색어는 대표 단어를 한국어로 바꿔서 찾아요.</p>
           <div class="src-actions">
             <a class="src-btn small" id="srcCoupangLink" href="https://www.coupang.com/" target="_blank" rel="noopener" data-src-i18n="openCoupang">쿠팡에서 검색</a>
             <a class="src-btn small" id="srcNaverLink" href="https://search.naver.com/" target="_blank" rel="noopener" data-src-i18n="openNaver">네이버에서 검색</a>
@@ -907,6 +1119,26 @@
             <div class="src-chips" id="srcSugZh"></div>
             <p class="src-note" id="srcSugNote"></p>
           </div>
+        </div>
+
+        <div class="src-card" id="srcGoldenCard">
+          <div class="src-cand-head">
+            <div>
+              <h3 data-src-i18n="goldenTitle">골든 키워드 후보 &amp; 잘 팔리는 제품</h3>
+              <p class="src-desc" data-src-i18n="goldenDesc">한국어 검색어를 넣으면 네이버 쇼핑 상위 상품의 실제 구매수·리뷰·가격을 모아 수요와 경쟁을 비교하고, 구매가 많은 상품을 보여드려요.</p>
+            </div>
+            <button type="button" class="src-btn small" id="srcGoldenRefresh" data-src-i18n="goldenRefresh">다시 불러오기</button>
+          </div>
+          <div class="src-error hidden" id="srcGoldenError"></div>
+          <div class="src-empty hidden" id="srcGoldenLoading" data-src-i18n="goldenLoading">네이버 쇼핑에서 골든 키워드 후보와 인기 상품을 불러오는 중…</div>
+          <div id="srcGoldenResult" class="hidden">
+            <h4 class="src-subhead" data-src-i18n="goldenListTitle">골든 키워드 후보</h4>
+            <div class="src-golden-list" id="srcGoldenList"></div>
+            <h4 class="src-subhead" data-src-i18n="topProductsTitle">잘 팔리는 제품</h4>
+            <p class="src-note" id="srcTopProductsNote"></p>
+            <div class="src-product-grid" id="srcTopProducts"></div>
+          </div>
+          <p class="src-note" data-src-i18n="goldenNote">점수는 네이버 쇼핑 상위 상품의 구매수·리뷰·가격으로 계산한 참고 지표예요. 쿠팡 검색량·전환율 데이터가 아니며, 쿠팡에서 확인할 때는 각 키워드의 「쿠팡 검색」을 눌러 주세요.</p>
         </div>
 
         <div class="src-grid2">
@@ -939,7 +1171,7 @@
           </div>
 
           <div class="src-card">
-            <h3 data-src-i18n="marketTitle">3. 키워드 시장 점수</h3>
+            <h3 data-src-i18n="marketTitle">4. 직접 입력 시장 점수 (보조)</h3>
             <p class="src-desc" data-src-i18n="marketDesc">쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 수집이 막힌 수치는 예시 없이 직접 입력·CSV로 관리해요.</p>
             <div class="src-table-wrap">
               <table class="src-table" id="srcMarketTable">
@@ -2354,20 +2586,41 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qPriceL: '프론트 포함 판매가', qPriceHint: '고객이 실제로 내는 VAT 포함 금액 (쿠폰 할인 반영)',
       qCostL: '매입가 (위안)', qCostHint: '1688 / 공장 도매가',
       qFreightL: '중국→한국 운송비 / 개 (¥)', qFreightHint: '항공·해운·통관·국내 구간 포함',
-      qRateL: '환율 (1위안 = ?원)', qRateHint: '실제 환전·결제 환율로 바꾸세요. 기본 195',
-      qCategoryL: '상품 카테고리 (수수료율 자동 입력)', qFeeL: '플랫폼 수수료율 (VAT 별도)',
+      qRateL: '환율 (1위안 = ?원)', qRateHint: '매일 최신 환율을 자동으로 불러와요. 직접 바꿔도 되고, 다음 날 다시 자동으로 갱신돼요.',
+      qRateAuto: '오늘 자동 환율 {r}원 · {d} 기준', qRateLoading: '오늘 환율을 불러오는 중…',
+      qRateError: '환율을 불러오지 못해 저장된 환율을 씁니다', qRateManual: '직접 입력한 환율이에요 · 내일 다시 자동 갱신',
+      qRateRefresh: '오늘 환율 불러오기',
+      qCategoryL: '상품 카테고리 (쿠팡 공식 수수료율 자동 입력)', qCategoryHint: '쿠팡 공식 카테고리별 판매수수료표 125개 기준이에요. 위 검색창에 카테고리 이름을 넣으면 목록을 좁혀서 고를 수 있어요.',
+      qFeeL: '플랫폼 판매수수료율 (VAT 별도)',
       qFeeHint: '10% VAT가 자동으로 붙어요. 10.8% → 실제 11.88%',
       qFulfillL: '배송 방식', qRocket: '로켓그로스', qSeller: '셀러 자체배송',
-      qFulfillFeeRocket: '로켓그로스 입출고+배송비 (₩ / 개)', qFulfillFeeSeller: '택배비+포장비 (₩ / 개)',
-      qFulfillHintRocket: 'Wing의 실제 청구 금액을 넣으세요. 프로모션 최저가 약 1,950원', qFulfillHintSeller: '국내 택배비 + 포장재 비용',
+      qFulfillFeeRocket: '로켓그로스 입출고+배송비 (₩ / 개, VAT 별도)', qFulfillFeeSeller: '택배비+포장비 (₩ / 개)',
+      qFulfillHintRocket: '로켓그로스 입출고+배송비는 카테고리·사이즈·판매가마다 달라요. 아래 요금표를 고르면 Wing에서 확인한 금액으로 자동 입력되고, 10% VAT는 계산 때 더해져요. <a href="https://wing.coupang.com/tenants/rfm/settlements/fee-details" target="_blank" rel="noopener">Wing 비용/수수료</a>에서 직접 확인한 금액도 넣을 수 있어요.', qFulfillHintSeller: '국내 택배비 + 포장재 비용',
+      qRocketTableL: '로켓그로스 요금표 (Wing 확인값)', qRocketSizeL: '상품 사이즈 (가로+세로+높이 / 무게)',
+      qRocketTableManual: '직접 입력 (Wing에서 확인한 금액)',
+      qRocketTableBeauty: '뷰티 > 스킨케어 (세제와 동일)', qRocketTableHousehold: '하우스홀드 > 세제', qRocketTableWomen: '의류 > 여성의류',
+      qRocketSize0: '극소형 · 80cm / 2kg 이하', qRocketSize1: '소형 · 100cm / 5kg 이하', qRocketSize2: '중형 · 120cm / 10kg 이하',
+      qRocketSize3: '대형 1 · 140cm / 15kg 이하', qRocketSize4: '대형 2 · 160cm / 20kg 이하', qRocketSize5: '특대형 · 250cm / 30kg 이하',
+      qRocketFeeCalc: 'Wing 표 기준 {f} (VAT 별도) → VAT 포함 {v}',
+      qRocketLookupNote: 'Wing 로그인 화면에서 확인한 일반 상품 입출고/배송 프로모션 적용가(2027-01-31까지, VAT 별도)예요. 지금은 확인한 3개 카테고리만 자동 계산되고, 다른 카테고리는 <a href="https://wing.coupang.com/tenants/rfm/settlements/fee-details" target="_blank" rel="noopener">Wing 비용/수수료</a>에서 확인해 직접 입력해 주세요.',
+      qShipChargeL: '고객 부담 배송비 (별도, 선택)', qShipChargeHint: '제품값과 별도로 고객이 내는 배송비. 판매수수료와 별도로 배송비 수수료 3% + VAT가 붙어요.',
+      qMonthlyQtyL: '이 상품 월 예상 판매 수량', qQtyUnit: '개', qMonthlyQtyHint: '배송비 제외 월 매출 100만원(가전디지털 500만원) 이상이면 판매자 서비스 이용료 월 55,000원을 수량으로 나눠 반영해요.',
+      qRocketExtraTitle: '로켓그로스 보관·반품·기타 수수료 더 반영',
+      qRocketExtraNote: '아래 값은 Wing의 해당 카테고리·상품 기준 실제 청구 금액을 넣으세요. 모두 VAT 별도 기준이라 계산할 때 10% VAT를 자동으로 더해요. 무료 프로모션(보관 30일/45일, 반품 회수·재입고 등)이 적용되면 0원으로 둬도 됩니다.',
+      qRocketStorageL: '보관비 (₩ / 개)', qRocketStorageHint: '30일(의류·신발·액세서리 45일) 무료 보관 이후 부과분',
+      qRocketPickupL: '반품 회수비 (₩ / 건)', qRocketPickupHint: '반품 회수 시 건당, VAT 별도',
+      qRocketRestockL: '반품 재입고비 (₩ / 개)', qRocketRestockHint: '반품 재입고 시 개당, VAT 별도',
+      qRocketOutboundL: '반출비 (₩ / 개)', qRocketOutboundHint: '반출·폐기 처리 시, VAT 별도',
+      qRocketOtherL: '기타 로켓그로스 비용 (₩ / 개)', qRocketOtherHint: '바코드·부가서비스 등 그 밖의 비용',
+      qSaverFeeL: '로켓그로스 세이버 월 이용료 (0=미사용)', qSaverFeeHint: '가입한 경우 Wing에 표시된 월 이용료를 넣으면 월 예상 수량으로 나눠 반영해요.',
       qRoasL: '광고 ROAS (보고서 기준)', qRoasHint: '광고 안 하면 0. 300% = 10,000원 팔 때 광고비 3,333원',
       qReturnRateL: '반품률', qReturnRateHint: '최근 3개월 반품 건수 ÷ 판매 건수',
-      qReturnLossL: '반품 1건당 손실 (₩)', qReturnLossHint: '왕복 배송 + 회수·재입고 + 재판매 불가 손실',
+      qReturnLossL: '반품 1건 기타 손실 (₩)', qReturnLossHint: '회수·재입고비는 위 로켓그로스 항목에 따로 넣고, 여기에는 재판매 불가·폐기·왕복 배송 등 나머지 손실만 넣으세요.',
       qInputNote: '매입가와 운송비는 위안, 나머지는 원으로 입력하세요. 입력값은 이 브라우저에만 저장됩니다.',
       qProfitL: '개당 실제 순익', qNetMarginL: '순익률', qBeL: '손익분기 ROAS', qRoiL: '투자수익률 ROI',
       qLedgerTitle: '원가 흐름표', qTargetL: '목표 순익률',
       qNeedPriceL: '목표 순익률에 맞는 권장 판매가', qMaxBuyL: '최대 매입가 (운송비 포함)',
-      qLedgerNote: '플랫폼 수수료에 10% VAT, 광고비는 보고서 ROAS로 환산한 뒤 10% VAT를 더했어요. 판매가는 10% VAT를 뺀 순매출로 계산합니다. 실제 정산은 Wing 기준입니다.',
+      qLedgerNote: '판매수수료·배송비 수수료·로켓그로스 입출고/배송·보관·반품·반출·세이버·광고비에 10% VAT를 반영했어요. 판매가와 배송비는 10% VAT를 뺀 순매출로 계산하고, 판매자 서비스 이용료는 부가세 포함 금액(월 55,000원)을 수량으로 나눠 반영합니다. 실제 정산은 Wing 기준입니다.',
       qCopyBtn: '계산 요약 복사', qCsvBtn: '계산 CSV', qPrintBtn: '인쇄',
       qCopyDone: '계산 요약을 복사했어요', qCopyFail: '복사하지 못했어요. 길게 눌러 직접 선택해 주세요.',
       qBadgeGood: '흑자', qBadgeBad: '적자', qBadgeTarget: '목표 달성',
@@ -2378,7 +2631,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qGoalMax: '목표 {t}% 기준, 현재 판매가에서 쓸 수 있는 최대 매입가(운송비 포함)예요.',
       qGoalMaxNow: '현재 매입가 {c}¥보다 {d}¥ 낮아야 목표를 지켜요.', qGoalMaxOk: '현재 매입가로도 목표를 지킬 수 있어요.',
       copyTitle: '복사할 텍스트', copyHint: '아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.', close: '닫기', selectAll: '전체 선택',
-      qRowPrice: '포함 판매가', qRowVat: 'VAT (10%)', qRowNet: '순매출 (VAT 제외)', qRowFee: '플랫폼 수수료 (VAT 포함)', qRowFulfill: '배송·처리비', qRowAd: '광고비 (VAT 포함, ROAS {r}%)', qRowReturn: '반품 예상 손실', qRowCost: '매입가 + 운송비', qRowTotal: '개당 순익',
+      qRowPrice: '포함 판매가', qRowShipCharge: '고객 부담 배송비', qRowVat: 'VAT (10%)', qRowNet: '순매출 (VAT 제외)', qRowFee: '플랫폼 판매수수료 (VAT 포함)', qRowShipFee: '배송비 수수료 (VAT 포함)', qRowService: '판매자 서비스 이용료', qRowFulfill: '배송·처리비 (로켓그로스 VAT 포함)', qRowRocketExtra: '보관·반출·기타 로켓그로스 (VAT 포함)', qRowAd: '광고비 (VAT 포함, ROAS {r}%)', qRowReturn: '반품 예상 손실', qRowCost: '매입가 + 운송비', qRowTotal: '개당 순익',
       qRoasOff: '광고 없음', qCopyTitle: '[Kpang Coupang 순익 계산]',
       reset: '샘플로 되돌리기',
       print: '인쇄',
@@ -2453,20 +2706,41 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qPriceL: '前台含税售价', qPriceHint: '顾客实际支付的含 VAT 金额（扣完优惠券后的成交价）',
       qCostL: '采购价（人民币）', qCostHint: '1688 / 工厂拿货价',
       qFreightL: '头程运费 / 件（¥）', qFreightHint: '中韩干线、清关、国内段等',
-      qRateL: '汇率（1 元 = ? 韩元）', qRateHint: '按你实际的换汇成本改，默认 195',
-      qCategoryL: '商品类目（自动带出佣金率）', qFeeL: '平台佣金率（不含 VAT）',
+      qRateL: '汇率（1 元 = ? 韩元）', qRateHint: '每天自动获取最新汇率。也可以手动修改，第二天会自动更新。',
+      qRateAuto: '今日自动汇率 {r} 韩元 · {d} 基准', qRateLoading: '正在获取今天的汇率…',
+      qRateError: '汇率获取失败，继续使用已保存的汇率', qRateManual: '手动输入的汇率 · 明天会自动更新',
+      qRateRefresh: '获取今日汇率',
+      qCategoryL: '商品类目（自动带出 Coupang 官方佣金率）', qCategoryHint: '按 Coupang 官方 125 条类目佣金表 · 可在上面搜索框输入关键词筛选。',
+      qFeeL: '平台销售佣金率（不含 VAT）',
       qFeeHint: '系统会另加 10% VAT：10.8% → 实扣 11.88%',
       qFulfillL: '履约方式', qRocket: '火箭仓', qSeller: '卖家自发货',
-      qFulfillFeeRocket: '火箭仓入出库+配送费（₩ / 件）', qFulfillFeeSeller: '快递+包装费（₩ / 件）',
-      qFulfillHintRocket: '按 Wing 实际账单填；活动期最低约 1,950', qFulfillHintSeller: '韩国国内快递 + 包材',
+      qFulfillFeeRocket: '火箭仓入出库+配送费（₩ / 件，不含 VAT）', qFulfillFeeSeller: '快递+包装费（₩ / 件）',
+      qFulfillHintRocket: '火箭仓入出库+配送费按类目、尺寸和售价不同。选下面的费率表就会自动带入 Wing 已确认金额，计算时再加 10% VAT。也可以在 <a href="https://wing.coupang.com/tenants/rfm/settlements/fee-details" target="_blank" rel="noopener">Wing 费用/手续费</a> 里查看后手动填。', qFulfillHintSeller: '韩国国内快递 + 包材',
+      qRocketTableL: '火箭仓费率表（Wing 已确认）', qRocketSizeL: '商品尺寸（长+宽+高 / 重量）',
+      qRocketTableManual: '手动填写（Wing 确认金额）',
+      qRocketTableBeauty: '美妆 > 护肤（与洗涤剂相同）', qRocketTableHousehold: '家居 > 洗涤剂', qRocketTableWomen: '服装 > 女装',
+      qRocketSize0: '迷你 · 80cm / 2kg 以下', qRocketSize1: '小 · 100cm / 5kg 以下', qRocketSize2: '中 · 120cm / 10kg 以下',
+      qRocketSize3: '大1 · 140cm / 15kg 以下', qRocketSize4: '大2 · 160cm / 20kg 以下', qRocketSize5: '特大 · 250cm / 30kg 以下',
+      qRocketFeeCalc: 'Wing 表基准 {f}（不含 VAT）→ 含 VAT {v}',
+      qRocketLookupNote: '这是 Wing 登录页面确认的普通商品入出库/配送活动价（到 2027-01-31，不含 VAT）。目前只自动计算已确认的 3 个类目，其他类目请在 <a href="https://wing.coupang.com/tenants/rfm/settlements/fee-details" target="_blank" rel="noopener">Wing 费用/手续费</a> 查看后手动填写。',
+      qShipChargeL: '顾客承担的运费（另收，选填）', qShipChargeHint: '商品价格之外顾客另付的运费。除佣金外另扣 3% 运费手续费 + VAT。',
+      qMonthlyQtyL: '本品预计月销量', qQtyUnit: '件', qMonthlyQtyHint: '不含运费月销售额满 100 万韩元（数码家电 500 万）时，将每月 55,000 韩元卖家服务费按件分摊。',
+      qRocketExtraTitle: '继续计入火箭仓仓储·退货·其他费用',
+      qRocketExtraNote: '下面请填 Wing 对应类目·商品的实际收费，均为不含 VAT 金额，计算时会自动加 10% VAT。若适用免费活动（仓储 30/45 天、退货取件·重新上架等）可填 0。',
+      qRocketStorageL: '仓储费（₩ / 件）', qRocketStorageHint: '免费仓储 30 天（服装·鞋·配饰 45 天）之后的部分',
+      qRocketPickupL: '退货取件费（₩ / 单）', qRocketPickupHint: '退货取件时按单收取，不含 VAT',
+      qRocketRestockL: '退货重新上架费（₩ / 件）', qRocketRestockHint: '退货重新入库时按件，不含 VAT',
+      qRocketOutboundL: '出库/退仓费（₩ / 件）', qRocketOutboundHint: '退仓·报废处理时',
+      qRocketOtherL: '其他火箭仓费用（₩ / 件）', qRocketOtherHint: '条码·附加服务等其他费用',
+      qSaverFeeL: '火箭仓 Saver 月费（0=未使用）', qSaverFeeHint: '如已开通，填 Wing 显示的月费，按预计月销量分摊。',
       qRoasL: '广告 ROAS（报表口径）', qRoasHint: '不投广告填 0；300% = 卖 10,000 花 3,333 广告费',
       qReturnRateL: '退货率', qReturnRateHint: '按最近 3 个月退货件数 ÷ 销售件数',
-      qReturnLossL: '每次退货损失（₩ / 件）', qReturnLossHint: '往返运费 + 取件 / 重新上架 + 无法再售的损耗',
+      qReturnLossL: '每次退货其他损失（₩ / 件）', qReturnLossHint: '取件·重新上架费请填在上面的火箭仓项目里，这里只填无法再售、报废、往返运费等其他损失。',
       qInputNote: '采购价和头程按人民币填，其他按韩元填。所有数据只保存在当前浏览器。',
       qProfitL: '单件到手净利', qNetMarginL: '净利率', qBeL: '保本 ROAS', qRoiL: '投入回报 ROI',
       qLedgerTitle: '成本瀑布账本', qTargetL: '目标净利率',
       qNeedPriceL: '达到目标净利率的建议售价', qMaxBuyL: '最高采购价（含头程）',
-      qLedgerNote: '平台佣金按含 10% VAT 计；广告费按报表 ROAS 换算后再加 10% VAT；售价先扣 10% VAT 再算净销售额。实际结算以 Wing 为准。',
+      qLedgerNote: '销售佣金、运费手续费、火箭仓入出库/配送、仓储、退货、退仓、Saver 和广告费均按含 10% VAT 计算；售价和运费先扣 10% VAT 再算净销售额；卖家服务使用费按含税月费 55,000 韩元分摊。实际结算以 Wing 为准。',
       qCopyBtn: '复制测算摘要', qCsvBtn: '导出测算 CSV', qPrintBtn: '打印',
       qCopyDone: '已复制测算摘要', qCopyFail: '复制失败，请长按选择文本手动复制。',
       qBadgeGood: '盈利', qBadgeBad: '亏损', qBadgeTarget: '达到目标',
@@ -2477,7 +2751,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qGoalMax: '按目标 {t}% 算，当前售价下能承受的最高采购价（含头程）。',
       qGoalMaxNow: '当前采购价 ¥{c}，要再低 ¥{d} 才能守住目标。', qGoalMaxOk: '当前采购价可以守住目标。',
       copyTitle: '可复制的文本', copyHint: '长按下面文本框，全选后点「拷贝」即可。', close: '关闭', selectAll: '全选',
-      qRowPrice: '含税售价', qRowVat: 'VAT（10%）', qRowNet: '净销售额（不含 VAT）', qRowFee: '平台佣金（含 10% VAT）', qRowFulfill: '履约 / 配送费', qRowAd: '广告费（含 VAT，ROAS {r}%）', qRowReturn: '退货预计损失', qRowCost: '采购 + 头程成本', qRowTotal: '单件净利',
+      qRowPrice: '含税售价', qRowShipCharge: '顾客承担运费', qRowVat: 'VAT（10%）', qRowNet: '净销售额（不含 VAT）', qRowFee: '平台销售佣金（含 10% VAT）', qRowShipFee: '运费手续费（含 10% VAT）', qRowService: '卖家服务使用费', qRowFulfill: '履约 / 配送费（火箭仓含VAT）', qRowRocketExtra: '仓储·出库·其他火箭仓费用（含VAT）', qRowAd: '广告费（含 VAT，ROAS {r}%）', qRowReturn: '退货预计损失', qRowCost: '采购 + 头程成本', qRowTotal: '单件净利',
       qRoasOff: '不投广告', qCopyTitle: '【Kpang Coupang 净利测算】',
       reset: '恢复示例',
       print: '打印',
@@ -2546,23 +2820,143 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     } catch(e){ return 'zh'; }
   }
   var QUICK_DEFAULT = {
-    price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8,
-    fulfill: 'rocket', rocketFee: 3800, shipFee: 3500,
+    price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', rateManualDate: '',
+    fulfill: 'rocket', rocketFee: 3800, rocketFeeTable: 'manual', rocketSize: 0, shipFee: 3500, shipCharge: 0, monthlyQty: 100,
+    rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0,
     roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15
   };
-  var CATEGORIES = [
-    { rate: 7.8, zh: '生活用品 · 健康食品', ko: '생활용품 · 건강식품' },
-    { rate: 9.6, zh: '美妆 · 个人护理', ko: '뷰티 · 퍼스널케어' },
-    { rate: 10.5, zh: '服装 · 鞋包 · 时尚', ko: '패션 · 잡화' },
-    { rate: 10.6, zh: '食品', ko: '식품' },
-    { rate: 10.8, zh: '厨房 · 家具 · 宠物 · 运动 · 文具', ko: '주방 · 가구 · 반려동물 · 스포츠 · 문구' },
-    { rate: 5.8, zh: '数码 · 家电（参考）', ko: '디지털 · 가전 (참고)' },
-    { rate: 0, zh: '自定义（直接改下面的费率）', ko: '직접 입력 (아래 수수료율 수정)' }
+  var CATEGORY_FEES = [
+    { id: '가전디지털|기본 수수료|-', rate: 7.8, ko: '가전디지털 · 기본 수수료', zh: '数码家电(가전디지털) · 基本费率' },
+    { id: '가전디지털|게임|성인용게임(19)', rate: 6.8, ko: '가전디지털 > 게임 > 성인용게임(19)', zh: '数码家电(가전디지털) > 게임 > 성인용게임(19)' },
+    { id: '가전디지털|게임|휴대용게임', rate: 6.8, ko: '가전디지털 > 게임 > 휴대용게임', zh: '数码家电(가전디지털) > 게임 > 휴대용게임' },
+    { id: '가전디지털|게임|PC게임', rate: 6.8, ko: '가전디지털 > 게임 > PC게임', zh: '数码家电(가전디지털) > 게임 > PC게임' },
+    { id: '가전디지털|게임|TV/비디오게임', rate: 6.8, ko: '가전디지털 > 게임 > TV/비디오게임', zh: '数码家电(가전디지털) > 게임 > TV/비디오게임' },
+    { id: '가전디지털|냉난방가전|냉난방에어컨', rate: 5.8, ko: '가전디지털 > 냉난방가전 > 냉난방에어컨', zh: '数码家电(가전디지털) > 냉난방가전 > 냉난방에어컨' },
+    { id: '가전디지털|냉방가전|멀티형에어컨', rate: 5.8, ko: '가전디지털 > 냉방가전 > 멀티형에어컨', zh: '数码家电(가전디지털) > 냉방가전 > 멀티형에어컨' },
+    { id: '가전디지털|냉방가전|벽걸이형에어컨', rate: 5.8, ko: '가전디지털 > 냉방가전 > 벽걸이형에어컨', zh: '数码家电(가전디지털) > 냉방가전 > 벽걸이형에어컨' },
+    { id: '가전디지털|냉방가전|스탠드형에어컨', rate: 5.8, ko: '가전디지털 > 냉방가전 > 스탠드형에어컨', zh: '数码家电(가전디지털) > 냉방가전 > 스탠드형에어컨' },
+    { id: '가전디지털|냉방가전|이동식 스탠드형에어컨', rate: 5.8, ko: '가전디지털 > 냉방가전 > 이동식 스탠드형에어컨', zh: '数码家电(가전디지털) > 냉방가전 > 이동식 스탠드형에어컨' },
+    { id: '가전디지털|카메라/카메라용품|기타카메라', rate: 6, ko: '가전디지털 > 카메라/카메라용품 > 기타카메라', zh: '数码家电(가전디지털) > 카메라/카메라용품 > 기타카메라' },
+    { id: '가전디지털|카메라/카메라용품|디지털카메라', rate: 5.8, ko: '가전디지털 > 카메라/카메라용품 > 디지털카메라', zh: '数码家电(가전디지털) > 카메라/카메라용품 > 디지털카메라' },
+    { id: '가전디지털|카메라/카메라용품|초소형/히든카메라', rate: 6, ko: '가전디지털 > 카메라/카메라용품 > 초소형/히든카메라', zh: '数码家电(가전디지털) > 카메라/카메라용품 > 초소형/히든카메라' },
+    { id: '가전디지털|카메라/카메라용품|카메라렌즈', rate: 5.8, ko: '가전디지털 > 카메라/카메라용품 > 카메라렌즈', zh: '数码家电(가전디지털) > 카메라/카메라용품 > 카메라렌즈' },
+    { id: '가전디지털|카메라/카메라용품|캠코더/비디오카메라', rate: 6, ko: '가전디지털 > 카메라/카메라용품 > 캠코더/비디오카메라', zh: '数码家电(가전디지털) > 카메라/카메라용품 > 캠코더/비디오카메라' },
+    { id: '가전디지털|카메라/카메라용품|DSLR/SLR카메라', rate: 5.8, ko: '가전디지털 > 카메라/카메라용품 > DSLR/SLR카메라', zh: '数码家电(가전디지털) > 카메라/카메라용품 > DSLR/SLR카메라' },
+    { id: '가전디지털|태블릿PC/액세서리|태블릿PC', rate: 5, ko: '가전디지털 > 태블릿PC/액세서리 > 태블릿PC', zh: '数码家电(가전디지털) > 태블릿PC/액세서리 > 태블릿PC' },
+    { id: '가전디지털|생활가전|냉장고', rate: 5.8, ko: '가전디지털 > 생활가전 > 냉장고', zh: '数码家电(가전디지털) > 생활가전 > 냉장고' },
+    { id: '가전디지털|생활가전|세탁기', rate: 5.8, ko: '가전디지털 > 생활가전 > 세탁기', zh: '数码家电(가전디지털) > 생활가전 > 세탁기' },
+    { id: '가전디지털|빔/스크린|빔/프로젝터', rate: 5.8, ko: '가전디지털 > 빔/스크린 > 빔/프로젝터', zh: '数码家电(가전디지털) > 빔/스크린 > 빔/프로젝터' },
+    { id: '가전디지털|영상가전|영상액세서리', rate: 5.8, ko: '가전디지털 > 영상가전 > 영상액세서리', zh: '数码家电(가전디지털) > 영상가전 > 영상액세서리' },
+    { id: '가전디지털|영상가전|TV', rate: 5.8, ko: '가전디지털 > 영상가전 > TV', zh: '数码家电(가전디지털) > 영상가전 > TV' },
+    { id: '가전디지털|영상가전|VTR/DVD플레이어', rate: 5.8, ko: '가전디지털 > 영상가전 > VTR/DVD플레이어', zh: '数码家电(가전디지털) > 영상가전 > VTR/DVD플레이어' },
+    { id: '가전디지털|컴퓨터/게임|컴퓨터', rate: 5, ko: '가전디지털 > 컴퓨터/게임 > 컴퓨터', zh: '数码家电(가전디지털) > 컴퓨터/게임 > 컴퓨터' },
+    { id: '가전디지털|컴퓨터주변기기|3D프린터', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 3D프린터', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 3D프린터' },
+    { id: '가전디지털|컴퓨터주변기기|기타프린터', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 기타프린터', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 기타프린터' },
+    { id: '가전디지털|컴퓨터주변기기|레이져복합기', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 레이져복합기', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 레이져복합기' },
+    { id: '가전디지털|컴퓨터주변기기|레이져프린터', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 레이져프린터', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 레이져프린터' },
+    { id: '가전디지털|컴퓨터주변기기|모니터', rate: 4.5, ko: '가전디지털 > 컴퓨터주변기기 > 모니터', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 모니터' },
+    { id: '가전디지털|컴퓨터주변기기|복사기', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 복사기', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 복사기' },
+    { id: '가전디지털|컴퓨터주변기기|스캐너', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 스캐너', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 스캐너' },
+    { id: '가전디지털|컴퓨터주변기기|잉크젯복합기', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 잉크젯복합기', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 잉크젯복합기' },
+    { id: '가전디지털|컴퓨터주변기기|잉크젯프린터', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 잉크젯프린터', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 잉크젯프린터' },
+    { id: '가전디지털|컴퓨터주변기기|포토프린터', rate: 5.8, ko: '가전디지털 > 컴퓨터주변기기 > 포토프린터', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 포토프린터' },
+    { id: '가전디지털|컴퓨터주변기기|마우스/키보드', rate: 6.5, ko: '가전디지털 > 컴퓨터주변기기 > 마우스/키보드', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 마우스/키보드' },
+    { id: '가전디지털|컴퓨터주변기기|유무선공유기', rate: 6.5, ko: '가전디지털 > 컴퓨터주변기기 > 유무선공유기', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 유무선공유기' },
+    { id: '가전디지털|컴퓨터주변기기|태블릿/노트북악세사리', rate: 6.4, ko: '가전디지털 > 컴퓨터주변기기 > 태블릿/노트북악세사리', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 태블릿/노트북악세사리' },
+    { id: '가전디지털|컴퓨터주변기기|기타', rate: 6.4, ko: '가전디지털 > 컴퓨터주변기기 > 기타', zh: '数码家电(가전디지털) > 컴퓨터주변기기 > 기타' },
+    { id: '가구/홈인테리어|기본 수수료|-', rate: 10.8, ko: '가구/홈인테리어 · 기본 수수료', zh: '家具/家居(가구/홈인테리어) · 基本费率' },
+    { id: '도서|기본 수수료|-', rate: 10.8, ko: '도서 · 기본 수수료', zh: '图书(도서) · 基本费率' },
+    { id: '음반|기본 수수료|-', rate: 10.8, ko: '음반 · 기본 수수료', zh: '音像(음반) · 基本费率' },
+    { id: '문구/사무용품|기본 수수료|-', rate: 10.8, ko: '문구/사무용품 · 기본 수수료', zh: '文具/办公(문구/사무용품) · 基本费率' },
+    { id: '문구/사무용품|문구/팬시용품|광학용품', rate: 8.8, ko: '문구/사무용품 > 문구/팬시용품 > 광학용품', zh: '文具/办公(문구/사무용품) > 문구/팬시용품 > 광학용품' },
+    { id: '문구/사무용품|사무용지류|포토전용지', rate: 7.8, ko: '문구/사무용품 > 사무용지류 > 포토전용지', zh: '文具/办公(문구/사무용품) > 사무용지류 > 포토전용지' },
+    { id: '출산/유아|기본 수수료|-', rate: 10, ko: '출산/유아 · 기본 수수료', zh: '母婴(출산/유아) · 基本费率' },
+    { id: '출산/유아|기저귀/물티슈|기저귀크림/파우더', rate: 9.8, ko: '출산/유아 > 기저귀/물티슈 > 기저귀크림/파우더', zh: '母婴(출산/유아) > 기저귀/물티슈 > 기저귀크림/파우더' },
+    { id: '출산/유아|영유아물티슈|영유아물티슈', rate: 8.2, ko: '출산/유아 > 영유아물티슈 > 영유아물티슈', zh: '母婴(출산/유아) > 영유아물티슈 > 영유아물티슈' },
+    { id: '출산/유아|영유아식품|-', rate: 7.8, ko: '출산/유아 > 영유아식품', zh: '母婴(출산/유아) > 영유아식품' },
+    { id: '출산/유아|분유|유아분유', rate: 6.4, ko: '출산/유아 > 분유 > 유아분유', zh: '母婴(출산/유아) > 분유 > 유아분유' },
+    { id: '출산/유아|기저귀|배변훈련팬티', rate: 6.4, ko: '출산/유아 > 기저귀 > 배변훈련팬티', zh: '母婴(출산/유아) > 기저귀 > 배변훈련팬티' },
+    { id: '출산/유아|기저귀|수영장기저귀', rate: 6.4, ko: '출산/유아 > 기저귀 > 수영장기저귀', zh: '母婴(출산/유아) > 기저귀 > 수영장기저귀' },
+    { id: '출산/유아|기저귀|일회용기저귀', rate: 6.4, ko: '출산/유아 > 기저귀 > 일회용기저귀', zh: '母婴(출산/유아) > 기저귀 > 일회용기저귀' },
+    { id: '출산/유아|기저귀|천기저귀', rate: 6.4, ko: '출산/유아 > 기저귀 > 천기저귀', zh: '母婴(출산/유아) > 기저귀 > 천기저귀' },
+    { id: '스포츠/레저용품|기본 수수료|-', rate: 10.8, ko: '스포츠/레저용품 · 기본 수수료', zh: '运动/户外(스포츠/레저용품) · 基本费率' },
+    { id: '스포츠/레저용품|골프용품|골프거리측정기/GPS', rate: 7.6, ko: '스포츠/레저용품 > 골프용품 > 골프거리측정기/GPS', zh: '运动/户外(스포츠/레저용품) > 골프용품 > 골프거리측정기/GPS' },
+    { id: '스포츠/레저용품|골프용품|골프클럽', rate: 7.6, ko: '스포츠/레저용품 > 골프용품 > 골프클럽', zh: '运动/户外(스포츠/레저용품) > 골프용품 > 골프클럽' },
+    { id: '스포츠/레저용품|골프용품|골프풀세트', rate: 7.6, ko: '스포츠/레저용품 > 골프용품 > 골프풀세트', zh: '运动/户外(스포츠/레저용품) > 골프용품 > 골프풀세트' },
+    { id: '스포츠/레저용품|자전거용품|성인용자전거', rate: 7.6, ko: '스포츠/레저용품 > 자전거용품 > 성인용자전거', zh: '运动/户外(스포츠/레저용품) > 자전거용품 > 성인용자전거' },
+    { id: '스포츠/레저용품|자전거용품|아동용자전거', rate: 7.6, ko: '스포츠/레저용품 > 자전거용품 > 아동용자전거', zh: '运动/户外(스포츠/레저용품) > 자전거용품 > 아동용자전거' },
+    { id: '스포츠/레저용품|스포츠의류|-', rate: 10.5, ko: '스포츠/레저용품 > 스포츠의류', zh: '运动/户外(스포츠/레저용품) > 스포츠의류' },
+    { id: '스포츠/레저용품|스포츠신발|-', rate: 10.5, ko: '스포츠/레저용품 > 스포츠신발', zh: '运动/户外(스포츠/레저용품) > 스포츠신발' },
+    { id: '뷰티|기본 수수료|-', rate: 9.6, ko: '뷰티 · 기본 수수료', zh: '美妆(뷰티) · 基本费率' },
+    { id: '생활용품|기본 수수료|-', rate: 7.8, ko: '생활용품 · 기본 수수료', zh: '生活用品(생활용품) · 基本费率' },
+    { id: '생활용품|의료위생/보조용품|금연용품(19)', rate: 10.8, ko: '생활용품 > 의료위생/보조용품 > 금연용품(19)', zh: '生活用品(생활용품) > 의료위생/보조용품 > 금연용품(19)' },
+    { id: '생활용품|의료위생/보조용품|기타금연/흡연용품', rate: 10.8, ko: '생활용품 > 의료위생/보조용품 > 기타금연/흡연용품', zh: '生活用品(생활용품) > 의료위생/보조용품 > 기타금연/흡연용품' },
+    { id: '생활용품|의료위생/보조용품|환자보조용품', rate: 10, ko: '생활용품 > 의료위생/보조용품 > 환자보조용품', zh: '生活用品(생활용품) > 의료위생/보조용품 > 환자보조용품' },
+    { id: '생활용품|의료위생/보조용품|흡연용품(19)', rate: 10.8, ko: '생활용품 > 의료위생/보조용품 > 흡연용품(19)', zh: '生活用品(생활용품) > 의료위생/보조용품 > 흡연용품(19)' },
+    { id: '생활용품|공구/철물/DIY|건전지/충전기', rate: 10.8, ko: '생활용품 > 공구/철물/DIY > 건전지/충전기', zh: '生活用品(생활용품) > 공구/철물/DIY > 건전지/충전기' },
+    { id: '생활용품|공구/철물/DIY|건축/도장재료', rate: 10.8, ko: '생활용품 > 공구/철물/DIY > 건축/도장재료', zh: '生活用品(생활용품) > 공구/철물/DIY > 건축/도장재료' },
+    { id: '생활용품|공구/철물|가스부품', rate: 10.8, ko: '생활용품 > 공구/철물 > 가스부품', zh: '生活用品(생활용품) > 공구/철물 > 가스부품' },
+    { id: '생활용품|공구/철물|공구세트', rate: 10.8, ko: '생활용품 > 공구/철물 > 공구세트', zh: '生活用品(생활용품) > 공구/철물 > 공구세트' },
+    { id: '생활용품|공구/철물|공구함', rate: 10.8, ko: '생활용품 > 공구/철물 > 공구함', zh: '生活用品(생활용품) > 공구/철물 > 공구함' },
+    { id: '생활용품|공구/철물|기타공구및철물용품', rate: 10.8, ko: '생활용품 > 공구/철물 > 기타공구및철물용품', zh: '生活用品(생활용품) > 공구/철물 > 기타공구및철물용품' },
+    { id: '생활용품|공구/철물|대공용품', rate: 10.8, ko: '생활용품 > 공구/철물 > 대공용품', zh: '生活用品(생활용품) > 공구/철물 > 대공용품' },
+    { id: '생활용품|공구/철물|목장갑', rate: 10.8, ko: '생활용품 > 공구/철물 > 목장갑', zh: '生活用品(생활용품) > 공구/철물 > 목장갑' },
+    { id: '생활용품|공구/철물|보호복/작업복', rate: 10.8, ko: '생활용품 > 공구/철물 > 보호복/작업복', zh: '生活用品(생활용품) > 공구/철물 > 보호복/작업복' },
+    { id: '생활용품|공구/철물|수공구', rate: 10.8, ko: '생활용품 > 공구/철물 > 수공구', zh: '生活用品(생활용품) > 공구/철물 > 수공구' },
+    { id: '생활용품|공구/철물|수도부품', rate: 10.8, ko: '생활용품 > 공구/철물 > 수도부품', zh: '生活用品(생활용품) > 공구/철물 > 수도부품' },
+    { id: '생활용품|공구/철물|안전용품', rate: 10.8, ko: '생활용품 > 공구/철물 > 안전용품', zh: '生活用品(생활용품) > 공구/철물 > 안전용품' },
+    { id: '생활용품|공구/철물|자물쇠/보조키/도어락', rate: 10.8, ko: '생활용품 > 공구/철물 > 자물쇠/보조키/도어락', zh: '生活用品(생활용품) > 공구/철물 > 자물쇠/보조키/도어락' },
+    { id: '생활용품|공구/철물|철물용품', rate: 10.8, ko: '생활용품 > 공구/철물 > 철물용품', zh: '生活用品(생활용품) > 공구/철물 > 철물용품' },
+    { id: '생활용품|공구/철물|측적용공구', rate: 10.8, ko: '생활용품 > 공구/철물 > 측적용공구', zh: '生活用品(생활용품) > 공구/철물 > 측적용공구' },
+    { id: '생활용품|조명/배선/전기코드류|손전등', rate: 10.8, ko: '생활용품 > 조명/배선/전기코드류 > 손전등', zh: '生活用品(생활용품) > 조명/배선/전기코드류 > 손전등' },
+    { id: '생활용품|조명/배선/전기코드류|전구', rate: 10.8, ko: '생활용품 > 조명/배선/전기코드류 > 전구', zh: '生活用品(생활용품) > 조명/배선/전기코드류 > 전구' },
+    { id: '생활용품|조명/배선/전기코드류|전선/브라켓', rate: 10.8, ko: '생활용품 > 조명/배선/전기코드류 > 전선/브라켓', zh: '生活用品(생활용품) > 조명/배선/전기코드류 > 전선/브라켓' },
+    { id: '생활용품|조명/배선/전기코드류|LED패널', rate: 10.8, ko: '생활용품 > 조명/배선/전기코드류 > LED패널', zh: '生活用品(생활용품) > 조명/배선/전기코드류 > LED패널' },
+    { id: '생활용품|방향/탈취/살충제|모기퇴치용품', rate: 10, ko: '생활용품 > 방향/탈취/살충제 > 모기퇴치용품', zh: '生活用品(생활용품) > 방향/탈취/살충제 > 모기퇴치용품' },
+    { id: '생활용품|수납/정리잡화|기타가정용품', rate: 10.8, ko: '생활용품 > 수납/정리잡화 > 기타가정용품', zh: '生活用品(생활용품) > 수납/정리잡화 > 기타가정용품' },
+    { id: '생활용품|수납/정리잡화|수납/정리용품', rate: 10.8, ko: '생활용품 > 수납/정리잡화 > 수납/정리용품', zh: '生活用品(생활용품) > 수납/정리잡화 > 수납/정리용품' },
+    { id: '생활용품|수납/정리잡화|압축팩/커버', rate: 10.8, ko: '생활용품 > 수납/정리잡화 > 압축팩/커버', zh: '生活用品(생활용품) > 수납/정리잡화 > 압축팩/커버' },
+    { id: '생활용품|수납/정리잡화|옷걸이/벽걸이', rate: 10.8, ko: '생활용품 > 수납/정리잡화 > 옷걸이/벽걸이', zh: '生活用品(생활용품) > 수납/정리잡화 > 옷걸이/벽걸이' },
+    { id: '생활용품|안전용품|가정/생활안전용품', rate: 10.8, ko: '생활용품 > 안전용품 > 가정/생활안전용품', zh: '生活用品(생활용품) > 안전용품 > 가정/생활안전용품' },
+    { id: '생활용품|안전용품|안전사고방지용품', rate: 10.8, ko: '생활용품 > 안전용품 > 안전사고방지용품', zh: '生活用品(생활용품) > 안전용품 > 안전사고방지용품' },
+    { id: '생활용품|청소/세탁/욕실용품|-', rate: 10.8, ko: '생활용품 > 청소/세탁/욕실용품', zh: '生活用品(생활용품) > 청소/세탁/욕실용품' },
+    { id: '생활용품|해충퇴치용품|살충/방충용품', rate: 10, ko: '생활용품 > 해충퇴치용품 > 살충/방충용품', zh: '生活用品(생활용품) > 해충퇴치용품 > 살충/방충용품' },
+    { id: '생활용품|성인용품(19)|-', rate: 9.6, ko: '생활용품 > 성인용품(19)', zh: '生活用品(생활용품) > 성인용품(19)' },
+    { id: '생활용품|의료위생/보조용품|전자담배(19)', rate: 10.8, ko: '생활용품 > 의료위생/보조용품 > 전자담배(19)', zh: '生活用品(생활용품) > 의료위생/보조용품 > 전자담배(19)' },
+    { id: '식품|기본 수수료|-', rate: 10.6, ko: '식품 · 기본 수수료', zh: '食品(식품) · 基本费率' },
+    { id: '식품|영양제|유아건강식품', rate: 7.6, ko: '식품 > 영양제 > 유아건강식품', zh: '食品(식품) > 영양제 > 유아건강식품' },
+    { id: '식품|채소류|감자/고구마', rate: 7.6, ko: '식품 > 채소류 > 감자/고구마', zh: '食品(식품) > 채소류 > 감자/고구마' },
+    { id: '식품|신선식품|쌀/잡곡류', rate: 5.8, ko: '식품 > 신선식품 > 쌀/잡곡류', zh: '食品(식품) > 신선식품 > 쌀/잡곡류' },
+    { id: '식품|면/라면|-', rate: 10.9, ko: '식품 > 면/라면', zh: '食品(식품) > 면/라면' },
+    { id: '완구/취미|기본 수수료|-', rate: 10.8, ko: '완구/취미 · 기본 수수료', zh: '玩具/兴趣(완구/취미) · 基本费率' },
+    { id: '완구/취미|RC완구|RC드론/쿼드콥터', rate: 7.8, ko: '완구/취미 > RC완구 > RC드론/쿼드콥터', zh: '玩具/兴趣(완구/취미) > RC완구 > RC드론/쿼드콥터' },
+    { id: '자동차용품|기본 수수료|-', rate: 10, ko: '자동차용품 · 기본 수수료', zh: '汽车用品(자동차용품) · 基本费率' },
+    { id: '자동차용품|차량정비용품|타이어용품', rate: 9.6, ko: '자동차용품 > 차량정비용품 > 타이어용품', zh: '汽车用品(자동차용품) > 차량정비용품 > 타이어용품' },
+    { id: '자동차용품|차량정비용품|휠/휠악세서리', rate: 9.6, ko: '자동차용품 > 차량정비용품 > 휠/휠악세서리', zh: '汽车用品(자동차용품) > 차량정비용품 > 휠/휠악세서리' },
+    { id: '자동차용품|차량용전자기기|경보기/스마트키', rate: 7.8, ko: '자동차용품 > 차량용전자기기 > 경보기/스마트키', zh: '汽车用品(자동차용품) > 차량용전자기기 > 경보기/스마트키' },
+    { id: '자동차용품|차량용전자기기|스마트기기용품', rate: 7.8, ko: '자동차용품 > 차량용전자기기 > 스마트기기용품', zh: '汽车用品(자동차용품) > 차량용전자기기 > 스마트기기용품' },
+    { id: '자동차용품|차량용전자기기|차량용음향기기', rate: 7.8, ko: '자동차용품 > 차량용전자기기 > 차량용음향기기', zh: '汽车用品(자동차용품) > 차량용전자기기 > 차량용음향기기' },
+    { id: '자동차용품|차량용전자기기|후방카메라/감지기', rate: 7.8, ko: '자동차용품 > 차량용전자기기 > 후방카메라/감지기', zh: '汽车用品(자동차용품) > 차량용전자기기 > 후방카메라/감지기' },
+    { id: '자동차용품|오토바이용품|-', rate: 7.6, ko: '자동차용품 > 오토바이용품', zh: '汽车用品(자동차용품) > 오토바이용품' },
+    { id: '자동차용품|방향제/디퓨저|차량용방향제', rate: 7.8, ko: '자동차용품 > 방향제/디퓨저 > 차량용방향제', zh: '汽车用品(자동차용품) > 방향제/디퓨저 > 차량용방향제' },
+    { id: '자동차용품|공기청정/방향/탈취|세정제/세정티슈', rate: 7.8, ko: '자동차용품 > 공기청정/방향/탈취 > 세정제/세정티슈', zh: '汽车用品(자동차용품) > 공기청정/방향/탈취 > 세정제/세정티슈' },
+    { id: '자동차용품|공기청정/방향/탈취|탈취제/세정제', rate: 7.8, ko: '자동차용품 > 공기청정/방향/탈취 > 탈취제/세정제', zh: '汽车用品(자동차용품) > 공기청정/방향/탈취 > 탈취제/세정제' },
+    { id: '자동차용품|차량가전용품|내비게이션', rate: 6.8, ko: '자동차용품 > 차량가전용품 > 내비게이션', zh: '汽车用品(자동차용품) > 차량가전용품 > 내비게이션' },
+    { id: '자동차용품|차량가전용품|블랙박스', rate: 6.8, ko: '자동차용품 > 차량가전용품 > 블랙박스', zh: '汽车用品(자동차용품) > 차량가전용품 > 블랙박스' },
+    { id: '자동차용품|차량가전용품|하이패스', rate: 6.8, ko: '자동차용품 > 차량가전용품 > 하이패스', zh: '汽车用品(자동차용품) > 차량가전용품 > 하이패스' },
+    { id: '주방용품|기본 수수료|-', rate: 10.8, ko: '주방용품 · 기본 수수료', zh: '厨房用品(주방용품) · 基本费率' },
+    { id: '주방용품|조리보조도구|제면기', rate: 7.8, ko: '주방용품 > 조리보조도구 > 제면기', zh: '厨房用品(주방용품) > 조리보조도구 > 제면기' },
+    { id: '패션|기본 수수료|-', rate: 10.5, ko: '패션 · 기본 수수료', zh: '时尚服饰(패션) · 基本费率' },
+    { id: '패션|쥬얼리|순금/골드바/돌반지', rate: 4, ko: '패션 > 쥬얼리 > 순금/골드바/돌반지', zh: '时尚服饰(패션) > 쥬얼리 > 순금/골드바/돌반지' },
+    { id: '패션|패션의류|-', rate: 10.5, ko: '패션 > 패션의류', zh: '时尚服饰(패션) > 패션의류' },
+    { id: '패션|패션잡화|-', rate: 10.5, ko: '패션 > 패션잡화', zh: '时尚服饰(패션) > 패션잡화' },
+    { id: '반려/애완용품|기본 수수료|-', rate: 10.8, ko: '반려/애완용품 · 기본 수수료', zh: '宠物用品(반려/애완용품) · 基本费率' },
+    { id: 'custom', rate: 0, ko: '직접 입력 (아래 수수료율 수정)', zh: '自定义（直接改下面的费率）' }
   ];
   var QUICK_PRESETS = [
-    { price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15 },
-    { price: 11900, costRmb: 9, freightRmb: 3, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, roas: 350, returnRate: 3, returnLoss: 4000, targetMargin: 10 },
-    { price: 32500, costRmb: 42, freightRmb: 9, rate: 195, feeRate: 10.8, fulfill: 'rocket', rocketFee: 4200, shipFee: 3500, roas: 280, returnRate: 6, returnLoss: 4500, targetMargin: 15 }
+    { price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15 },
+    { price: 11900, costRmb: 9, freightRmb: 3, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 350, returnRate: 3, returnLoss: 4000, targetMargin: 10 },
+    { price: 32500, costRmb: 42, freightRmb: 9, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 4200, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 280, returnRate: 6, returnLoss: 4500, targetMargin: 15 }
   ];
 
   var DEFAULT_STATE = {
@@ -2715,6 +3109,54 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     return { coupang: price * 1.2, openmarket: price * 1.4 };
   }
 
+  var ROCKET_FEE_TABLES = {"beauty":{"name":"뷰티 > 스킨케어","maxima":[5000,7000,8000,9000,10000,11000,12000,13000,14000,15000,20000,30000,40000,50000,60000,80000,100000,1000000000000],"rows":[[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2255,2510,3115,3550,4855,5685],[2405,2720,3330,3900,5210,6170],[2555,2930,3545,4250,5565,6655],[2705,3140,3760,4600,5920,7140],[2855,3350,3975,4950,6275,7625],[3000,3575,4200,5300,6600,8100],[3100,3625,4200,5300,6600,8100],[3250,3850,4450,5425,6600,8100],[3850,4150,4550,5475,6600,8100],[3850,4150,4550,5475,6600,8100],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475]]},"household":{"name":"하우스홀드 > 세제","maxima":[5000,7000,8000,9000,10000,11000,12000,13000,14000,15000,20000,30000,40000,50000,60000,80000,100000,1000000000000],"rows":[[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2255,2510,3115,3550,4855,5685],[2405,2720,3330,3900,5210,6170],[2555,2930,3545,4250,5565,6655],[2705,3140,3760,4600,5920,7140],[2855,3350,3975,4950,6275,7625],[3000,3575,4200,5300,6600,8100],[3100,3625,4200,5300,6600,8100],[3250,3850,4450,5425,6600,8100],[3850,4150,4550,5475,6600,8100],[3850,4150,4550,5475,6600,8100],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475]]},"women":{"name":"의류 > 여성의류","maxima":[5000,10000,15000,20000,30000,40000,50000,60000,80000,100000,1000000000000],"rows":[[2500,3200,3950,4500,6450,7950],[2500,3200,3950,4650,6600,8100],[3000,3225,3950,4650,6600,8100],[3125,3275,3950,4650,6600,8100],[3350,3550,3950,4650,6600,8100],[3650,3850,4025,5300,6600,8100],[3650,3850,4100,5300,6600,8100],[3700,3900,4125,5675,6975,8475],[3700,3900,4125,5675,6975,8475],[3850,4125,4325,5675,6975,8475],[3850,4150,4375,5800,6975,8475]]}};
+  var ROCKET_TABLE_ORDER = ['beauty','household','women'];
+  var ROCKET_SIZE_KEYS = ['qRocketSize0','qRocketSize1','qRocketSize2','qRocketSize3','qRocketSize4','qRocketSize5'];
+  function lookupRocketFee(key, price, sizeIdx){
+    var t = ROCKET_FEE_TABLES[key];
+    if (!t || !(price > 0)) return null;
+    var idx = Math.max(0, Math.min(5, parseInt(sizeIdx, 10) || 0));
+    var row = 0;
+    while (row < t.maxima.length - 1 && price >= t.maxima[row]) row++;
+    var v = t.rows[row] ? t.rows[row][idx] : null;
+    return (v === 0 || v) ? v : null;
+  }
+  function rocketTableText(key){
+    var l = L(), k = ROCKET_FEE_TABLES[key] ? key : 'manual';
+    if (k === 'manual') return l.qRocketTableManual || 'manual';
+    return l['qRocketTable' + k.charAt(0).toUpperCase() + k.slice(1)] || ROCKET_FEE_TABLES[k].name;
+  }
+  function renderRocketFeeOptions(){
+    var l = L(), ts = $('qRocketFeeTable'), ss = $('qRocketSize');
+    if (ts){
+      var html = '<option value="manual">' + esc(l.qRocketTableManual) + '</option>';
+      for (var i = 0; i < ROCKET_TABLE_ORDER.length; i++){
+        var k = ROCKET_TABLE_ORDER[i];
+        var lab = l['qRocketTable' + k.charAt(0).toUpperCase() + k.slice(1)] || k;
+        html += '<option value="' + k + '">' + esc(lab) + '</option>';
+      }
+      ts.innerHTML = html;
+    }
+    if (ss) ss.innerHTML = ROCKET_SIZE_KEYS.map(function(k, i){ return '<option value="' + i + '">' + esc(l[k] || '') + '</option>'; }).join('');
+  }
+  function applyRocketFeeTable(){
+    var q = state.quick, l = L(), out = $('qRocketFeeCalc');
+    var ts = $('qRocketFeeTable'), ss = $('qRocketSize');
+    var key = ROCKET_FEE_TABLES[q.rocketFeeTable] ? q.rocketFeeTable : 'manual';
+    if (ts) ts.value = key;
+    if (ss) ss.value = String(Math.max(0, Math.min(5, parseInt(q.rocketSize, 10) || 0)));
+    if (q.fulfill === 'seller'){ if (out) out.innerHTML = ''; return; }
+    var fee = key !== 'manual' ? lookupRocketFee(key, num(q.price), q.rocketSize) : null;
+    if (fee !== null){
+      var changed = Number(q.rocketFee) !== Number(fee);
+      q.rocketFee = fee;
+      var inp = $('qFulfillFee'); if (inp) inp.value = fee;
+      if (out) out.innerHTML = String(l.qRocketFeeCalc || '').replace('{f}', fmtWon(fee)).replace('{v}', fmtWon(fee * 1.1));
+      if (changed) save();
+    } else if (out){
+      out.innerHTML = l.qRocketLookupNote || '';
+    }
+  }
   /* ---------- quick net-profit calculator ---------- */
   function tpl(s, a, b, c){
     return String(s == null ? '' : s).replace('{t}', a == null ? '' : a).replace('{d}', b == null ? '' : b).replace('{c}', c == null ? '' : c);
@@ -2731,27 +3173,52 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (!(P > 0) || !(rate > 0)) return null;
     var feeRate = num(q.feeRate) / 100, roas = num(q.roas);
     var ret = num(q.returnRate) / 100, retLoss = num(q.returnLoss), target = num(q.targetMargin) / 100;
-    var fulfill = q.fulfill === 'seller' ? num(q.shipFee) : num(q.rocketFee);
+    var rocket = q.fulfill !== 'seller';
+    var fulfillBaseRaw = rocket ? num(q.rocketFee) : num(q.shipFee);
+    var fulfillBase = rocket ? fulfillBaseRaw * 1.1 : fulfillBaseRaw;
+    var shipCharge = num(q.shipCharge), monthlyQty = num(q.monthlyQty);
+    var pickup = rocket ? num(q.rocketPickup) : 0, restock = rocket ? num(q.rocketRestock) : 0;
+    var rocketExtraRaw = rocket ? (num(q.rocketStorage) + num(q.rocketOutbound) + num(q.rocketOther)) : 0;
+    if (rocket && monthlyQty > 0 && num(q.saverFee) > 0) rocketExtraRaw += num(q.saverFee) / monthlyQty;
+    var rocketExtra = rocket ? rocketExtraRaw * 1.1 : 0;
+    var pickupVat = pickup * 1.1, restockVat = restock * 1.1;
+    var fulfill = fulfillBase + rocketExtra;
     var landedRmb = costRmb + freightRmb;
     var landed = landedRmb * rate;
-    var vat = P - P / 1.1;
-    var netSales = P / 1.1;
+    var totalGross = P + shipCharge;
+    var vat = totalGross - totalGross / 1.1;
+    var netSales = totalGross / 1.1;
     var fee = P * feeRate * 1.1;
+    var shippingFee = shipCharge * 0.03 * 1.1;
+    var shippingNet = shipCharge / 1.1 - shippingFee;
+    var top = String(q.categoryId || '').split('|')[0];
+    var threshold = top === '가전디지털' ? 5000000 : 1000000;
+    var monthlySales = P * monthlyQty;
+    var serviceFee = (monthlyQty > 0 && monthlySales >= threshold) ? 55000 / monthlyQty : 0;
     var ad = roas > 0 ? P * 110 / roas : 0;
-    var retCost = ret * retLoss;
-    var profit = netSales - fee - fulfill - ad - retCost - landed;
+    var retCost = ret * (retLoss + pickupVat + restockVat);
+    var profit = P / 1.1 + shippingNet - fee - serviceFee - fulfill - ad - retCost - landed;
     var netMargin = profit / P * 100;
     var roi = landed > 0 ? profit / landed * 100 : null;
-    var preAd = netSales - fee - fulfill - retCost - landed;
+    var fixedCosts = serviceFee + fulfill + retCost + landed - shippingNet;
+    var preAd = P / 1.1 - fee - fixedCosts;
     var beRoas = preAd > 0 ? P * 110 / preAd : null;
     var denom = 1 / 1.1 - feeRate * 1.1 - (roas > 0 ? 110 / roas : 0) - target;
-    var needPrice = denom > 0 ? Math.ceil((fulfill + landed + retCost) / denom / 100) * 100 : null;
-    var maxLanded = netSales - fee - fulfill - ad - retCost - target * P;
+    var needPrice = null;
+    if (denom > 0){
+      needPrice = Math.ceil(fixedCosts / denom / 100) * 100;
+      var needSvc = (monthlyQty > 0 && needPrice * monthlyQty >= threshold) ? 55000 / monthlyQty : 0;
+      if (Math.abs(needSvc - serviceFee) > 0.01) needPrice = Math.ceil((fixedCosts - serviceFee + needSvc) / denom / 100) * 100;
+    }
+    var maxLanded = P / 1.1 + shippingNet - fee - serviceFee - fulfill - ad - retCost - target * P;
     var maxBuyRmb = maxLanded > 0 ? maxLanded / rate - freightRmb : null;
     return {
       P: P, feeRate: num(q.feeRate), roas: roas, targetMargin: num(q.targetMargin),
       costRmb: costRmb, freightRmb: freightRmb, landedRmb: landedRmb, rate: rate,
-      vat: vat, netSales: netSales, fee: fee, fulfill: fulfill, ad: ad, retCost: retCost, landed: landed,
+      vat: vat, netSales: netSales, fee: fee, shippingFee: shippingFee, shipCharge: shipCharge,
+      serviceFee: serviceFee, fulfillBase: fulfillBase, fulfillBaseRaw: fulfillBaseRaw, rocketExtra: rocketExtra, fulfill: fulfill,
+      pickup: pickup, restock: restock, pickupVat: pickupVat, restockVat: restockVat, monthlyQty: monthlyQty, threshold: threshold, monthlySales: monthlySales,
+      ad: ad, retCost: retCost, landed: landed,
       profit: profit, netMargin: netMargin, roi: roi, preAd: preAd, beRoas: beRoas,
       needPrice: needPrice, maxBuyRmb: maxBuyRmb
     };
@@ -2759,26 +3226,152 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
 
   var QUICK_IDS = {
     price: 'qPrice', costRmb: 'qCostRmb', freightRmb: 'qFreightRmb', rate: 'qRate', feeRate: 'qFeeRate',
+    shipCharge: 'qShipCharge', monthlyQty: 'qMonthlyQty', rocketStorage: 'qRocketStorage', rocketPickup: 'qRocketPickup',
+    rocketRestock: 'qRocketRestock', rocketOutbound: 'qRocketOutbound', rocketOther: 'qRocketOther', saverFee: 'qSaverFee',
     roas: 'qRoas', returnRate: 'qReturnRate', returnLoss: 'qReturnLoss', targetMargin: 'qTargetMargin'
   };
+
+  /* ---------- daily CNY→KRW exchange rate ---------- */
+  var FX_CACHE_KEY = 'kpang_fx_cny_krw_v1';
+  var fxLoading = false;
+  function kstToday(){
+    try { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+    catch(e){ return ''; }
+  }
+  function readFxCache(){
+    try { return JSON.parse(localStorage.getItem(FX_CACHE_KEY) || 'null'); } catch(e){ return null; }
+  }
+  function writeFxCache(v){
+    try { localStorage.setItem(FX_CACHE_KEY, JSON.stringify(v)); } catch(e){}
+  }
+  function fxSetStatus(key, data){
+    var el = $('qRateStatus'); if (!el) return;
+    var l = L(), msg = l[key] || '';
+    if (data) msg = tpl(msg, fmtPct(data.rate ? data.rate / 100 : 0, 2).replace('%', ''), data.date || '—');
+    el.textContent = msg;
+  }
+  function fetchJson(url, ms){
+    return new Promise(function(resolve, reject){
+      if (typeof fetch !== 'function'){ reject(new Error('no_fetch')); return; }
+      var done = false;
+      var timer = setTimeout(function(){ if (!done){ done = true; reject(new Error('timeout')); } }, ms || 8000);
+      fetch(url, {headers: {'Accept': 'application/json'}})
+        .then(function(r){ if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
+        .then(function(j){ if (done) return; done = true; clearTimeout(timer); resolve(j); })
+        .catch(function(e){ if (done) return; done = true; clearTimeout(timer); reject(e); });
+    });
+  }
+  function fetchDailyRate(){
+    return fetchJson('api/fx/rate', 5000).then(function(j){
+      if (j && j.ok && Number(j.rate) > 0){
+        return {rate: Math.round(Number(j.rate) * 100) / 100, date: j.date || '', source: j.source || 'backend'};
+      }
+      throw new Error('bad_rate');
+    }).catch(function(){
+      return fetchJson('https://api.frankfurter.dev/v2/rates?base=CNY&quotes=KRW', 8000).then(function(j){
+        var row = Array.isArray(j) ? j[0] : null;
+        if (row && Number(row.rate) > 0){
+          return {rate: Math.round(Number(row.rate) * 100) / 100, date: row.date || '', source: 'Frankfurter (ECB)'};
+        }
+        throw new Error('bad_rate');
+      });
+    }).catch(function(){
+      return fetchJson('https://open.er-api.com/v6/latest/CNY', 8000).then(function(j){
+        var rate = j && j.rates && Number(j.rates.KRW);
+        if (rate > 0){
+          return {rate: Math.round(rate * 100) / 100, date: String(j.time_last_update_utc || '').slice(0, 16), source: 'ExchangeRate-API'};
+        }
+        throw new Error('bad_rate');
+      });
+    });
+  }
+  function applyDailyRate(rec){
+    if (!rec || !(Number(rec.rate) > 0)) return;
+    state.quick.rate = rec.rate;
+    state.quick.rateManualDate = '';
+    save();
+    if ($('qRate')) $('qRate').value = rec.rate;
+    updateQuick();
+  }
+  function refreshDailyRate(){
+    if (fxLoading || typeof fetch !== 'function') return;
+    fxLoading = true;
+    var btn = $('qRateRefresh'); if (btn) btn.disabled = true;
+    fxSetStatus('qRateLoading');
+    fetchDailyRate().then(function(data){
+      var rec = {rate: data.rate, date: data.date, source: data.source, localDate: kstToday(), fetchedAt: new Date().toISOString()};
+      writeFxCache(rec);
+      applyDailyRate(rec);
+      fxSetStatus('qRateAuto', rec);
+    }).catch(function(){
+      fxSetStatus('qRateError');
+    }).then(function(){
+      fxLoading = false;
+      if (btn) btn.disabled = false;
+    });
+  }
+  function initDailyRate(){
+    if (typeof fetch !== 'function') return;
+    var today = kstToday(), cache = readFxCache();
+    if (state.quick.rateManualDate === today && num(state.quick.rate) > 0){
+      fxSetStatus('qRateManual');
+      return;
+    }
+    if (cache && cache.localDate === today && Number(cache.rate) > 0){
+      applyDailyRate(cache);
+      fxSetStatus('qRateAuto', cache);
+      return;
+    }
+    refreshDailyRate();
+  }
+
+  function findCategory(id){
+    for (var i=0; i<CATEGORY_FEES.length; i++){ if (CATEGORY_FEES[i].id === id) return CATEGORY_FEES[i]; }
+    return null;
+  }
+  function ensureQuickCategory(){
+    var q = state.quick;
+    if (q.categoryId && findCategory(q.categoryId)) return;
+    var cur = Math.round(num(q.feeRate) * 10) / 10, found = null;
+    for (var i=0; i<CATEGORY_FEES.length; i++){
+      var c = CATEGORY_FEES[i];
+      if (c.rate > 0 && Math.abs(c.rate - cur) < 0.05){ found = c; break; }
+    }
+    q.categoryId = found ? found.id : 'custom';
+  }
+  function categoryLabel(c){
+    var label = state.lang === 'zh' ? c.zh : c.ko;
+    return c.rate > 0 ? label + ' (' + c.rate + '% + VAT)' : label;
+  }
+  function renderCategoryOptions(filterText){
+    var sel = $('qCategory'); if (!sel) return;
+    ensureQuickCategory();
+    var q = String(filterText || '').trim().toLowerCase();
+    var list = CATEGORY_FEES.filter(function(c){
+      if (!q) return true;
+      return (c.ko + ' ' + c.zh + ' ' + c.rate).toLowerCase().indexOf(q) >= 0;
+    });
+    if (!list.length) list = CATEGORY_FEES.slice(-1);
+    sel.innerHTML = list.map(function(c){ return '<option value="' + esc(c.id) + '">' + esc(categoryLabel(c)) + '</option>'; }).join('');
+    var cur = findCategory(state.quick.categoryId);
+    if (cur && list.indexOf(cur) >= 0) sel.value = cur.id;
+    else sel.selectedIndex = 0;
+  }
   function syncQuickCategory(){
     var sel = $('qCategory'); if (!sel) return;
-    var l = L(), cur = Math.round(num(state.quick.feeRate) * 10) / 10, idx = CATEGORIES.length - 1;
-    CATEGORIES.forEach(function(c, i){ if (c.rate > 0 && Math.abs(c.rate - cur) < 0.05) idx = i; });
-    sel.innerHTML = CATEGORIES.map(function(c, i){
-      var label = state.lang === 'zh' ? c.zh : c.ko;
-      var suffix = c.rate > 0 ? ' (' + c.rate + '% + VAT)' : '';
-      return '<option value="' + i + '">' + esc(label + suffix) + '</option>';
-    }).join('');
-    sel.value = String(idx);
+    var search = $('qCategorySearch');
+    renderCategoryOptions(search ? search.value : '');
   }
   function syncQuickFeeField(){
     var l = L(), rocket = state.quick.fulfill !== 'seller';
     $('qFulfillRocket').setAttribute('aria-pressed', rocket ? 'true' : 'false');
     $('qFulfillSeller').setAttribute('aria-pressed', rocket ? 'false' : 'true');
     $('qFulfillFeeL').textContent = rocket ? l.qFulfillFeeRocket : l.qFulfillFeeSeller;
-    $('qFulfillFeeHint').textContent = rocket ? l.qFulfillHintRocket : l.qFulfillHintSeller;
+    $('qFulfillFeeHint').innerHTML = rocket ? l.qFulfillHintRocket : l.qFulfillHintSeller;
     $('qFulfillFee').value = rocket ? state.quick.rocketFee : state.quick.shipFee;
+    var extra = $('qRocketExtra'); if (extra) extra.hidden = !rocket;
+    var lookup = $('qRocketLookup'); if (lookup) lookup.hidden = !rocket;
+    renderRocketFeeOptions();
   }
   function renderQuickInputs(){
     syncQuickCategory();
@@ -2793,10 +3386,14 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       return '<div class="q-lrow' + (cls ? ' ' + cls : '') + '"><span class="ll">' + (color ? '<i class="q-dot" style="background:' + color + '"></i>' : '') + esc(label) + '</span><span class="lv">' + val + '</span></div>';
     };
     out.push(lrow(l.qRowPrice, fmtWon(q.P), '', '', ''));
+    if (q.shipCharge > 0) out.push(lrow(l.qRowShipCharge, fmtWon(q.shipCharge), '', '', ''));
     out.push(lrow(l.qRowVat, fmtWon(-q.vat), '', '#95a4bb', ''));
     out.push(lrow(l.qRowNet, fmtWon(q.netSales), '', '', 'sub'));
     out.push(lrow(l.qRowFee, fmtWon(-q.fee), '', '#4b7bec', ''));
-    out.push(lrow(l.qRowFulfill, fmtWon(-q.fulfill), '', '#8e7cc3', ''));
+    if (q.shippingFee > 0) out.push(lrow(l.qRowShipFee, fmtWon(-q.shippingFee), '', '#4b7bec', ''));
+    if (q.serviceFee > 0) out.push(lrow(l.qRowService, fmtWon(-q.serviceFee), '', '#4b7bec', ''));
+    out.push(lrow(l.qRowFulfill, fmtWon(-q.fulfillBase), '', '#8e7cc3', ''));
+    if (q.rocketExtra > 0) out.push(lrow(l.qRowRocketExtra, fmtWon(-q.rocketExtra), '', '#8e7cc3', ''));
     var adLabel = q.roas > 0 ? l.qRowAd.replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
     out.push(lrow(adLabel, fmtWon(-q.ad), '', '#e67e22', ''));
     out.push(lrow(l.qRowReturn, fmtWon(-q.retCost), '', '#d35400', ''));
@@ -2805,6 +3402,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     return out.join('');
   }
   function updateQuick(){
+    if (state.quick.fulfill !== 'seller') applyRocketFeeTable();
     var l = L(), q = calcQuick();
     var badge = $('qBadge'), profit = $('qProfit'), rmb = $('qProfitRmb'), nm = $('qNetMargin'), be = $('qBeRoas'), roi = $('qRoi');
     if (!badge) return;
@@ -2817,6 +3415,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       $('qLedgerRows').innerHTML = '<div class="q-lrow"><span class="ll">' + esc(l.qNoPrice) + '</span></div>';
       $('qSplit').innerHTML = '';
       $('qNeedPrice').textContent = '—'; $('qMaxBuy').textContent = '—'; $('qGoalNote').textContent = '';
+      if ($('qFeeDetail')) $('qFeeDetail').textContent = '';
       return;
     }
     var good = q.profit >= 0;
@@ -2831,12 +3430,20 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
 
     $('qLedgerRows').innerHTML = sampleText([q]);
     var parts = [
-      {v: q.vat, c: '#95a4bb'}, {v: q.fee, c: '#4b7bec'}, {v: q.fulfill, c: '#8e7cc3'},
-      {v: q.ad, c: '#e67e22'}, {v: q.retCost, c: '#d35400'}, {v: q.landed, c: '#16a085'},
+      {v: q.vat, c: '#95a4bb'}, {v: q.fee, c: '#4b7bec'}, {v: q.shippingFee, c: '#4b7bec'}, {v: q.serviceFee, c: '#4b7bec'},
+      {v: q.fulfillBase, c: '#8e7cc3'}, {v: q.rocketExtra, c: '#8e7cc3'}, {v: q.ad, c: '#e67e22'}, {v: q.retCost, c: '#d35400'}, {v: q.landed, c: '#16a085'},
       {v: Math.max(q.profit, 0), c: '#1b7a55'}
     ];
     var tot = 0; parts.forEach(function(p){ tot += Math.max(0, p.v); });
     $('qSplit').innerHTML = tot > 0 ? parts.map(function(p){ return p.v > 0 ? '<i style="width:' + (Math.max(0, p.v) / tot * 100).toFixed(2) + '%;background:' + p.c + '"></i>' : ''; }).join('') : '';
+    var fd = [(state.lang === 'zh' ? '销售佣金 ' : '판매수수료 ') + fmtWon(-q.fee)];
+    if (q.shippingFee > 0) fd.push((state.lang === 'zh' ? '运费手续费 ' : '배송비 수수료 ') + fmtWon(-q.shippingFee));
+    if (q.serviceFee > 0) fd.push((state.lang === 'zh' ? '卖家服务使用费 ' : '판매자 서비스 이용료 ') + fmtWon(-q.serviceFee));
+    if (q.fulfillBase > 0) fd.push((state.lang === 'zh' ? '履约/配送 ' : '배송·처리비 ') + fmtWon(-q.fulfillBase));
+    if (q.rocketExtra > 0) fd.push((state.lang === 'zh' ? '火箭仓其他费用 ' : '로켓그로스 추가 ') + fmtWon(-q.rocketExtra));
+    var rFee = (q.pickupVat + q.restockVat) * num(state.quick.returnRate) / 100;
+    if (rFee > 0) fd.push((state.lang === 'zh' ? '退货取件·上架预计 ' : '반품 회수·재입고 예상 ') + fmtWon(-rFee));
+    if ($('qFeeDetail')) $('qFeeDetail').textContent = (state.lang === 'zh' ? '每件平台费用：' : '개당 쿠팡 수수료: ') + fd.join(' · ');
 
     $('qNeedPrice').textContent = q.needPrice === null ? '—' : fmtWon(q.needPrice);
     $('qMaxBuy').textContent = q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1);
@@ -2853,14 +3460,21 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     $('qGoalNote').textContent = goal;
   }
   function quickSummary(){
-    var l = L(), q = calcQuick(); if (!q) return '';
+    var l = L(), q = calcQuick(), zh = state.lang === 'zh'; if (!q) return '';
     var lines = [];
     lines.push(l.qCopyTitle);
-    lines.push((state.lang === 'zh' ? '售价 ' : '판매가 ') + fmtWon(q.P) + (state.lang === 'zh' ? ' · 采购+头程 ' : ' · 매입+운송 ') + fmtRmb(q.landedRmb) + ' × ' + q.rate + ' = ' + fmtWon(q.landed));
-    lines.push((state.lang === 'zh' ? '类目佣金 ' : '수수료 ') + q.feeRate + '% (+VAT) = ' + fmtWon(-q.fee) + (state.lang === 'zh' ? ' · 履约 ' : ' · 배송 ') + fmtWon(-q.fulfill) + (state.lang === 'zh' ? ' · 广告 ROAS ' : ' · 광고 ROAS ') + q.roas + '%' + (state.lang === 'zh' ? ' → ' : ' → ') + fmtWon(-q.ad));
-    lines.push((state.lang === 'zh' ? '单件净利 ' : '개당 순익 ') + fmtWon(q.profit) + (state.lang === 'zh' ? '（≈ ' : ' (≈ ') + fmtRmb(q.profit / q.rate) + (state.lang === 'zh' ? '）｜净利率 ' : ') | 순익률 ') + fmtPct(q.netMargin / 100, 1) + (state.lang === 'zh' ? '｜保本 ROAS ' : ' | 손익분기 ROAS ') + (q.beRoas === null ? l.qNoBe : fmtPct(q.beRoas / 100, 0)));
-    lines.push((state.lang === 'zh' ? '目标净利率 ' : '목표 순익률 ') + q.targetMargin + '% → ' + (state.lang === 'zh' ? '建议售价 ' : '권장 판매가 ') + (q.needPrice === null ? '—' : fmtWon(q.needPrice)) + (state.lang === 'zh' ? '｜最高采购价 ' : ' | 최대 매입가 ') + (q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1)));
-    lines.push(state.lang === 'zh' ? '实际结算以 Coupang Wing 为准。' : '실제 정산은 Coupang Wing 기준입니다.');
+    lines.push((zh ? '售价 ' : '판매가 ') + fmtWon(q.P) + (q.shipCharge > 0 ? (zh ? ' + 顾客运费 ' : ' + 고객 부담 배송비 ') + fmtWon(q.shipCharge) : '') + (zh ? ' · 采购+头程 ' : ' · 매입+운송 ') + fmtRmb(q.landedRmb) + ' × ' + q.rate + ' = ' + fmtWon(q.landed));
+    var feeLine = (zh ? '平台费用：销售佣金 ' : '플랫폼 수수료: 판매수수료 ') + q.feeRate + '% (+VAT) = ' + fmtWon(-q.fee);
+    if (q.shippingFee > 0) feeLine += (zh ? ' / 运费手续费 ' : ' / 배송비 수수료 ') + fmtWon(-q.shippingFee);
+    if (q.serviceFee > 0) feeLine += (zh ? ' / 卖家服务使用费 ' : ' / 판매자 서비스 이용료 ') + fmtWon(-q.serviceFee);
+    lines.push(feeLine);
+    var fulLine = (zh ? '履约基础 ' : '배송·처리비 ') + fmtWon(-q.fulfillBase);
+    if (q.rocketExtra > 0) fulLine += (zh ? ' / 火箭仓其他 ' : ' / 로켓그로스 추가 ') + fmtWon(-q.rocketExtra);
+    fulLine += (zh ? ' · 广告 ROAS ' : ' · 광고 ROAS ') + q.roas + '% → ' + fmtWon(-q.ad);
+    lines.push(fulLine);
+    lines.push((zh ? '单件净利 ' : '개당 순익 ') + fmtWon(q.profit) + (zh ? '（≈ ' : ' (≈ ') + fmtRmb(q.profit / q.rate) + (zh ? '）｜净利率 ' : ') | 순익률 ') + fmtPct(q.netMargin / 100, 1) + (zh ? '｜保本 ROAS ' : ' | 손익분기 ROAS ') + (q.beRoas === null ? l.qNoBe : fmtPct(q.beRoas / 100, 0)));
+    lines.push((zh ? '目标净利率 ' : '목표 순익률 ') + q.targetMargin + '% → ' + (zh ? '建议售价 ' : '권장 판매가 ') + (q.needPrice === null ? '—' : fmtWon(q.needPrice)) + (zh ? '｜最高采购价 ' : ' | 최대 매입가 ') + (q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1)));
+    lines.push(zh ? '实际结算以 Coupang Wing 为准。' : '실제 정산은 Coupang Wing 기준입니다.');
     return lines.join('\n');
   }
   function showCopyModal(text, okMsg){
@@ -2888,7 +3502,11 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       [zh ? '项目' : '항목', zh ? '数值' : '값'],
       [l.qPriceL, q.P], [zh ? '采购价 (RMB)' : '매입가 (RMB)', q.costRmb], [zh ? '头程 (RMB)' : '운송비 (RMB)', q.freightRmb],
       [zh ? '汇率' : '환율', q.rate], [zh ? '类目佣金率 (不含VAT)' : '수수료율 (VAT 별도)', q.feeRate + '%'],
-      [zh ? '履约方式' : '배송 방식', state.quick.fulfill === 'seller' ? l.qSeller : l.qRocket], [l.qRowFulfill, Math.round(q.fulfill)],
+      [zh ? '履约方式' : '배송 방식', state.quick.fulfill === 'seller' ? l.qSeller : l.qRocket],
+      [zh ? '火箭仓费率表' : '로켓그로스 요금표', state.quick.fulfill === 'seller' ? '-' : rocketTableText(state.quick.rocketFeeTable)],
+      [zh ? '商品尺寸' : '상품 사이즈', state.quick.fulfill === 'seller' ? '-' : (l[ROCKET_SIZE_KEYS[Math.max(0, Math.min(5, parseInt(state.quick.rocketSize, 10) || 0))]] || '')],
+      [zh ? '履约/配送费（含 VAT）' : '배송·처리비 (VAT 포함)', Math.round(q.fulfillBase)], [l.qRowRocketExtra, Math.round(q.rocketExtra)],
+      [l.qRowShipFee, Math.round(q.shippingFee)], [l.qRowService, Math.round(q.serviceFee)],
       [zh ? '广告 ROAS' : '광고 ROAS', q.roas + '%'], [l.qRowFee, Math.round(q.fee)], [adLabel, Math.round(q.ad)],
       [l.qRowReturn, Math.round(q.retCost)], [l.qRowCost + ' (RMB)', q.landedRmb], [l.qRowCost, Math.round(q.landed)],
       [l.qProfitL, Math.round(q.profit)], [zh ? '单件净利 (RMB)' : '개당 순익 (RMB)', Math.round(q.profit / q.rate * 100) / 100],
@@ -3227,11 +3845,19 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var preset = btn.getAttribute('data-preset');
     if (preset !== null){
       var pi = Number(preset);
-      if (QUICK_PRESETS[pi]){ state.quick = clone(QUICK_PRESETS[pi]); save(); renderQuickInputs(); }
+      if (QUICK_PRESETS[pi]){
+        var keepRate = state.quick.rate, keepRateManualDate = state.quick.rateManualDate;
+        state.quick = clone(QUICK_PRESETS[pi]);
+        state.quick.rocketFeeTable = 'manual'; state.quick.rocketSize = 0;
+        state.quick.rate = keepRate; state.quick.rateManualDate = keepRateManualDate;
+        var cs = $('qCategorySearch'); if (cs) cs.value = '';
+        save(); renderQuickInputs();
+      }
       return;
     }
     var fq = btn.getAttribute('data-qfulfill');
     if (fq){ state.quick.fulfill = fq === 'seller' ? 'seller' : 'rocket'; save(); syncQuickFeeField(); updateQuick(); return; }
+    if (btn.id === 'qRateRefresh'){ refreshDailyRate(); return; }
     if (btn.id === 'qCopy'){ copyText(quickSummary(), L().qCopyDone, L().qCopyFail); return; }
     if (btn.id === 'qCsv'){ exportQuickCsv(); return; }
     if (btn.id === 'qPrint'){ window.print(); return; }
@@ -3282,18 +3908,37 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
 
   document.addEventListener('change', function(e){
     var t = e.target;
-    if (!t || t.id !== 'qCategory') return;
-    var c = CATEGORIES[Number(t.value)];
-    if (c && c.rate > 0){ state.quick.feeRate = c.rate; save(); $('qFeeRate').value = c.rate; updateQuick(); }
+    if (!t) return;
+    if (t.id === 'qRocketFeeTable'){
+      state.quick.rocketFeeTable = ROCKET_FEE_TABLES[t.value] ? t.value : 'manual';
+      if (state.quick.rocketFeeTable === 'manual'){ var mf = $('qFulfillFee'); if (mf) state.quick.rocketFee = mf.value; }
+      save(); updateQuick(); return;
+    }
+    if (t.id === 'qRocketSize'){
+      state.quick.rocketSize = Math.max(0, Math.min(5, parseInt(t.value, 10) || 0));
+      save(); updateQuick(); return;
+    }
+    if (t.id !== 'qCategory') return;
+    var c = findCategory(t.value); if (!c) return;
+    state.quick.categoryId = c.id;
+    if (c.rate > 0){ state.quick.feeRate = c.rate; $('qFeeRate').value = c.rate; }
+    save(); updateQuick();
   });
 
   document.addEventListener('input', function(e){
     var t = e.target;
     if (!t || !t.getAttribute) return;
+    if (t.id === 'qCategorySearch'){ renderCategoryOptions(t.value); return; }
     var qField = t.getAttribute('data-q');
-    if (qField){ state.quick[qField] = t.value; save(); if (qField === 'feeRate') syncQuickCategory(); updateQuick(); return; }
+    if (qField){
+      state.quick[qField] = t.value;
+      if (qField === 'rate'){ state.quick.rateManualDate = kstToday(); fxSetStatus('qRateManual'); }
+      if (qField === 'feeRate'){ state.quick.categoryId = 'custom'; var cs = $('qCategorySearch'); if (cs) cs.value = ''; }
+      save(); if (qField === 'feeRate') syncQuickCategory(); updateQuick(); return;
+    }
     if (t.id === 'qFulfillFee'){
       var isRocket = state.quick.fulfill !== 'seller';
+      if (isRocket){ state.quick.rocketFeeTable = 'manual'; var rts = $('qRocketFeeTable'); if (rts) rts.value = 'manual'; }
       state.quick[isRocket ? 'rocketFee' : 'shipFee'] = t.value; save(); updateQuick(); return;
     }
     if (t.id === 's1FeeRate'){
@@ -3405,6 +4050,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   }
 
   renderAll();
+  initDailyRate();
 })();
 </script>
 <script id="sourcing-script">
@@ -3417,15 +4063,30 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       title: '팔 상품, 데이터로 고르고 마진까지 확인하세요',
       intro: '키워드 확장 → 시장 후보 → 1688 소싱 링크 → 리뷰 개선점까지 한곳에서 정리합니다. 모든 계산은 기기 안에서 즉시 이뤄집니다.',
       tabMarket: '시장 탐색', tabBoard: '소싱 보드', tabReviews: '리뷰 분석',
-      kwTitle: '1. 키워드 확장 — 연관 검색어 찾기',
-      kwDesc: '한국어 키워드는 네이버 자동완성, 중국어 키워드는 淘宝 联想词를 실시간으로 가져옵니다. 검색량이 아니라 실제 사람들이 이어서 검색하는 말이에요.',
-      kwBtn: '연관어 찾기', openCoupang: '쿠팡에서 검색', openNaver: '네이버에서 검색', open1688: '1688에서 검색',
+      kwTitle: '1. 골든 키워드 찾기 — 시장 데이터 불러오기',
+      kwDesc: '한국어 검색어를 넣으면 네이버 쇼핑 상위 상품의 구매수·리뷰·가격을 모아 골든 키워드 후보와 잘 팔리는 제품을 보여드려요. 자동완성 연관 검색어도 함께 가져옵니다.',
+      kwBtn: '시장 데이터 찾기', openCoupang: '쿠팡에서 검색', openNaver: '네이버에서 검색', open1688: '1688에서 검색',
+      seedHint: '추천 검색어를 누르면 바로 불러와요. 중국어 대표 검색어는 한국어로 바꿔서 찾아요.',
+      goldenTitle: '골든 키워드 후보 & 잘 팔리는 제품',
+      goldenDesc: '한국어 검색어를 넣으면 네이버 쇼핑 상위 상품의 실제 구매수·리뷰·가격을 모아 수요와 경쟁을 비교하고, 구매가 많은 상품을 보여드려요.',
+      goldenRefresh: '다시 불러오기', goldenLoading: '네이버 쇼핑에서 골든 키워드 후보와 인기 상품을 불러오는 중…',
+      goldenListTitle: '골든 키워드 후보', topProductsTitle: '잘 팔리는 제품',
+      goldenNote: '점수는 네이버 쇼핑 상위 상품의 구매수·리뷰·가격으로 계산한 참고 지표예요. 쿠팡 검색량·전환율 데이터가 아니며, 쿠팡에서 확인할 때는 각 키워드의 「쿠팡 검색」을 눌러 주세요.',
+      goldenErr: '시장 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
+      goldenErrWeb: '웹 정적 버전에서는 시장 데이터 서버에 연결할 수 없어요. Pickle 미니앱에서 확인해 주세요.',
+      goldenNeedKorean: '이 중국어 검색어는 한국어 변환이 없어요. 추천 검색어를 누르거나 한국어 키워드로 검색해 주세요.',
+      goldenEmpty: '이 검색어로는 네이버 쇼핑 상품을 찾지 못했어요. 더 짧은 한국어 키워드로 다시 찾아보세요.',
+      gScore: '기회 점수', gBuy: '구매수 합계', gReviews: '리뷰 합계', gMidReviews: '중간 리뷰', gAvgPrice: '평균가', gProducts: '상품 수',
+      gUseKw: '이 키워드로 보기', gCoupang: '쿠팡 검색', topNote: '네이버 쇼핑 「{q}」 상위 상품 기준 · 쿠팡 판매 데이터 아님',
+      prodBuy: '구매 {n}', prodReview: '리뷰 {n}', prodRating: '평점 {n}', prodView: '상품 보기', prodAdd: '소싱 보드에 담기',
+      prodAddToast: '소싱 보드에 상품을 채워 넣었어요. 원가·수수료 확인 후 저장하세요.', prodNoImage: '이미지 없음',
+      marketTitle: '4. 직접 입력 시장 점수 (보조)',
+      marketDesc: '쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 데이터는 위의 골든 키워드 카드를 쓰고, 여기는 직접 조사한 숫자로 비교할 때 쓰세요.',
       sugKr: '네이버 연관 검색어', sugZh: '淘宝 联想词',
       comboTitle: '2. 상품명 조합기',
       comboDesc: '핵심 키워드에 수식어를 붙여 상품명 후보를 만듭니다. 마음에 드는 문구는 복사해 상품명·광고 키워드로 써 보세요.',
       comboSeedL: '핵심 키워드', comboModL: '붙일 수식어 (여러 개 선택)', comboBtn: '조합 만들기', comboResult: '생성된 상품명 후보', copy: '복사',
-      marketTitle: '3. 키워드 시장 점수',
-      marketDesc: '쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 수집이 막힌 수치는 예시 없이 직접 입력·CSV로 관리해요.',
+
       mKeyword: '키워드', mSearch: '월 검색량', mProducts: '쿠팡 상품 수', mPrice: '평균 판매가(₩)', mReviews: '평균 리뷰 수', mScore: '기회 점수',
       marketEmpty: '아직 입력한 키워드가 없어요. 행을 추가해 직접 조사한 숫자를 넣어 보세요.',
       addRow: '＋ 행 추가', sampleRow: '예시 채우기', copySummary: '요약 복사', exportCsv: 'CSV 저장',
@@ -3446,7 +4107,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       revDesc: '쿠팡 상품 리뷰를 한 줄에 하나씩 붙여 넣으세요. 별점이 있으면 `1|내용`처럼 앞에 숫자를 붙이면 됩니다. 단어 빈도와 부정 표현을 기기 안에서 분석합니다.',
       revRun: '리뷰 분석', revSample: '예시 채우기', clear: '지우기', revResultTitle: '분석 결과', revEmpty: '리뷰를 붙여 넣고 「리뷰 분석」을 눌러 주세요.',
       revNote: '리뷰 원문은 저장·전송하지 않습니다. 분석 결과는 이 화면에만 표시돼요.',
-      footer: '키워드 자동완성은 네이버·淘宝 공개 자동완성 API, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 쿠팡·1688의 실시간 판매량·검색량·공급가 같은 비공개 데이터는 별도 제휴·계정 연동이 필요해 아직 자동 수집하지 않습니다. 계산과 저장은 사용자가 입력한 값 기준입니다.',
+      footer: '키워드 자동완성은 네이버·淘宝 공개 API, 골든 키워드·인기 상품 신호는 네이버 쇼핑 공개 검색 결과, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 네이버 쇼핑 수치는 쿠팡 검색량·전환율·판매량이 아닌 참고 지표이며, 쿠팡·1688의 실시간 판매 데이터는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.',
       selectAll: '전체 선택', close: '닫기',
       suggErr: '연관어를 불러오지 못했어요. 잠시 후 다시 시도하거나 검색어를 직접 바꿔 보세요.',
       suggErrWeb: '웹 정적 버전에서는 자동완성 서버에 연결할 수 없어요. Pickle 미니앱에서 자동으로 불러오거나, 검색어를 직접 입력해 주세요.',
@@ -3473,15 +4134,30 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       title: '用数据选品，顺手算清利润',
       intro: '关键词扩展 → 市场候选 → 1688 货源链接 → 评论改进点，在一处整理。所有计算都在本机立即完成。',
       tabMarket: '市场探索', tabBoard: '选品看板', tabReviews: '评论分析',
-      kwTitle: '1. 关键词扩展 — 找联想搜索词',
-      kwDesc: '韩语关键词实时获取 Naver 自动补全，中文关键词获取淘宝联想词。不是搜索量，而是顾客真正接着搜索的词。',
-      kwBtn: '找联想词', openCoupang: '在 Coupang 搜索', openNaver: '在 Naver 搜索', open1688: '在 1688 搜索',
+      kwTitle: '1. 找黄金关键词 — 加载市场数据',
+      kwDesc: '输入韩语关键词后，汇总 Naver Shopping 顶部商品的真实购买数、评论数和价格，展示黄金关键词候选和热销商品，同时获取自动补全联想词。',
+      kwBtn: '加载市场数据', openCoupang: '在 Coupang 搜索', openNaver: '在 Naver 搜索', open1688: '在 1688 搜',
+      seedHint: '点击推荐词即可加载。中文代表词会先换成韩语再查。',
+      goldenTitle: '黄金关键词候选 & 热销商品',
+      goldenDesc: '输入韩语关键词，汇总 Naver Shopping 顶部商品的购买数、评论数和价格，对比需求与竞争，并展示购买量高的商品。',
+      goldenRefresh: '重新加载', goldenLoading: '正在从 Naver Shopping 加载黄金关键词和热销商品…',
+      goldenListTitle: '黄金关键词候选', topProductsTitle: '热销商品',
+      goldenNote: '分数是根据 Naver Shopping 顶部商品的购买数、评论数、价格计算的参考指标，不是 Coupang 搜索量或转化率。想核对 Coupang 情况请点各关键词的「Coupang 搜索」。',
+      goldenErr: '市场数据没拉到，请稍后再试。',
+      goldenErrWeb: '网页静态版无法连接市场数据服务器，请在 Pickle 迷你应用里查看。',
+      goldenNeedKorean: '这个中文词没有对应韩语，请点推荐词或用韩语关键词搜索。',
+      goldenEmpty: '这个关键词没找到 Naver Shopping 商品，换更短的韩语关键词试试。',
+      gScore: '机会分', gBuy: '购买数合计', gReviews: '评论合计', gMidReviews: '评论中位数', gAvgPrice: '平均价', gProducts: '商品数',
+      gUseKw: '用这个词查看', gCoupang: 'Coupang 搜索', topNote: '来源：Naver Shopping “{q}” 顶部商品 · 不是 Coupang 销售数据',
+      prodBuy: '购买 {n}', prodReview: '评论 {n}', prodRating: '评分 {n}', prodView: '查看商品', prodAdd: '加入选品看板',
+      prodAddToast: '已把商品填入选品看板，确认成本·佣金后保存。', prodNoImage: '无图片',
+      marketTitle: '4. 手动输入市场评分（辅助）',
+      marketDesc: '填入自己在 Coupang 查到的数字，系统把需求、竞争、价格、评论门槛合成机会分。自动数据请用上面的黄金关键词卡片，这里适合用自己查到的数字对比。',
       sugKr: 'Naver 联想搜索词', sugZh: '淘宝联想词',
       comboTitle: '2. 商品名组合器',
       comboDesc: '在核心关键词上叠加修饰词，生成商品名候选。喜欢的文案可复制到商品名或广告关键词测试。',
       comboSeedL: '核心关键词', comboModL: '叠加修饰词（可多选）', comboBtn: '生成组合', comboResult: '生成的商品名候选', copy: '复制',
-      marketTitle: '3. 关键词市场评分',
-      marketDesc: '填入自己在 Coupang 查到的数字，系统把需求、竞争、价格、评论门槛合成机会分。无法自动抓取的数据不编造，直接手动输入或导入 CSV。',
+
       mKeyword: '关键词', mSearch: '月搜索量', mProducts: 'Coupang 商品数', mPrice: '平均售价(₩)', mReviews: '平均评论数', mScore: '机会分',
       marketEmpty: '还没有输入关键词。添加一行，填入手动查到的数字试试。',
       addRow: '＋ 添加一行', sampleRow: '填入示例', copySummary: '复制摘要', exportCsv: '导出 CSV',
@@ -3502,7 +4178,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       revDesc: '把 Coupang 商品评论一行一条粘进来。有星级就写成 `1|内容`。词频与负面表达只在本机分析。',
       revRun: '分析评论', revSample: '填入示例', clear: '清空', revResultTitle: '分析结果', revEmpty: '粘贴评论后点击「分析评论」。',
       revNote: '评论原文不会保存或上传，分析结果只显示在当前画面。',
-      footer: '关键词自动补全来自 Naver·淘宝公开自动补全接口，汇率来自 Frankfurter（ECB 参考）。Coupang·1688 的实时销量、搜索量、供货价等非公开数据需要另行合作或账号接入，目前不会自动抓取。计算与保存均以用户输入为准。',
+      footer: '关键词自动补全来自 Naver·淘宝公开接口，黄金关键词·热销商品信号来自 Naver Shopping 公开搜索结果，汇率来自 Frankfurter（ECB 参考）。Naver Shopping 数据不是 Coupang 搜索量·转化率·销量，仅供参考；Coupang·1688 的实时销售数据不会自动抓取。计算与保存均以输入值为准。',
       selectAll: '全选', close: '关闭',
       suggErr: '联想词暂时没拉到。请稍后再试，或直接修改关键词。',
       suggErrWeb: '网页静态版没有自动补全接口。请在 Pickle 迷你应用里自动获取，或直接手动输入关键词。',
@@ -3539,7 +4215,14 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   var editingId = '';
   var lastCombo = [];
   var suggested = null;
+  var goldenData = null;
+  var goldenLoading = false;
   var deleteArmed = {};
+  var SEEDS = [
+    {ko:'보온병', zh:'保温杯'}, {ko:'휴대폰 케이스', zh:'手机壳'}, {ko:'수납박스', zh:'收纳盒'},
+    {ko:'강아지 용품', zh:'宠物用品'}, {ko:'캠핑용품', zh:'露营用品'}, {ko:'주방용품', zh:'厨房用品'},
+    {ko:'파우치', zh:'化妆包'}, {ko:'요가매트', zh:'瑜伽垫'}
+  ];
 
   function $(id){ return document.getElementById(id); }
   function $$(sel, root){ return (root || document).querySelectorAll(sel); }
@@ -3611,6 +4294,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       });
     }
     updateOpenLinks();
+    renderSeedChips();
+    renderGolden();
     renderMarket();
     renderBoard();
     renderReviewResult();
@@ -3650,12 +4335,19 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       var tabBtn = el.closest('[data-src-tab]');
       if (tabBtn){ showPanel(tabBtn.getAttribute('data-src-tab')); return; }
       var chip = el.closest('.src-chip[data-kw]');
-      if (chip){ if ($('srcKw')) $('srcKw').value = chip.getAttribute('data-kw'); updateOpenLinks(); fetchSuggestions(); return; }
+      if (chip){ if ($('srcKw')) $('srcKw').value = chip.getAttribute('data-kw'); loadMarket(); return; }
+      var seed = el.closest('.src-seed[data-seed]');
+      if (seed){ if ($('srcKw')) $('srcKw').value = seed.getAttribute('data-seed'); loadMarket(); return; }
+      var gkw = el.closest('[data-gkw]');
+      if (gkw){ if ($('srcKw')) $('srcKw').value = gkw.getAttribute('data-gkw'); loadMarket(); return; }
+      var addp = el.closest('[data-addprod]');
+      if (addp){ addProductToBoard(Number(addp.getAttribute('data-addprod'))); return; }
       if (el.id === 'srcComboCopy' || el.id === 'srcMarketCopy' || el.id === 'srcBoardCopy') { /* handled below by dedicated ids */ }
     });
-    if ($('srcKwBtn')) $('srcKwBtn').addEventListener('click', fetchSuggestions);
-    if ($('srcKw')) $('srcKw').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); fetchSuggestions(); } });
+    if ($('srcKwBtn')) $('srcKwBtn').addEventListener('click', loadMarket);
+    if ($('srcKw')) $('srcKw').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); loadMarket(); } });
     if ($('srcKw')) $('srcKw').addEventListener('input', updateOpenLinks);
+    if ($('srcGoldenRefresh')) $('srcGoldenRefresh').addEventListener('click', fetchGolden);
     if ($('srcComboBtn')) $('srcComboBtn').addEventListener('click', makeCombos);
     if ($('srcComboCopy')) $('srcComboCopy').addEventListener('click', function(){ if (!lastCombo.length){ makeCombos(); } if (lastCombo.length) openCopy(t('comboResult'), t('copyHint'), lastCombo.join('\n')); });
     if ($('srcComboBox')) $('srcComboBox').addEventListener('click', function(e){ var sp = e.target.closest('span[data-combo]'); if (sp){ openCopy(t('comboResult'), t('copyHint'), sp.getAttribute('data-combo')); } });
@@ -3716,6 +4408,109 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   }
 
   function isStaticWeb(){ return !!(location.hostname && location.hostname.indexOf('github.io') >= 0); }
+  function renderSeedChips(){
+    var box = $('srcSeedChips'); if (!box) return;
+    box.innerHTML = SEEDS.map(function(s){
+      var label = S.lang === 'zh' ? (s.zh + ' · ' + s.ko) : (s.ko + ' · ' + s.zh);
+      return '<button type="button" class="src-chip src-seed" data-seed="' + esc(s.ko) + '">' + esc(label) + '</button>';
+    }).join('');
+  }
+  function loadMarket(){
+    updateOpenLinks();
+    fetchSuggestions();
+    fetchGolden();
+  }
+  function showGoldenError(msg){
+    var box = $('srcGoldenError'); if (!box) return;
+    if (!msg){ box.textContent = ''; box.classList.add('hidden'); return; }
+    box.textContent = msg; box.classList.remove('hidden');
+  }
+  function fetchGolden(){
+    if (goldenLoading) return;
+    var kw = $('srcKw') ? $('srcKw').value.trim() : '';
+    if (!kw){ showGoldenError(S.lang === 'zh' ? '请先输入关键词。' : '먼저 키워드를 입력해 주세요.'); return; }
+    if (isStaticWeb()){ goldenData = null; showGoldenError(t('goldenErrWeb')); if ($('srcGoldenResult')) $('srcGoldenResult').classList.add('hidden'); return; }
+    goldenLoading = true;
+    var btn = $('srcGoldenRefresh'); if (btn) btn.disabled = true;
+    showGoldenError('');
+    if ($('srcGoldenResult')) $('srcGoldenResult').classList.add('hidden');
+    if ($('srcGoldenLoading')) $('srcGoldenLoading').classList.remove('hidden');
+    var done = function(data){
+      goldenLoading = false; if (btn) btn.disabled = false;
+      if ($('srcGoldenLoading')) $('srcGoldenLoading').classList.add('hidden');
+      if (!data || !data.ok){
+        goldenData = null;
+        showGoldenError(t(data && data.error === 'need_korean' ? 'goldenNeedKorean' : 'goldenErr'));
+        return;
+      }
+      if (!Array.isArray(data.candidates) || !data.candidates.length){
+        goldenData = null;
+        showGoldenError(t('goldenEmpty'));
+        return;
+      }
+      goldenData = data;
+      renderGolden();
+    };
+    try {
+      fetch('api/sourcing/golden?q=' + encodeURIComponent(kw)).then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); });
+    } catch(e){ done(null); }
+  }
+  function renderGolden(){
+    var res = $('srcGoldenResult'); if (!res) return;
+    if (!goldenData || !Array.isArray(goldenData.candidates) || !goldenData.candidates.length){ res.classList.add('hidden'); return; }
+    res.classList.remove('hidden');
+    var data = goldenData;
+    if ($('srcGoldenList')){
+      $('srcGoldenList').innerHTML = data.candidates.map(function(c, i){
+        var scCls = c.golden >= 70 ? '' : (c.golden >= 55 ? ' warn' : ' mid');
+        var cpHref = 'https://www.coupang.com/np/search?q=' + encodeURIComponent(c.keyword);
+        var medal = i === 0 ? '🥇 ' : i === 1 ? '🥈 ' : i === 2 ? '🥉 ' : '';
+        return '<div class="src-golden' + (i === 0 ? ' top' : '') + '">' +
+          '<div class="src-golden-head"><div class="src-golden-kw">' + medal + esc(c.keyword) + '</div>' +
+          '<span class="src-score' + scCls + '">' + esc(t('gScore')) + ' <b>' + esc(c.golden) + '</b>/100</span></div>' +
+          '<div class="src-golden-metrics">' +
+            '<div class="src-gm"><div class="gl">' + esc(t('gBuy')) + '</div><div class="gv">' + esc(fmtNum(c.purchases)) + '</div></div>' +
+            '<div class="src-gm"><div class="gl">' + esc(t('gReviews')) + '</div><div class="gv">' + esc(fmtNum(c.reviews)) + '</div></div>' +
+            '<div class="src-gm"><div class="gl">' + esc(t('gAvgPrice')) + '</div><div class="gv">' + fmtWon(c.avg_price) + '</div></div>' +
+            '<div class="src-gm"><div class="gl">' + esc(t('gMidReviews')) + '</div><div class="gv">' + esc(fmtNum(c.median_reviews)) + '</div></div>' +
+          '</div>' +
+          '<div class="src-golden-actions"><button type="button" class="src-btn small" data-gkw="' + esc(c.keyword) + '">' + esc(t('gUseKw')) + '</button>' +
+          '<a class="src-link" href="' + esc(cpHref) + '" target="_blank" rel="noopener">' + esc(t('gCoupang')) + '</a>' +
+          '<span class="src-note" style="margin:0">' + esc(S.lang === 'zh' ? '需求 ' : '수요 ') + esc(c.demand) + ' · ' + esc(S.lang === 'zh' ? '竞争 ' : '경쟁 ') + esc(c.competition) + ' · ' + esc(t('gProducts')) + ' ' + esc(c.product_count) + '</span></div></div>';
+      }).join('');
+    }
+    if ($('srcTopProductsNote')) $('srcTopProductsNote').textContent = tpl('topNote', {q: data.used_query || data.query || ''});
+    if ($('srcTopProducts')){
+      var prods = data.products || [];
+      if (!prods.length){ $('srcTopProducts').innerHTML = '<div class="src-empty">' + esc(t('goldenEmpty')) + '</div>'; return; }
+      $('srcTopProducts').innerHTML = prods.map(function(p, i){
+        var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer">' : '<div class="src-prod-ph">' + esc(t('prodNoImage')) + '</div>';
+        var meta = [];
+        if (p.purchases > 0) meta.push(tpl('prodBuy', {n: fmtNum(p.purchases)}));
+        if (p.reviews > 0) meta.push(tpl('prodReview', {n: fmtNum(p.reviews)}));
+        if (p.rating > 0) meta.push(tpl('prodRating', {n: p.rating}));
+        var url = p.url || ('https://search.shopping.naver.com/search/all?query=' + encodeURIComponent(data.used_query || ''));
+        return '<article class="src-prod"><div class="src-prod-top">' + img + '<div class="src-prod-info"><div class="src-prod-name">' + esc(p.name) + '</div><div class="src-prod-price">' + fmtWon(p.price) + '</div><div class="src-prod-meta">' + esc(meta.join(' · ')) + (p.mall ? '<br>' + esc(p.mall) : '') + '</div></div></div>' +
+          '<div class="src-prod-actions"><a class="src-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t('prodView')) + '</a><button type="button" class="src-btn small" data-addprod="' + i + '">' + esc(t('prodAdd')) + '</button></div></article>';
+      }).join('');
+    }
+  }
+  function addProductToBoard(idx){
+    if (!goldenData || !goldenData.products || !goldenData.products[idx]) return;
+    var p = goldenData.products[idx];
+    var orig = goldenData.query || '';
+    var zh = /[\u4e00-\u9fff]/.test(orig) ? orig : '';
+    var comp = p.reviews >= 2000 ? 'high' : (p.reviews > 0 && p.reviews <= 300 ? 'low' : 'mid');
+    showPanel('board');
+    openCandForm({
+      name: p.name, keyword: goldenData.used_query || orig, zhKeyword: zh,
+      status: 'review', price: p.price, sales: null, reviews: p.reviews, comp: comp,
+      cost: 28, freight: 5, rate: 195, fee: 10.8, fulfill: 'rocket', fulfillFee: 3800,
+      roas: 300, returnRate: 5, returnLoss: 4000, target: 15,
+      note: S.lang === 'zh' ? '来源：Naver Shopping 热销商品' : '출처: 네이버 쇼핑 인기 상품'
+    });
+    showToast(t('prodAddToast'));
+  }
   function fetchSuggestions(){
     var kw = $('srcKw') ? $('srcKw').value.trim() : '';
     if (!kw){

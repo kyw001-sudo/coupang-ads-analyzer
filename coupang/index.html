@@ -83,13 +83,14 @@
   .why h3{font-size:17px;margin:0 0 7px;letter-spacing:-.2px}
   .why p{margin:0;color:#5f574d;font-size:13px}
   .tools-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
   .tool{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .tool .preview{background:#e9e3d8;border-bottom:1px solid var(--line);height:240px;overflow:hidden}
   .tool .preview img{width:100%;height:100%;object-fit:cover;object-position:top left}
   .tool-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
   .pill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;background:#eef1f8;color:#39557f;margin-bottom:10px}
   .pill.red{background:#fbe6e1;color:#a7321e}
+  .pill.green{background:#e3f1e7;color:#1f6b3c}
   .tool h3{font-size:22px;margin:0 0 8px;letter-spacing:-.4px}
   .tool p{margin:0 0 13px;color:#5e564c;font-size:13.5px}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
@@ -139,6 +140,7 @@
   .footlinks a{text-decoration:none;font-weight:700}
   .footlinks a:hover{color:var(--ink)}
   @media (max-width:920px){
+    .tools{grid-template-columns:1fr}
     .hero-grid{grid-template-columns:1fr;gap:28px}
     .hero-visual{min-height:360px;max-width:620px}
     .shot.main{width:88%}
@@ -198,7 +200,7 @@
       <div>
         <span class="eyebrow"><i></i>只做韩国 Coupang 本土店</span>
         <h1>中国人做韩国 Coupang<br><span class="hl">从注册到广告</span>，一站搞定</h1>
-        <p class="lead">韩国公司注册 <b>¥18,900 全包</b>（8 项 · 约 40 天），配上专为 Coupang 卖家做的广告分析器和利润计算器。全程中文，不用赴韩。</p>
+        <p class="lead">韩国公司注册 <b>¥18,900 全包</b>（8 项 · 约 40 天），配上专为 Coupang 卖家做的广告分析器、利润计算器和选品工作台。全程中文，不用赴韩。</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#tools">打开免费工具 <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#service">看注册服务</a>
@@ -241,7 +243,7 @@
         <article class="why">
           <span class="n">02</span>
           <h3>先用工具，再花服务费</h3>
-          <p>广告分析器和利润计算器免费打开就用。先把自己的广告和利润算清楚，再决定要不要注册韩国公司。</p>
+          <p>广告分析器、利润计算器和选品工作台免费打开就用。先把自己的广告、利润和选品算清楚，再决定要不要注册韩国公司。</p>
         </article>
         <article class="why">
           <span class="n">03</span>
@@ -257,8 +259,8 @@
       <div class="sec-head tools-head">
         <div>
           <div class="kicker">Free tools</div>
-          <h2>先自己算一遍：一个入口里的两个 Coupang 免费工具</h2>
-          <p>广告分析器和利润计算器已经合并到同一个页面，顶部切换即可。不用注册，不用上传到服务器；文件和数据只在你的浏览器里处理。</p>
+          <h2>先自己算一遍：一个入口里的三个 Coupang 免费工具</h2>
+          <p>广告分析器、利润计算器和选品工作台已经合并到同一个页面，顶部切换即可。不用注册，不用上传报表；广告报表和计算数据只在你的浏览器里处理。</p>
         </div>
       </div>
       <div class="tools">
@@ -281,7 +283,7 @@
           <div class="tool-body">
             <span class="pill">Kpang 利润计算器</span>
             <h3>利润计算器</h3>
-            <p>先用「快速净利测算」：填人民币采购价、头程、汇率、类目佣金和广告 ROAS，马上看到单件净利、保本 ROAS、最高拿货价和建议售价。后面还保留 2025 原版复刻表和 Naver / Coupang 渠道对比。</p>
+            <p>先用「快速净利测算」：填人民币采购价、头程、汇率、类目佣金和广告 ROAS，马上看到单件净利、保本 ROAS、最高拿货价和建议售价。后面还保留详细利润表和 Naver / Coupang 渠道对比。</p>
             <div class="chips"><span class="chip">人民币到岸成本</span><span class="chip">保本 ROAS</span><span class="chip">建议售价</span><span class="chip">成本瀑布账本</span></div>
             <div class="tool-foot">
               <a class="btn btn-primary btn-small" href="../?tool=margin">打开利润计算器 <span aria-hidden="true">→</span></a>
@@ -289,8 +291,22 @@
             </div>
           </div>
         </article>
+
+        <article class="tool">
+          <div class="preview"><img src="assets/sourcing-workbench.png" alt="Coupang 选品工作台韩文界面"></div>
+          <div class="tool-body">
+            <span class="pill green">新品 · 选品工作台</span>
+            <h3>选品工作台</h3>
+            <p>从关键词扩展开始：看 Naver / 淘宝自动补全，组合商品名，给候选关键词打市场机会分；把看中的商品放进选品看板，直接联动利润、保本 ROAS 和最高拿货价，附 1688 搜索链接，还能粘贴评论找差评痛点。</p>
+            <div class="chips"><span class="chip">关键词扩展</span><span class="chip">候选看板</span><span class="chip">1688 货源链接</span><span class="chip">评论痛点分析</span></div>
+            <div class="tool-foot">
+              <a class="btn btn-primary btn-small" href="../?tool=sourcing">打开选品工作台 <span aria-hidden="true">→</span></a>
+              <span class="note">候选自动保存 · 中韩双语</span>
+            </div>
+          </div>
+        </article>
       </div>
-      <div class="local-note">提示：两个工具已合并到同一个页面，打开后用顶部「广告分析 / 利润计算」切换；手机和电脑都能打开，数据只保存在你当前使用的浏览器里，广告分析器和利润计算器都支持中文 / 한국어。</div>
+      <div class="local-note">提示：三个工具在同一个页面，打开后用顶部「广告分析 / 利润计算 / 选品工具」切换；手机和电脑都能打开。计算和候选保存在你当前使用的浏览器里，广告报表文件只在浏览器解析。关键词自动补全和汇率自动获取在 Pickle 迷你应用里可直接调用；网页静态版可直接手动输入，所有计算照样可用。</div>
     </div>
   </section>
 
@@ -419,7 +435,7 @@
 <footer>
   <div class="wrap footrow">
     <div>韩国 Coupang 本土店 · 注册代办与卖家工具</div>
-    <div class="footlinks"><a href="../?tool=ads">广告分析器</a><a href="../?tool=margin">利润计算器</a><a href="#service">注册服务</a><a href="#faq">常见问题</a></div>
+    <div class="footlinks"><a href="../?tool=ads">广告分析器</a><a href="../?tool=margin">利润计算器</a><a href="../?tool=sourcing">选品工作台</a><a href="#service">注册服务</a><a href="#faq">常见问题</a></div>
   </div>
   <div class="wrap" style="margin-top:10px">本页为服务与工具说明，不构成税务、法律或投资建议。实际办理材料、周期和结果以审核为准；工具计算结果仅供经营参考。</div>
 </footer>

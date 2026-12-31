@@ -4287,6 +4287,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     $$('#suiteSourcing [data-src-i18n]').forEach(function(el){
       var k = el.getAttribute('data-src-i18n'); if (k && t(k)) el.textContent = t(k);
     });
+    refreshSugLabels();
     var ph = {
       srcKw: S.lang === 'zh' ? '例: 保温杯 / 보온병' : '예: 보온병 / 保温杯',
       srcComboSeed: S.lang === 'zh' ? '例: 保温杯' : '예: 보온병',
@@ -4585,6 +4586,12 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     try {
       fetch(url).then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); });
     } catch(e){ done(null); }
+  }
+  function refreshSugLabels(){
+    if (!suggested) return;
+    var related = Array.isArray(suggested.coupang_related) ? suggested.coupang_related : [];
+    var expanded = Array.isArray(suggested.coupang_expanded) ? suggested.coupang_expanded : [];
+    if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').textContent = t((!related.length && expanded.length) ? 'sugExpanded' : 'sugRelated');
   }
   function copySuggested(){
     if (!suggested) return;
@@ -5056,6 +5063,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   init();
 })();
 </script>
+
 
 
 

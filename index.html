@@ -3908,6 +3908,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function rawStatus(s){
     return (s === 'sample' ? 'Sample' : s === 'ordered' ? 'Ordered' : s === 'hold' ? 'Hold' : s === 'excluded' ? 'Excluded' : 'Review');
   }
+  function compLabel(v){ return t(v === 'low' ? 'compLow' : v === 'high' ? 'compHigh' : 'compMid'); }
+  function fulfillLabel(v){ return t(v === 'seller' ? 'fulfillSeller' : 'fulfillRocket'); }
   function openCandForm(data){
     editingId = data ? data.id : '';
     if ($('srcCandFormWrap')) $('srcCandFormWrap').classList.remove('hidden');
@@ -4041,7 +4043,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var rows = [['name','keyword','zh_keyword','status','price_krw','monthly_sales','avg_reviews','competition','cost_cny','freight_cny','rate','fee_pct','fulfillment','fulfill_fee_krw','roas_pct','return_pct','return_loss_krw','target_pct','profit_krw','margin_pct','break_even_roas_pct','max_buy_cny','score','note']];
     sortedCandidates().forEach(function(r){
       var c = calcCandidate(r), sc = c ? scoreCandidate(r,c) : null;
-      rows.push([r.name, r.keyword || '', r.zhKeyword || '', rawStatus(r.status), r.price === null ? '' : r.price, r.sales === null ? '' : r.sales, r.reviews === null ? '' : r.reviews, r.comp || '', r.cost === null ? '' : r.cost, r.freight === null ? '' : r.freight, r.rate === null ? '' : r.rate, r.fee === null ? '' : r.fee, r.fulfill || '', r.fulfillFee === null ? '' : r.fulfillFee, r.roas === null ? '' : r.roas, r.returnRate === null ? '' : r.returnRate, r.returnLoss === null ? '' : r.returnLoss, r.target === null ? '' : r.target, c ? Math.round(c.profit) : '', c ? c.netMargin.toFixed(1) : '', c && c.beRoas !== null ? Math.round(c.beRoas) : '', c && c.maxBuyRmb !== null ? c.maxBuyRmb.toFixed(1) : '', sc ? sc.score : '', r.note || '']);
+      rows.push([r.name, r.keyword || '', r.zhKeyword || '', candStatusLabel(r.status), r.price === null ? '' : r.price, r.sales === null ? '' : r.sales, r.reviews === null ? '' : r.reviews, compLabel(r.comp || 'mid'), r.cost === null ? '' : r.cost, r.freight === null ? '' : r.freight, r.rate === null ? '' : r.rate, r.fee === null ? '' : r.fee, fulfillLabel(r.fulfill || 'rocket'), r.fulfillFee === null ? '' : r.fulfillFee, r.roas === null ? '' : r.roas, r.returnRate === null ? '' : r.returnRate, r.returnLoss === null ? '' : r.returnLoss, r.target === null ? '' : r.target, c ? Math.round(c.profit) : '', c ? c.netMargin.toFixed(1) : '', c && c.beRoas !== null ? Math.round(c.beRoas) : '', c && c.maxBuyRmb !== null ? c.maxBuyRmb.toFixed(1) : '', sc ? sc.score : '', r.note || '']);
     });
     downloadCsv('kpang_sourcing_candidates.csv', rows);
   }

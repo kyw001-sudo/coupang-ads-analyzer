@@ -3247,7 +3247,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function fxSetStatus(key, data){
     var el = $('qRateStatus'); if (!el) return;
     var l = L(), msg = l[key] || '';
-    if (data) msg = tpl(msg, fmtPct(data.rate ? data.rate / 100 : 0, 2).replace('%', ''), data.date || '—');
+    if (data) msg = String(msg).replace('{r}', fmtPct(data.rate ? data.rate / 100 : 0, 2).replace('%', '')).replace('{d}', data.date || '—');
     el.textContent = msg;
   }
   function fetchJson(url, ms){

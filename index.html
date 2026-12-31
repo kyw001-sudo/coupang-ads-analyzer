@@ -3447,6 +3447,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       footer: '키워드 자동완성은 네이버·淘宝 공개 자동완성 API, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 쿠팡·1688의 실시간 판매량·검색량·공급가 같은 비공개 데이터는 별도 제휴·계정 연동이 필요해 아직 자동 수집하지 않습니다. 계산과 저장은 사용자가 입력한 값 기준입니다.',
       selectAll: '전체 선택', close: '닫기',
       suggErr: '연관어를 불러오지 못했어요. 잠시 후 다시 시도하거나 검색어를 직접 바꿔 보세요.',
+      suggErrWeb: '웹 정적 버전에서는 자동완성 서버에 연결할 수 없어요. Pickle 미니앱에서 자동으로 불러오거나, 검색어를 직접 입력해 주세요.',
       suggEmpty: '자동완성 결과가 없어요. 더 짧은 핵심 단어로 다시 찾아보세요.',
       suggLoading: '연관어 찾는 중…', suggSource: '출처: {s} · 자동완성 기준이라 검색량과는 달라요.',
       addCandSaved: '소싱 후보를 저장했어요.', addCandUpdated: '소싱 후보를 수정했어요.', candDeleted: '후보를 삭제했어요.',
@@ -3456,7 +3457,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       metricPrice: '판매가', metricProfit: '개당 순익', metricMargin: '순익률', metricScore: '진입 점수',
       metricSub: '손익분기 ROAS {b} · 최대 매입가 {m}', noBe: '없음', maxBuy: '—',
       statusLabel: '상태', open1688Short: '1688 검색', edit: '수정', del: '삭제', sourceKeyword: '키워드',
-      rateOk: '환율 {r}원을 불러왔어요.', rateErr: '환율을 불러오지 못했어요. 직접 입력해 주세요.',
+      rateOk: '환율 {r}원을 불러왔어요.', rateErr: '환율을 불러오지 못했어요. 직접 입력해 주세요.', rateErrWeb: '웹 정적 버전에서는 환율을 자동으로 불러올 수 없어요. Pickle 미니앱에서 불러오거나 환율을 직접 입력해 주세요.',
       exportEmpty: '내보낼 항목이 없어요.', copied: '복사할 내용을 열었어요.',
       marketScoreNote: '계산식: 수요(검색량) 30% + 경쟁(검색량÷상품 수) 30% + 가격대 20% + 리뷰 장벽 20%. 입력이 빠진 항목은 빼고 계산해요.',
       revStatsTotal: '전체 리뷰', revStatsNeg: '부정 리뷰', revStatsPos: '긍정 리뷰',
@@ -3502,6 +3503,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       footer: '关键词自动补全来自 Naver·淘宝公开自动补全接口，汇率来自 Frankfurter（ECB 参考）。Coupang·1688 的实时销量、搜索量、供货价等非公开数据需要另行合作或账号接入，目前不会自动抓取。计算与保存均以用户输入为准。',
       selectAll: '全选', close: '关闭',
       suggErr: '联想词暂时没拉到。请稍后再试，或直接修改关键词。',
+      suggErrWeb: '网页静态版没有自动补全接口。请在 Pickle 迷你应用里自动获取，或直接手动输入关键词。',
       suggEmpty: '没有自动补全结果，换更短的核心词试试。',
       suggLoading: '正在找联想词…', suggSource: '来源：{s} · 自动补全词不是搜索量。',
       addCandSaved: '已保存选品候选。', addCandUpdated: '已修改选品候选。', candDeleted: '已删除候选。',
@@ -3511,7 +3513,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       metricPrice: '售价', metricProfit: '单件利润', metricMargin: '利润率', metricScore: '进入分',
       metricSub: '保本 ROAS {b} · 最高采购价 {m}', noBe: '无', maxBuy: '—',
       statusLabel: '状态', open1688Short: '搜索 1688', edit: '修改', del: '删除', sourceKeyword: '关键词',
-      rateOk: '已获取汇率 {r} 韩元。', rateErr: '汇率没拉到，请直接输入。',
+      rateOk: '已获取汇率 {r} 韩元。', rateErr: '汇率没拉到，请直接输入。', rateErrWeb: '网页静态版不能自动获取汇率。请在 Pickle 迷你应用里获取，或直接输入汇率。',
       exportEmpty: '没有可导出的项目。', copied: '已打开复制内容。',
       marketScoreNote: '计算：需求(搜索量) 30% + 竞争(搜索量÷商品数) 30% + 价格带 20% + 评论门槛 20%。缺项自动剔除后计算。',
       revStatsTotal: '全部评论', revStatsNeg: '负面评论', revStatsPos: '正面评论',
@@ -3711,6 +3713,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if ($('src1688Link')) $('src1688Link').href = kw ? 'https://s.1688.com/selloffer/offer_search.htm?keywords=' + encodeURIComponent(kw) : 'https://www.1688.com/';
   }
 
+  function isStaticWeb(){ return !!(location.hostname && location.hostname.indexOf('github.io') >= 0); }
   function fetchSuggestions(){
     var kw = $('srcKw') ? $('srcKw').value.trim() : '';
     if (!kw){
@@ -3722,7 +3725,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var url = 'api/sourcing/suggest?q=' + encodeURIComponent(kw);
     var done = function(data){
       if (btn){ btn.disabled = false; btn.textContent = t('kwBtn'); }
-      if (!data || !data.ok){ showSugError(t('suggErr')); return; }
+      if (!data || !data.ok){ showSugError(t(isStaticWeb() ? 'suggErrWeb' : 'suggErr')); return; }
       suggested = data;
       var kr = Array.isArray(data.kr) ? data.kr : [];
       var zh = Array.isArray(data.zh) ? data.zh : [];
@@ -4052,7 +4055,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var done = function(data){
       if (btn){ btn.disabled = false; btn.textContent = t('loadRateDef'); }
       if (data && data.ok && data.rate){ if ($('cRate')) $('cRate').value = data.rate; showToast(tpl('rateOk', {r: data.rate})); }
-      else showToast(t('rateErr'));
+      else showToast(t(isStaticWeb() ? 'rateErrWeb' : 'rateErr'));
     };
     try { fetch('api/sourcing/rate').then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); }); } catch(e){ done(null); }
   }

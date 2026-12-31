@@ -1123,7 +1123,8 @@
             <div class="src-chips" id="srcSugKr"></div>
             <p class="src-sug-title" id="srcSugRelatedTitle" style="margin-top:14px" data-src-i18n="sugRelated">쿠팡 검색 결과 — 연관 검색어</p>
             <div class="src-chips" id="srcSugRelated"></div>
-            <p class="src-note hidden" id="srcSugRelatedEmpty" data-src-i18n="suggRelatedEmpty">쿠팡 검색 결과 페이지는 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.</p>
+            <p class="src-note hidden" id="srcSugExpandedNote" data-src-i18n="sugExpandedNote">쿠팡 검색 결과 페이지는 서버에서 바로 불러오지 못해, 쿠팡 검색창 자동완성에서 한 단계 더 뽑은 키워드를 함께 보여드려요.</p>
+            <p class="src-note hidden" id="srcSugRelatedEmpty" data-src-i18n="suggRelatedEmpty">쿠팡 연관 키워드를 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.</p>
             <p class="src-sug-title" id="srcSugZhTitle" style="margin-top:14px" data-src-i18n="sugZh">淘宝 联想词</p>
             <div class="src-chips" id="srcSugZh"></div>
             <p class="src-note" id="srcSugNote"></p>
@@ -4092,6 +4093,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       marketTitle: '4. 직접 입력 시장 점수 (보조)',
       marketDesc: '쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 데이터는 위의 골든 키워드 카드를 쓰고, 여기는 직접 조사한 숫자로 비교할 때 쓰세요.',
       sugKr: '쿠팡 검색창 — 입력할 때 뜨는 추천 키워드', sugRelated: '쿠팡 검색 결과 — 연관 검색어', sugZh: '淘宝 联想词',
+      sugExpanded: '쿠팡 연관 키워드 — 자동완성 확장',
+      sugExpandedNote: '쿠팡 검색 결과 페이지는 서버에서 바로 불러오지 못해, 쿠팡 검색창 자동완성에서 한 단계 더 뽑은 키워드를 함께 보여드려요.',
       sugCopy: '전체 복사', sugCopyTitle: '쿠팡 연관 키워드',
       comboTitle: '2. 상품명 조합기',
       comboDesc: '핵심 키워드에 수식어를 붙여 상품명 후보를 만듭니다. 마음에 드는 문구는 복사해 상품명·광고 키워드로 써 보세요.',
@@ -4123,7 +4126,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       suggErrWeb: '웹 정적 버전에서는 쿠팡 연관어 서버에 연결할 수 없어요. Pickle 미니앱에서 자동으로 불러오거나, 검색어를 직접 입력해 주세요.',
       suggEmpty: '쿠팡에서 연관 검색어를 찾지 못했어요. 더 짧은 핵심 단어로 다시 찾아보세요.',
       suggLoading: '쿠팡 연관어 찾는 중…', suggSource: '출처: {s} · 쿠팡이 제시하는 키워드라 검색량과는 달라요.',
-      suggRelatedEmpty: '쿠팡 검색 결과 페이지는 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.',
+      suggRelatedEmpty: '쿠팡 연관 키워드를 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.',
       addCandSaved: '소싱 후보를 저장했어요.', addCandUpdated: '소싱 후보를 수정했어요.', candDeleted: '후보를 삭제했어요.',
       confirmDelete: '한 번 더 누르면 삭제', dataMissing: '일부 추정', recGood: '추천', recCheck: '검토', recCare: '주의', recLoss: '적자',
       boardEmpty: '아직 저장한 소싱 후보가 없어요. 「＋ 후보 추가」로 첫 상품을 넣어 보세요.',
@@ -4165,6 +4168,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       marketTitle: '4. 手动输入市场评分（辅助）',
       marketDesc: '填入自己在 Coupang 查到的数字，系统把需求、竞争、价格、评论门槛合成机会分。自动数据请用上面的黄金关键词卡片，这里适合用自己查到的数字对比。',
       sugKr: 'Coupang 搜索框 — 输入时推荐的关键词', sugRelated: 'Coupang 搜索结果 — 关联搜索词', sugZh: '淘宝联想词',
+      sugExpanded: 'Coupang 关联关键词 — 自动补全覆盖',
+      sugExpandedNote: '暂时无法直接读取 Coupang 搜索结果页，这里一并展示从 Coupang 搜索框自动补全扩展出的关键词。',
       sugCopy: '复制全部', sugCopyTitle: 'Coupang 关联关键词',
       comboTitle: '2. 商品名组合器',
       comboDesc: '在核心关键词上叠加修饰词，生成商品名候选。喜欢的文案可复制到商品名或广告关键词测试。',
@@ -4196,7 +4201,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       suggErrWeb: '网页静态版没有 Coupang 关联词接口。请在 Pickle 迷你应用里自动获取，或直接手动输入关键词。',
       suggEmpty: 'Coupang 没有返回关联词，换更短的核心词试试。',
       suggLoading: '正在查找 Coupang 关联词…', suggSource: '来源：{s} · 这是 Coupang 给出的关键词，不是搜索量。',
-      suggRelatedEmpty: '暂时无法加载 Coupang 搜索结果页的关联搜索词，仅显示搜索框推荐词。',
+      suggRelatedEmpty: '暂时无法加载 Coupang 关联关键词，仅显示搜索框推荐词。',
       addCandSaved: '已保存选品候选。', addCandUpdated: '已修改选品候选。', candDeleted: '已删除候选。',
       confirmDelete: '再点一次删除', dataMissing: '部分估算', recGood: '推荐', recCheck: '评估', recCare: '注意', recLoss: '亏损',
       boardEmpty: '还没有保存的选品候选。点「＋ 添加候选」录入第一个商品吧。',
@@ -4540,36 +4545,41 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       suggested = data;
       var auto = Array.isArray(data.coupang_auto) ? data.coupang_auto : (Array.isArray(data.kr) ? data.kr : []);
       var related = Array.isArray(data.coupang_related) ? data.coupang_related : [];
+      var expanded = Array.isArray(data.coupang_expanded) ? data.coupang_expanded : [];
+      var relatedList = related.length ? related : expanded;
+      var isExpanded = !related.length && expanded.length > 0;
       var zh = Array.isArray(data.zh) ? data.zh : [];
       var hasHanzi = /[\u4e00-\u9fff]/.test(kw);
       var hasHangul = /[\uac00-\ud7a3]/.test(kw);
       var showCoupang = hasHangul || !hasHanzi;
       renderChips('srcSugKr', auto);
-      renderChips('srcSugRelated', related);
+      renderChips('srcSugRelated', relatedList);
       renderChips('srcSugZh', zh);
       if ($('srcSugKrTitle')) $('srcSugKrTitle').textContent = t('sugKr');
-      if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').textContent = t('sugRelated');
+      if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').textContent = t(isExpanded ? 'sugExpanded' : 'sugRelated');
       if ($('srcSugZhTitle')) $('srcSugZhTitle').textContent = t('sugZh');
-      if (!auto.length && !related.length && !zh.length){
+      if (!auto.length && !relatedList.length && !zh.length){
         if ($('srcSuggestWrap')) $('srcSuggestWrap').classList.add('hidden');
         showSugError(t('suggEmpty')); return;
       }
       if ($('srcSuggestWrap')) $('srcSuggestWrap').classList.remove('hidden');
-      var labels = S.lang === 'zh' ? {coupang_auto:'Coupang 搜索框', coupang_related:'Coupang 搜索结果', taobao:'淘宝'} : {coupang_auto:'쿠팡 검색창', coupang_related:'쿠팡 검색 결과', taobao:'淘宝'};
+      var labels = S.lang === 'zh' ? {coupang_auto:'Coupang 搜索框', coupang_related:'Coupang 搜索结果', coupang_expanded:'Coupang 自动补全覆盖', taobao:'淘宝'} : {coupang_auto:'쿠팡 검색창', coupang_related:'쿠팡 검색 결과', coupang_expanded:'쿠팡 자동완성 확장', taobao:'淘宝'};
       var src = (data.sources || []).map(function(x){ return labels[x] || x; }).join(' · ');
       if ($('srcSugNote')) $('srcSugNote').textContent = src ? tpl('suggSource', {s: src}) : '';
       var showAuto = showCoupang && auto.length > 0;
-      var showRelatedTitle = showCoupang && (auto.length > 0 || related.length > 0);
-      var showRelated = showCoupang && related.length > 0;
-      var showRelatedEmpty = showCoupang && !related.length && auto.length > 0;
+      var showRelatedTitle = showCoupang && (auto.length > 0 || relatedList.length > 0);
+      var showRelated = showCoupang && relatedList.length > 0;
+      var showRelatedEmpty = showCoupang && !relatedList.length && auto.length > 0;
+      var showExpandedNote = showCoupang && isExpanded;
       if ($('srcSugKrTitle')) $('srcSugKrTitle').classList.toggle('hidden', !showAuto);
       if ($('srcSugKr')) $('srcSugKr').classList.toggle('hidden', !showAuto);
       if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').classList.toggle('hidden', !showRelatedTitle);
       if ($('srcSugRelated')) $('srcSugRelated').classList.toggle('hidden', !showRelated);
+      if ($('srcSugExpandedNote')) $('srcSugExpandedNote').classList.toggle('hidden', !showExpandedNote);
       if ($('srcSugRelatedEmpty')) $('srcSugRelatedEmpty').classList.toggle('hidden', !showRelatedEmpty);
       if ($('srcSugZhTitle')) $('srcSugZhTitle').classList.toggle('hidden', !zh.length);
       if ($('srcSugZh')) $('srcSugZh').classList.toggle('hidden', !zh.length);
-      var anyCoupang = showCoupang && (auto.length > 0 || related.length > 0);
+      var anyCoupang = showCoupang && (auto.length > 0 || relatedList.length > 0);
       if ($('srcSugCopy')) $('srcSugCopy').classList.toggle('hidden', !anyCoupang);
     };
     try {
@@ -4580,8 +4590,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (!suggested) return;
     var auto = Array.isArray(suggested.coupang_auto) ? suggested.coupang_auto : (Array.isArray(suggested.kr) ? suggested.kr : []);
     var related = Array.isArray(suggested.coupang_related) ? suggested.coupang_related : [];
+    var expanded = Array.isArray(suggested.coupang_expanded) ? suggested.coupang_expanded : [];
     var out = [];
-    auto.concat(related).forEach(function(w){ if (w && out.indexOf(w) < 0) out.push(w); });
+    auto.concat(related, expanded).forEach(function(w){ if (w && out.indexOf(w) < 0) out.push(w); });
     if (!out.length) return;
     openCopy(t('sugCopyTitle'), t('copyHint'), out.join('\n'));
   }
@@ -5045,6 +5056,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   init();
 })();
 </script>
+
 
 
 <script id="suite-script">

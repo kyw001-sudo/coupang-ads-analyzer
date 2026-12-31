@@ -432,7 +432,8 @@
   .suite-tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(20,18,15,.12)}
   .suite-tabs button:active{transform:scale(.985)}
   .suite-pane{min-width:0}
-  #suiteMargin{background:transparent!important;padding:0!important}
+  #suiteMargin{background:#f3f6fb!important;padding:12px!important;border-radius:18px;color-scheme:light}
+  #suiteSourcing{background:#f3f6fb;padding:12px;border-radius:18px;color-scheme:light}
   #suiteMargin .wrap{max-width:none!important;padding:0!important;margin:0!important}
   #suiteMargin .m-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 8px}
   #suiteMargin .m-actions .btn{min-height:44px}
@@ -443,7 +444,7 @@
     #suiteMargin .m-actions{display:none!important}
     body{padding:0!important;background:#fff!important}
     main{max-width:none!important}
-    #suiteMargin{display:block!important}
+    #suiteMargin{display:block!important;background:#fff!important;padding:0!important;border-radius:0!important}
   }
 
 /* ===== Kpang sourcing workbench (scoped under #suiteSourcing) ===== */
@@ -583,6 +584,7 @@
 @media (max-width:480px){
   #suiteSourcing .src-review-stats{grid-template-columns:1fr}
   #suiteSourcing .src-head h2{font-size:20px}
+  #suiteMargin, #suiteSourcing{padding:10px!important;border-radius:15px}
 }
 @media print{
   #suiteSourcing{display:none!important}

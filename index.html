@@ -95,6 +95,7 @@
   table.t .muted{color:var(--muted)}
   table.t .red{color:var(--accent)}
   table.t .good{color:var(--good)}
+  table.t .warn{color:var(--warn)}
 
   .more{color:var(--muted);font-size:12px;margin-top:8px}
   .dlbtn{margin-top:10px;width:100%}
@@ -136,6 +137,11 @@
   .steps .n{flex:0 0 20px;height:20px;border-radius:50%;background:var(--chip);font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:1px}
   .err{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px}
   .note{background:var(--good-soft);color:var(--good);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px}
+  .warnbox{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:10px}
+  .warnbox b{font-weight:700}
+  .quality{margin-bottom:10px}
+  .quality .qitem{margin-top:5px}
+  .quality .qitem:first-child{margin-top:0}
   .guidebox{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg)}
   .guidebox summary{cursor:pointer;font-size:13px;font-weight:700;list-style:none}
   .guidebox summary::-webkit-details-marker{display:none}
@@ -143,6 +149,9 @@
   .guidebox[open] summary:before{content:"▾ "}
   .guidebox ol{margin:9px 0 4px;padding-left:19px;font-size:13px}
   .guidebox li{margin:5px 0}
+  .guidebox .terms{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+  .guidebox .terms b{display:block;margin-bottom:3px;color:var(--ink)}
+  .guidebox .terms ul{margin:4px 0 0;padding-left:18px}
   .profitcard{background:#172033;color:#fff;border-radius:18px;padding:15px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
   .profitcard .phead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .profitcard .ptitle{font-size:14px;font-weight:750}
@@ -826,16 +835,9 @@
   </section>
 
   <div id="errBox"></div>
-  <div id="dyn"></div>
 
   <section class="card hidden" id="settingsCard">
     <h2 id="setTitle"></h2>
-    <div class="setrow">
-      <label for="targetInput" id="targetLabel"></label>
-      <input type="number" id="targetInput" min="1" step="10" inputmode="numeric">
-    </div>
-    <p class="hint" id="targetHelp"></p>
-
     <div class="setrow bustrow">
       <label for="marginInput" id="marginLabel"></label>
       <input type="number" id="marginInput" min="0" max="99" step="0.1" inputmode="decimal">
@@ -843,23 +845,49 @@
     <p class="hint" id="marginHelp"></p>
     <p class="hint" id="marginSummary" style="font-weight:600"></p>
 
-    <details class="calcbox" id="calcBox">
-      <summary id="calcSummary"></summary>
-      <div class="mgrid">
-        <label class="field"><span id="mcPriceL"></span><input type="number" id="mcPrice" min="0" step="100" inputmode="numeric"></label>
-        <label class="field"><span id="mcCostL"></span><input type="number" id="mcCost" min="0" step="100" inputmode="numeric"></label>
-        <label class="field"><span id="mcFeeL"></span><input type="number" id="mcFee" min="0" step="0.1" inputmode="decimal"></label>
-        <label class="field"><span id="mcEtcL"></span><input type="number" id="mcEtc" min="0" step="100" inputmode="numeric"></label>
-        <label class="field"><span id="mcCouponL"></span><input type="number" id="mcCoupon" min="0" step="100" inputmode="numeric"></label>
+    <details class="calcbox" id="extraBox">
+      <summary id="extraSummary"></summary>
+      <div class="setrow">
+        <label for="targetInput" id="targetLabel"></label>
+        <input type="number" id="targetInput" min="1" step="10" inputmode="numeric">
       </div>
-      <div class="mout" id="mcOut"></div>
-      <button class="btn dlbtn" id="mcApply" type="button"></button>
-      <p class="hint" id="mcNote"></p>
-    </details>
+      <p class="hint" id="targetHelp"></p>
 
-    <label class="check"><input type="checkbox" id="vatCheck"> <span id="vatLabel"></span></label>
-    <button class="btn dlbtn" id="clearData" type="button"></button>
+      <details class="calcbox" id="ruleBox">
+        <summary id="ruleSummary"></summary>
+        <div class="setrow">
+          <label for="waiveClicksInput" id="ruleClicksL"></label>
+          <input type="number" id="waiveClicksInput" min="1" step="1" inputmode="numeric">
+        </div>
+        <div class="setrow">
+          <label for="waiveCostInput" id="ruleCostL"></label>
+          <input type="number" id="waiveCostInput" min="0" step="1000" inputmode="numeric">
+        </div>
+        <p class="hint" id="ruleHelp"></p>
+      </details>
+
+      <label class="check"><input type="checkbox" id="vatCheck"> <span id="vatLabel"></span></label>
+      <p class="hint" id="vatHelp"></p>
+
+      <details class="calcbox" id="calcBox">
+        <summary id="calcSummary"></summary>
+        <div class="mgrid">
+          <label class="field"><span id="mcPriceL"></span><input type="number" id="mcPrice" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span id="mcCostL"></span><input type="number" id="mcCost" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span id="mcFeeL"></span><input type="number" id="mcFee" min="0" step="0.1" inputmode="decimal"></label>
+          <label class="field"><span id="mcEtcL"></span><input type="number" id="mcEtc" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span id="mcCouponL"></span><input type="number" id="mcCoupon" min="0" step="100" inputmode="numeric"></label>
+        </div>
+        <div class="mout" id="mcOut"></div>
+        <button class="btn dlbtn" id="mcApply" type="button"></button>
+        <p class="hint" id="mcNote"></p>
+      </details>
+
+      <button class="btn dlbtn" id="clearData" type="button"></button>
+    </details>
   </section>
+
+  <div id="dyn"></div>
 
   <footer id="foot"></footer>
   </section>
@@ -1383,22 +1411,37 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       sample:"先看示例数据",
       guideSummary:"不会下载报表？看 3 步上手",
       guideSteps:[],
+      guideTermsTitle:"指标怎么读（计算·例子）",
+      guideTerms:[
+        "ROAS = 广告销售额 ÷ 广告费。300% 表示花 ₩1,000 带来 ₩3,000 广告销售额。",
+        "广告订单 = 顾客点击广告后 14 天内产生的订单（直接 + 间接），不是整店订单。",
+        "保本 ROAS = 100 ÷ 毛利率(%)。例如毛利率 25% → 保本 ROAS 400%。低于它就亏广告费。",
+        "烧钱词 = 14 天广告订单 0，且点击或广告费超过门槛；没到门槛的词只放进「先观察」。",
+        "预计净利 = 广告销售额 × 毛利率 − 广告费（按当前 VAT 开关口径）；不含自然订单。",
+        "报告里的转化销售额可能是优惠券·折扣·取消前口径，实际结算请以 Wing 为准。"
+      ],
       guideNote:"建议导出至少 7 天；只读取你上传的文件。",
-      guideStepList:["Wing → 广告管理 → 广告报告：下载含「关键词」的每日 .xlsx（标准结构：广告活动 > 广告组 > 商品 > 关键词）。", "上传后先看「0 广告订单烧钱词」「低效词」，直接复制否定关键词到 Wing。", "填上毛利率（可选），立刻看到保本 ROAS、广告后净利和该砍 / 该加的计划。"],
+      warnNoDate:"没有找到日期列或日期为空，已把整份报表当作一个合计期间分析。想要每日趋势请上传「每日」报告。",
+      guideStepList:["Wing → 广告管理 → 广告报告：下载含「关键词」的每日 .xlsx（标准结构：广告活动 > 广告组 > 商品 > 关键词，并包含 14 日或 1 日的订单数·销售额列）。", "上传后先看「0 广告订单烧钱词」「低效词」，直接复制否定关键词到 Wing。", "填上毛利率（可选），立刻看到保本 ROAS、广告后净利和该砍 / 该加的计划。"],
       uploadHint:"文件只在你的手机里解析，不会上传到任何服务器。上传后会保存在这个浏览器里，下次打开还在。",
       sampleTag:"示例数据（虚构）",
       myReport:"我的报告",
       period:"期间", rowCount:"行", kwCount:"个关键词",
       kCost:"广告费", kSales:"广告销售额 (14日)", kRoas:"ROAS", kImp:"曝光数", kClick:"点击数",
       kOrder:"广告订单数 (14日)", kCpa:"CPA (每广告订单成本)", kWaste:"0 广告订单关键词花费",
-      kCostSub:"含 VAT", kSalesSub:"14日归因", kRoasSub:"含 VAT",
+      kCostSub:"含 VAT", kSalesSub:"14日归因", kRoasSub:"含 VAT", kRoasSubReport:"报表值",
       kImpSub:"CTR", kClickSub:"CPC", kOrderSub:"CVR", kCpaSub:"广告费 ÷ 广告订单数", kWasteSub:"占广告费",
-      orderNote:"「广告订单」= 顾客点击广告后 14 天内产生的订单（含直接 + 间接），不是店铺全部订单。",
+      orderNote:"「广告订单」= 顾客点击广告后 14 天内产生的订单（含直接 + 间接），不是店铺全部订单。转化销售额可能是优惠券·折扣·取消前的口径，实际结算请以 Wing 为准。",
       insightTitle:"一眼结论",
       wasteTitle:"花广告费却 0 广告订单的关键词",
       wasteDesc: function(n,c){ return n + " 个关键词花了 " + c + "，14 天内一笔广告订单都没有。建议加进「否定关键词」。"; },
       wasteEmpty:"没有达到门槛、14 天内广告订单为 0 的关键词。",
-      wasteRule:"判定门槛：点击 ≥ 10 次或广告费 ≥ ₩10,000，避免把刚开的新词误判。",
+      wasteRule:function(c,v){ return "判定门槛：点击 ≥ " + int(c) + " 次或广告费 ≥ " + won(v) + "，避免把刚开的新词误判。"; },
+      ruleSummary:"修改判定门槛（默认：点击 10 次 · 广告费 ₩10,000）",
+      ruleClicksL:"最少点击次数", ruleCostL:"最少广告费 (₩)",
+      ruleHelp:"超过任意一个门槛且 14 天内广告订单为 0 的关键词，会被归为「烧钱词」；没到门槛的放进「先观察」。新活动可先把门槛调高。",
+      smallSample:"样本较少",
+      smallSkip:function(n){ return "有 " + n + " 个关键词数据还少（点击、广告费少且只有 1 单），没有放进自动加减建议。"; },
       watchTitle:"数据还少，先观察的关键词",
       watchDesc:"有花费、0 广告订单，但还没到判定门槛。先观察，别急着否定。",
       copyNeg:"复制否定关键词",
@@ -1418,19 +1461,19 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       optTitle:"选项 ID 表现",
       optDesc:"按广告报表里的选项 ID 汇总。同一个商品有多个颜色 / 尺寸时，先看哪个选项在烧钱。",
       thOption:"选项 ID",
-      profitNote:"预计净利 = 广告销售额 × 毛利率 − 广告费（含 10% VAT）；没算自然订单，仅作广告盈亏参考。",
+      profitNote:function(v){ return v ? "预计净利 = 广告销售额 × 毛利率 − 广告费（含 10% VAT）；没算自然订单，仅作广告盈亏参考。" : "预计净利 = 广告销售额 × 毛利率 − 广告费（按报表值，VAT 另计）；没算自然订单，仅作广告盈亏参考。"; },
       npTitle:"广告后利润体检",
       npProfit:"预计广告后净利",
-      npProfitSub:"广告销售额 × 毛利率 − 广告费含VAT",
+      npProfitSub:function(v){ return v ? "广告销售额 × 毛利率 − 广告费（含 VAT）" : "广告销售额 × 毛利率 − 广告费（报表值）"; },
       npBe:"保本 ROAS",
       npBeSub:function(m){ return "毛利率 " + m + "% 对应的保本线"; },
-      npActual:"实际 ROAS（含VAT）",
-      npActualSub:"广告销售额 ÷ 广告费×1.1",
+      npActual:function(v){ return v ? "实际 ROAS（含 VAT）" : "实际 ROAS（按报表广告费）"; },
+      npActualSub:function(v){ return v ? "广告销售额 ÷ 广告费×1.1" : "广告销售额 ÷ 广告费"; },
       npGap:"距保本线",
       npGapSub:function(g){ return (g >= 0 ? "高于保本 " : "低于保本 ") + pct(Math.abs(g)); },
       npBadgeBad:"低于保本 · 广告在亏钱",
       npBadgeGood:"高于保本 · 广告有利润",
-      npNote:"净利按广告费含 10% VAT 估算；毛利率是广告费之前的毛利，未含自然订单。",
+      npNote:function(v){ return (v ? "净利按广告费含 10% VAT 估算；" : "净利按报表广告费估算（VAT 另计）；") + "毛利率是广告费之前的毛利，未含自然订单。转化销售额可能是优惠券·折扣·取消前的口径，实际结算请以 Wing 为准。"; },
       insWatch:function(n,c){ return "另有 " + n + " 个关键词花了 " + c + " 但数据还少，先观察。"; },
       recheckNote:"执行后 3～7 天，再从 Wing 下载同一张报表上传复测。",
       goldTitle:"黄金关键词",
@@ -1443,9 +1486,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       trendTitle:"每日趋势", trendCost:"广告费", trendSales:"广告销售额",
       thKeyword:"关键词", thCampaign:"活动", thCost:"广告费", thClicks:"点击", thCtr:"点击率",
       thOrders:"广告订单", thSales:"销售额", thRoas:"ROAS", thProduct:"商品", thType:"类型", thShare:"广告费占比",
-      setTitle:"设置", targetLabel:"目标 ROAS (%)",
-      targetHelp:"ROAS 低于这个值的关键词会被归为低效。",
-      vatLabel:"广告费按含 VAT（×1.1）对比",
+      setTitle:"设置 — 填上毛利率，就能看到利润", targetLabel:"目标 ROAS (%)",
+      targetHelp:"ROAS 低于这个值的关键词会被归为低效。如果保本 ROAS 更高，会以保本 ROAS 为准。",
+      vatLabel:"广告费按含 VAT（×1.1）计算",
+      targetHelpShort:"低于目标 ROAS 的关键词归为低效；保本 ROAS 更高时，以保本线为准。",
       dlCsv:"下载排除关键词清单 (CSV)",
       clearData:"删除我的报告（回到示例数据）",
       foot:"根据上传的广告报告自动分析，仅供参考。ROAS = 14日广告销售额 ÷ 广告费。文中「订单」均指广告点击后 14 天内产生的广告订单（直接 + 间接）。",
@@ -1455,7 +1499,17 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       errNoHeader:"没找到广告报告的列（노출수·클릭수·광고비…）。请上传酷澎广告中心「맞춤 보고서」下载的 .xlsx。",
       errRead:"文件读不出来。请确认是广告中心下载的 .xlsx 报告。",
       errSave:"已分析，但没能保存到浏览器里（可能是无痕模式或存储空间不足）。",
-      insRoas: function(r,t,ok){ return "整体 ROAS " + r + "，" + (ok ? "达标" : "低于目标") + "（目标 " + t + "%）。"; },
+      errNoMetrics:"没找到广告订单·销售额列。请在 Wing 下载包含「总订单数(14日)」「总转化销售额(14日)」（或 1 日）的广告报表。",
+      errNoRows:"报表里没有可以分析的数据行。请确认下载的是每日广告报表。",
+      warnOneDay:"这份报表没有 14 天转化列，已按 1 天转化口径分析。结果可能不同，建议再用含 14 天转化列的报表确认一次。",
+      warnNoKeyword:"这份报表没有关键词列或没有关键词行，所以关键词分析是空的。请上传包含关键词的报表。",
+      warnShort:function(n){ return "报表期间只有 " + n + " 天，数据较少。建议用 7 天以上的报表再复查。"; },
+      basisMeta:function(d,v){ return d + "天转化基准 · 广告费 " + (v ? "含 VAT" : "按报表值（VAT 另计）"); },
+      extraSummary:"其他设置：目标 ROAS · VAT · 判定门槛 · 毛利率计算器",
+      vatHelp:"不勾选时按 Wing 报表的广告费计算；勾选后广告费×1.1，ROAS、盈亏和自动建议会一起按含 VAT 计算。",
+      noWasteTitle:"先上传或看示例",
+      qualityTitle:"分析前请先确认",
+      insRoas: function(r,t,ok,v){ return "整体 ROAS " + r + (v ? "（广告费含 VAT）" : "") + "，" + (ok ? "达标" : "低于目标") + "（目标 " + t + "%）。"; },
       insWaste: function(n,c,s){ return "有 " + n + " 个关键词 14 天内广告订单为 0，共花了 " + c + "（占广告费 " + s + "）。"; },
       insGold: function(n,k,r){ return "黄金关键词 " + n + " 个 — 最高「" + k + "」ROAS " + r + "。"; },
       marginLabel:"毛利率 (%)",
@@ -1473,7 +1527,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       mcOut:function(v,r,be,neg){ return "每件毛利 <b class=\"" + (neg?'neg':'pos') + "\">" + v + "</b>（" + r + "）" + (neg ? " · 卖一件亏一件" : (be ? "<br>保本 ROAS <b>" + be + "</b>" : "")); },
       mcApply:function(r){ return "把 " + r + " 应用到分析"; },
       mcNote:"VAT、退款等未计入的简化计算，仅供参考。",
-      actionTitle:"🤖 自动广告设置建议",
+      actionTitle:"✅ 今日行动清单 — 自动广告设置建议",
+      dlFullCsv:"下载全部关键词诊断 CSV",
+      repTag:"代表词候选",
+      repNote:function(n){ return "有 " + n + " 个词和商品名/广告活动名重叠，可能是代表词。先别急着全部否定，可以放到手动广告低出价继续观察。"; },
       actionDesc:"根据毛利率，按优先级找出该收手、该加码的商品和关键词。",
       actLoss:function(n,amt){ return "亏损商品 " + n + " 个 · 预计利润 " + amt + " → 减少预算或调低出价"; },
       actZero:function(n,amt){ return "广告订单 0 的关键词 " + n + " 个 · 花费 " + amt + " → 加进否定关键词"; },
@@ -1500,8 +1557,18 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       upload:"광고 보고서 엑셀 올리기",
       sample:"샘플 데이터 보기",
       guideSummary:"보고서 받는 법 · 3단계로 시작하기",
-      guideStepList:["Wing → 광고관리 → 광고보고서: 키워드가 들어간 일별 .xlsx 다운로드 (캠페인 > 광고그룹 > 상품 > 키워드).", "올린 뒤 「광고 주문 0건 키워드」와 「저효율 키워드」를 보고, 제외 키워드를 Wing에 바로 붙여 넣기.", "마진율을 넣으면 손익분기 ROAS, 광고 후 순익, 줄일 것 / 키울 것이 바로 나옵니다."],
+      guideStepList:["Wing → 광고관리 → 광고보고서: 키워드가 들어간 일별 .xlsx 다운로드 (캠페인 > 광고그룹 > 상품 > 키워드, 14일 또는 1일 주문수·매출액 열 포함).", "올린 뒤 「광고 주문 0건 키워드」와 「저효율 키워드」를 보고, 제외 키워드를 Wing에 바로 붙여 넣기.", "마진율을 넣으면 손익분기 ROAS, 광고 후 순익, 줄일 것 / 키울 것이 바로 나옵니다."],
+      guideTermsTitle:"지표 읽는 법 (계산·예시)",
+      guideTerms:[
+        "ROAS = 광고 매출 ÷ 광고비. 300%는 광고비 ₩1,000으로 광고 매출 ₩3,000을 만든 뜻이에요.",
+        "광고 주문 = 고객이 광고를 클릭한 뒤 14일 안에 생긴 주문(직접 + 간접). 쿠팡 전체 주문이 아니에요.",
+        "손익분기 ROAS = 100 ÷ 마진율(%). 마진율 25%면 손익분기 ROAS 400%. 이보다 낮으면 광고비에서 손해예요.",
+        "소진 키워드 = 14일 광고 주문 0건이면서 클릭 또는 광고비가 판정 기준을 넘은 키워드. 기준 전이면 「지켜볼 키워드」로 남겨요.",
+        "예상 순익 = 광고 매출 × 마진율 − 광고비(현재 VAT 설정 기준). 자연 주문은 빼고 광고 손익만 본 값이에요.",
+        "보고서의 전환 매출은 쿠폰·할인·취소 반영 전 값일 수 있어요. 실제 정산은 Wing에서 확인하세요."
+      ],
       guideNote:"7일 이상 기간으로 받는 걸 권장해요. 올린 파일만 읽습니다.",
+      warnNoDate:"날짜 열이 없거나 비어 있어, 보고서 전체를 하나의 합계 기간으로 보고 분석했어요. 일별 추이를 보려면 「일별」 보고서를 올려 주세요.",
       guideSteps:[],
       uploadHint:"파일은 이 브라우저 안에서만 처리되고 어디로도 전송되지 않아요. 올리면 이 브라우저에 저장되어 다음에 열어도 그대로 있어요.",
       sampleTag:"샘플 데이터 (가상)",
@@ -1509,14 +1576,19 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       period:"기간", rowCount:"행", kwCount:"개 키워드",
       kCost:"광고비", kSales:"광고 매출 (14일)", kRoas:"ROAS", kImp:"노출수", kClick:"클릭수",
       kOrder:"광고 주문수 (14일)", kCpa:"CPA (광고 주문당 비용)", kWaste:"광고 주문 0건 키워드 광고비",
-      kCostSub:"VAT 포함", kSalesSub:"14일 기준", kRoasSub:"VAT 포함",
+      kCostSub:"VAT 포함", kSalesSub:"14일 기준", kRoasSub:"VAT 포함", kRoasSubReport:"보고서 값",
       kImpSub:"CTR", kClickSub:"CPC", kOrderSub:"CVR", kCpaSub:"광고비 ÷ 광고 주문수", kWasteSub:"광고비의",
-      orderNote:"「광고 주문」은 고객이 광고를 클릭한 뒤 14일 안에 한 주문(직접 + 간접)이에요. 쿠팡 전체 주문이 아니에요.",
+      orderNote:"「광고 주문」은 고객이 광고를 클릭한 뒤 14일 안에 한 주문(직접 + 간접)이에요. 쿠팡 전체 주문이 아니에요. 전환 매출은 쿠폰·할인·취소 반영 전 값일 수 있어 실제 정산은 Wing 기준으로 확인하세요.",
       insightTitle:"한눈에 결론",
       wasteTitle:"광고비만 쓰고 광고 주문 0건인 키워드",
       wasteDesc: function(n,c){ return n + "개 키워드가 " + c + "을 쓰고 14일 안에 광고 주문이 0건이에요. '제외 키워드'에 넣을 만해요."; },
       wasteEmpty:"기준을 넘으면서 14일 안에 광고 주문이 0건인 키워드가 없어요.",
-      wasteRule:"판정 기준: 클릭 ≥ 10회 또는 광고비 ≥ ₩10,000 — 새로 시작한 키워드를 함부로 제외하지 않도록.",
+      wasteRule:function(c,v){ return "판정 기준: 클릭 ≥ " + int(c) + "회 또는 광고비 ≥ " + won(v) + " — 새로 시작한 키워드를 함부로 제외하지 않도록."; },
+      ruleSummary:"판정 기준 바꾸기 (기본: 클릭 10회 · 광고비 ₩10,000)",
+      ruleClicksL:"최소 클릭 수", ruleCostL:"최소 광고비 (₩)",
+      ruleHelp:"둘 중 하나라도 넘고 14일 안에 광고 주문이 0건이면 「소진 키워드」로 분류해요. 기준 전이면 「지켜볼 키워드」로 남겨요. 새 캠페인은 기준을 높게 잡아 보세요.",
+      smallSample:"표본 적음",
+      smallSkip:function(n){ return "클릭·광고비가 적고 주문이 1건뿐인 키워드 " + n + "개는 표본이 적어 자동 추천에서 뺐어요."; },
       watchTitle:"아직 데이터가 적어 지켜볼 키워드",
       watchDesc:"광고비는 썼지만 주문이 0건이고, 아직 판정 기준 전이에요. 조금 더 지켜보세요.",
       copyNeg:"제외 키워드 복사",
@@ -1536,19 +1608,19 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       optTitle:"옵션 ID별 성과",
       optDesc:"광고 보고서의 옵션 ID로 묶었어요. 색상·사이즈가 여러 개면 어느 옵션이 돈을 쓰는지 먼저 보세요.",
       thOption:"옵션 ID",
-      profitNote:"예상 순익 = 광고 매출 × 마진율 − 광고비(부가세 10% 포함). 자연 주문은 빼고 광고 손익만 본 참고값이에요.",
+      profitNote:function(v){ return v ? "예상 순익 = 광고 매출 × 마진율 − 광고비(부가세 10% 포함). 자연 주문은 빼고 광고 손익만 본 참고값이에요." : "예상 순익 = 광고 매출 × 마진율 − 광고비(보고서 값, 부가세 별도). 자연 주문은 빼고 광고 손익만 본 참고값이에요."; },
       npTitle:"광고 후 수익 점검",
       npProfit:"예상 광고 후 순익",
-      npProfitSub:"광고 매출 × 마진율 − 광고비 VAT 포함",
+      npProfitSub:function(v){ return v ? "광고 매출 × 마진율 − 광고비(부가세 포함)" : "광고 매출 × 마진율 − 광고비(보고서 값)"; },
       npBe:"손익분기 ROAS",
       npBeSub:function(m){ return "마진율 " + m + "% 기준 손익분기"; },
-      npActual:"실제 ROAS (부가세 포함)",
-      npActualSub:"광고 매출 ÷ 광고비×1.1",
+      npActual:function(v){ return v ? "실제 ROAS (부가세 포함)" : "실제 ROAS (보고서 광고비 기준)"; },
+      npActualSub:function(v){ return v ? "광고 매출 ÷ 광고비×1.1" : "광고 매출 ÷ 광고비"; },
       npGap:"손익분기와 차이",
       npGapSub:function(g){ return (g >= 0 ? "손익분기보다 " : "손익분기보다 ") + pct(Math.abs(g)) + (g >= 0 ? " 높음" : " 낮음"); },
       npBadgeBad:"손익분기 미달 · 광고가 적자",
       npBadgeGood:"손익분기 이상 · 광고에 이익",
-      npNote:"순익은 광고비 부가세 10%를 포함해 추정했어요. 마진율은 광고비 전 마진이고 자연 주문은 빠져 있어요.",
+      npNote:function(v){ return (v ? "순익은 광고비 부가세 10%를 포함해 추정했어요." : "순익은 보고서 광고비 기준으로 추정했어요(부가세 별도).") + " 마진율은 광고비 전 마진이고 자연 주문은 빠져 있어요. 전환 매출은 쿠폰·할인·취소 반영 전 값일 수 있어 실제 정산은 Wing 기준으로 확인하세요."; },
       insWatch:function(n,c){ return n + "개 키워드가 " + c + "을 썼지만 데이터가 적어 아직 지켜보는 중이에요."; },
       recheckNote:"조정한 뒤 3~7일 지나 같은 보고서를 다시 받아 재점검하세요.",
       goldTitle:"황금 키워드",
@@ -1561,9 +1633,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       trendTitle:"일별 추이", trendCost:"광고비", trendSales:"광고 매출",
       thKeyword:"키워드", thCampaign:"캠페인", thCost:"광고비", thClicks:"클릭", thCtr:"클릭률",
       thOrders:"광고 주문", thSales:"매출", thRoas:"ROAS", thProduct:"상품", thType:"유형", thShare:"광고비 비중",
-      setTitle:"설정", targetLabel:"목표 ROAS (%)",
-      targetHelp:"이 값보다 낮은 키워드는 저효율로 분류돼요.",
-      vatLabel:"광고비를 VAT 포함(×1.1)으로 비교",
+      setTitle:"설정 — 마진율만 넣으면 수익까지 보여요", targetLabel:"목표 ROAS (%)",
+      targetHelp:"이 값보다 낮은 키워드는 저효율로 분류돼요. 손익분기 ROAS가 더 높으면 손익분기를 기준으로 씁니다.",
+      vatLabel:"광고비를 VAT 포함(×1.1)으로 계산",
       dlCsv:"제외 키워드 목록 CSV 받기",
       clearData:"내 보고서 삭제 (샘플로 돌아가기)",
       foot:"업로드한 광고 보고서를 자동 분석한 참고용 결과예요. ROAS = 14일 광고 매출 ÷ 광고비. 여기서 「주문」은 모두 광고 클릭 후 14일 안에 생긴 광고 주문(직접 + 간접)이에요.",
@@ -1573,7 +1645,17 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       errNoHeader:"광고 보고서 형식이 아니에요(노출수·클릭수·광고비 열을 못 찾았어요). 쿠팡 광고센터 '맞춤 보고서'에서 받은 .xlsx를 올려 주세요.",
       errRead:"파일을 읽지 못했어요. 광고센터에서 받은 .xlsx 파일인지 확인해 주세요.",
       errSave:"분석은 됐지만 브라우저에 저장하지 못했어요(시크릿 모드일 수 있어요).",
-      insRoas: function(r,t,ok){ return "전체 ROAS " + r + " — 목표 " + t + "% " + (ok ? "충족" : "미달") + "."; },
+      errNoMetrics:"광고 주문·매출 열을 찾지 못했어요. Wing에서 '총 주문수(14일)'·'총 전환 매출액(14일)'(또는 1일) 열이 있는 보고서를 받아 주세요.",
+      errNoRows:"보고서에 분석할 데이터 행이 없어요. 일별 광고 보고서인지 확인해 주세요.",
+      warnOneDay:"이 보고서에는 14일 전환 열이 없어 1일 전환 기준으로 분석했어요. 결과가 달라질 수 있으니 14일 전환 열이 포함된 보고서로 다시 확인해 주세요.",
+      warnNoKeyword:"이 보고서에는 키워드 열이 없거나 키워드 행이 없어 키워드 분석이 비어 있어요. 키워드가 포함된 보고서를 받아 주세요.",
+      warnShort:function(n){ return "보고서 기간이 " + n + "일로 짧아요. 7일 이상 데이터로 다시 보는 게 더 정확해요."; },
+      basisMeta:function(d,v){ return d + "일 전환 기준 · 광고비 " + (v ? "VAT 포함" : "보고서 값(VAT 별도)"); },
+      extraSummary:"추가 설정 — 목표 ROAS · VAT · 판정 기준 · 마진 계산기",
+      vatHelp:"끄면 Wing 보고서의 광고비 그대로, 켜면 광고비×1.1로 ROAS·손익·자동 추천을 모두 계산해요.",
+      noWasteTitle:"먼저 보고서를 올리거나 샘플을 봐 주세요",
+      qualityTitle:"분석 전에 확인해 주세요",
+      insRoas: function(r,t,ok,v){ return "전체 ROAS " + r + (v ? "(광고비 VAT 포함)" : "") + " — 목표 " + t + "% " + (ok ? "충족" : "미달") + "."; },
       insWaste: function(n,c,s){ return "14일 안에 광고 주문이 0건인 키워드 " + n + "개가 " + c + "을 썼어요 (광고비의 " + s + ")."; },
       insGold: function(n,k,r){ return "황금 키워드 " + n + "개 — 최고는 「" + k + "」 ROAS " + r + "."; },
       marginLabel:"마진율 (%)",
@@ -1591,7 +1673,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       mcOut:function(v,r,be,neg){ return "개당 마진 <b class=\"" + (neg?'neg':'pos') + "\">" + v + "</b> (" + r + ")" + (neg ? " · 팔수록 손해" : (be ? "<br>손익분기 ROAS <b>" + be + "</b>" : "")); },
       mcApply:function(r){ return "이 마진율 " + r + " 분석에 적용"; },
       mcNote:"VAT·환불까지 넣지 않은 단순 계산이에요. 참고용입니다.",
-      actionTitle:"🤖 자동 광고 세팅 추천",
+      actionTitle:"✅ 오늘 할 일 — 자동 광고 세팅 추천",
+      dlFullCsv:"전체 키워드 진단 CSV 받기",
+      repTag:"대표 후보",
+      repNote:function(n){ return "상품명·캠페인명과 겹치는 키워드 " + n + "개는 대표 후보예요. 한 번에 다 빼기보다 수동 광고로 분리해 저입찰로 지켜보세요."; },
       actionDesc:"마진율을 기준으로 '줄일 것'과 '키울 것'을 우선순위대로 골랐어요.",
       actLoss:function(n,amt){ return "적자 상품 " + n + "개 · 예상 순익 " + amt + " → 광고 축소·입찰가 인하"; },
       actZero:function(n,amt){ return "광고 주문 0건 키워드 " + n + "개 · 광고비 " + amt + " → 제외 키워드에 등록"; },
@@ -1614,7 +1699,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     }
   };
 
-  var state = { lang:"zh", target:300, vat:false, marginPct:0, productMargins:{}, calc:{price:"",cost:"",fee:"10.8",etc:"",coupon:""} };
+  var state = { lang:"zh", target:300, vat:false, marginPct:0, productMargins:{}, calc:{price:"",cost:"",fee:"10.8",etc:"",coupon:""}, waiveClicks:10, waiveCost:10000 };
   var DATA = null;        // {snap, source:'sample'|'me', filename}
   var SAMPLE_SNAP = null; // built once from window.SAMPLE_ROWS
 
@@ -1626,6 +1711,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function pct(n){ var v = Math.round((n||0)*10)/10; return v.toLocaleString('ko-KR') + '%'; }
   function int(n){ return NF.format(Math.round(n||0)); }
   function L(){ return I18N[state.lang]; }
+  function attrDays(){ return (DATA && DATA.snap && DATA.snap.meta && DATA.snap.meta.attrDays === 1) ? 1 : 14; }
+  function dayText(s){ var d = attrDays(); if (d === 14) return s; return String(s).replace(/14(?=\s*(?:일|日|天))/g, String(d)); }
 
   var MC_IDS = {price:'mcPrice', cost:'mcCost', fee:'mcFee', etc:'mcEtc', coupon:'mcCoupon'};
   function loadMarginState(){
@@ -1656,8 +1743,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function num(v){
     if (typeof v === 'number') return isFinite(v) ? v : 0;
     if (v == null) return 0;
-    var s = String(v).replace(/,/g,'').replace(/%/g,'').replace(/\s/g,'').trim();
-    if (!s || s === '-') return 0;
+    var s = String(v).replace(/,/g,'').replace(/%/g,'').replace(/[₩원¥$￥\s]/g,'').trim();
+    if (!s || s === '-' || s === '–' || s === '—') return 0;
+    if (/^\(.*\)$/.test(s)) s = '-' + s.slice(1, -1);
     var n = parseFloat(s);
     return isFinite(n) ? n : 0;
   }
@@ -1687,26 +1775,26 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   /* ---------- parse xlsx matrix ---------- */
   var FIELD_RULES = {
     date:['날짜','일자','date','日期'],
-    campaign:['캠페인이름','캠페인명','campaignname','campaign'],
-    ctype:['캠페인유형','광고유형'],
-    group:['광고그룹','adgroup'],
-    product:['광고집행상품명','상품명','productname'],
-    optionId:['광고집행옵션id','옵션id','optionid'],
-    placement:['광고노출지면','노출지면','노출영역','placement'],
-    keyword:['키워드','keyword'],
-    impressions:['노출수','impressions'],
-    clicks:['클릭수','clicks'],
-    ctr:['클릭률','ctr'],
-    cost:['광고비','adspend'],
-    orders1:['총주문수(1일)','주문수(1일)'],
-    qty1:['총판매수량(1일)','판매수량(1일)'],
-    sales1:['총전환매출액(1일)','전환매출액(1일)'],
-    orders14:['총주문수(14일)','주문수(14일)'],
-    qty14:['총판매수량(14일)','판매수량(14일)'],
-    sales14:['총전환매출액(14일)','전환매출액(14일)'],
-    direct14:['직접전환매출액(14일)'],
-    indirect14:['간접전환매출액(14일)'],
-    roas14:['광고수익률(14일)','광고수익률']
+    campaign:['캠페인이름','캠페인명','campaignname','campaign','广告活动名称','广告系列名称'],
+    ctype:['캠페인유형','광고유형','캠페인타입','campaigntype'],
+    group:['광고그룹','adgroup','广告组'],
+    product:['광고집행상품명','상품명','productname','商品名称','商品名'],
+    optionId:['광고집행옵션id','옵션id','optionid','选项id','选项编号'],
+    placement:['광고노출지면','노출지면','노출영역','placement','广告展示位置','展示位置'],
+    keyword:['키워드','검색어','keyword','关键词'],
+    impressions:['노출수','impressions','曝光数','展示数','曝光量'],
+    clicks:['클릭수','clicks','点击数','点击量'],
+    ctr:['클릭률','ctr','点击率'],
+    cost:['광고비','광고비용','adspend','广告费','广告花费'],
+    orders1:['총주문수(1일)','주문수(1일)','orders(1day)','总订单数(1日)','订单数(1日)'],
+    qty1:['총판매수량(1일)','판매수량(1일)','总销量(1日)','销售数量(1日)'],
+    sales1:['총전환매출액(1일)','전환매출액(1일)','총매출액(1일)','매출액(1일)','总转化销售额(1日)','转化销售额(1日)'],
+    orders14:['총주문수(14일)','주문수(14일)','orders(14day)','总订单数(14日)','订单数(14日)'],
+    qty14:['총판매수량(14일)','판매수량(14일)','总销量(14日)','销售数量(14日)'],
+    sales14:['총전환매출액(14일)','전환매출액(14일)','총매출액(14일)','매출액(14일)','总转化销售额(14日)','转化销售额(14日)'],
+    direct14:['직접전환매출액(14일)','直接转化销售额(14日)'],
+    indirect14:['간접전환매출액(14일)','间接转化销售额(14日)'],
+    roas14:['광고수익률(14일)','광고수익률','roas','广告回报率(14日)','广告收益率(14日)']
   };
 
   function detectHeader(matrix){
@@ -1740,18 +1828,26 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var h = detectHeader(matrix);
     if (!h) throw new Error('NO_HEADER');
     var map = h.map;
+    var has14 = map.orders14 !== undefined && map.sales14 !== undefined;
+    var has1 = map.orders1 !== undefined && map.sales1 !== undefined;
+    if (!has14 && !has1) throw new Error('NO_METRICS');
+    var use1 = !has14 && has1;
     var rows = [];
     for (var i = h.idx + 1; i < matrix.length; i++){
       var r = matrix[i] || [];
       var g = (function(rr, mm){ return function(f){ return mm[f] === undefined ? '' : rr[mm[f]]; }; })(r, map);
       var campaign = cleanStr(g('campaign'));
-      if (/^(합계|총계|total)$/i.test(campaign)) continue;
+      if (/^(합계|총계|전체|소계|total|grandtotal|合计|总计)$/i.test(campaign)) continue;
       var date = toDateStr(g('date'));
       var kw = cleanStr(g('keyword'));
       var placement = cleanStr(g('placement'));
       var imp = num(g('impressions')), clicks = num(g('clicks')), cost = num(g('cost'));
       if (!date && !campaign && !imp && !clicks && !cost) continue;
       if (!imp && !clicks && !cost) continue;
+      var orders = use1 ? num(g('orders1')) : num(g('orders14'));
+      var sales = use1 ? num(g('sales1')) : num(g('sales14'));
+      var qty = use1 ? num(g('qty1')) : num(g('qty14'));
+      var roas = use1 ? (cost ? sales / cost * 100 : 0) : num(g('roas14'));
       rows.push({
         date: date,
         campaign: campaign,
@@ -1763,23 +1859,24 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         keyword: kw,
         imp: imp, clicks: clicks, ctr: num(g('ctr')), cost: cost,
         orders1: num(g('orders1')), qty1: num(g('qty1')), sales1: num(g('sales1')),
-        orders14: num(g('orders14')), qty14: num(g('qty14')), sales14: num(g('sales14')),
-        direct14: num(g('direct14')), indirect14: num(g('indirect14')), roas14: num(g('roas14'))
+        orders14: orders, qty14: qty, sales14: sales,
+        direct14: use1 ? 0 : num(g('direct14')), indirect14: use1 ? 0 : num(g('indirect14')), roas14: roas
       });
     }
     if (!rows.length) throw new Error('NO_ROWS');
-    return {rows: rows, header: h};
+    return {rows: rows, header: h, attrDays: use1 ? 1 : 14, hasKeywordCol: map.keyword !== undefined};
   }
 
   function parseWorkbook(buf){
     var wb = XLSX.read(buf, {type:'array', cellDates:true});
+    var lastErr = null;
     for (var i=0;i<wb.SheetNames.length;i++){
       var ws = wb.Sheets[wb.SheetNames[i]];
       if (!ws) continue;
       var matrix = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, blankrows:true, defval:''});
-      try { var p = parseMatrix(matrix); if (p) return p; } catch(e){}
+      try { var p = parseMatrix(matrix); if (p) return p; } catch(e){ lastErr = e; }
     }
-    throw new Error('NO_HEADER');
+    throw lastErr || new Error('NO_HEADER');
   }
 
   /* ---------- analysis -> compact snapshot ---------- */
@@ -1809,13 +1906,12 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     m.forEach(function(rs, name){ var s = summarize(rs); s.name = name; out.push(s); });
     return out;
   }
-  function effRoasOf(o){ return (state.vat && o.cost) ? (o.sales14||0)/(o.cost*1.1)*100 : (o.roas||0); }
+  function effRoasOf(o){ return o.cost ? (o.sales14||0)/(o.cost*(state.vat?1.1:1))*100 : 0; }
   function effRoas(k){ return effRoasOf(k); }
-  function adCostOf(o){ return state.vat ? (o.cost||0)*1.1 : (o.cost||0); }
-  function adCostActual(o){ return (o.cost||0)*1.1; }
-  function estProfit(o, m){ if (m === undefined) m = marginForProduct(o); return m > 0 ? (o.sales14||0)*(m/100) - adCostActual(o) : 0; }
-  var WAIVE_CLICKS = 10, WAIVE_COST = 10000;
-  function isProvenZero(k){ return k && k.orders14 <= 0 && k.cost > 0 && (k.clicks >= WAIVE_CLICKS || k.cost >= WAIVE_COST); }
+  function adCostOf(o){ return (o.cost||0)*(state.vat?1.1:1); }
+  function estProfit(o, m){ if (m === undefined) m = marginForProduct(o); return m > 0 ? (o.sales14||0)*(m/100) - adCostOf(o) : 0; }
+  function isProvenZero(k){ return k && k.orders14 <= 0 && k.cost > 0 && (k.clicks >= state.waiveClicks || k.cost >= state.waiveCost); }
+  function isEnoughData(o){ return !!o && ((o.clicks||0) >= state.waiveClicks || (o.orders14||0) >= 2 || (o.cost||0) >= state.waiveCost); }
   var TOKEN_HINTS = { '저렴': '便宜', '가성비': '性价比', '무료배송': '免运费', '대용량': '大容量', '미니': '迷你', '세트': '套装', '남성': '男款', '여성': '女款', '아동': '儿童', '유아': '幼儿', '자동': '自动', '휴대용': '便携', '방수': '防水', '리필': '替换装', '정품': '正品', '선물': '礼物', '특가': '特价', '할인': '折扣', '가정용': '家用', '업소용': '商用', '무선': '无线', '유선': '有线', '소형': '小型', '대형': '大型', '수납': '收纳', '주방': '厨房', '캠핑': '露营', '차량용': '车载', '스테인리스': '不锈钢', '실리콘': '硅胶', '면': '棉', '린넨': '亚麻', '커플': '情侣', '학생': '学生', '사무실': '办公室', '거실': '客厅', '침실': '卧室', '욕실': '浴室', '반려동물': '宠物', '강아지': '小狗', '고양이': '猫' };
   function buildTokenTop(waste){
     var m = {};
@@ -1863,7 +1959,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     btn.textContent = l.mcApply(pct(r.rate));
   }
 
-  function buildSnapshot(rows){
+  function buildSnapshot(rows, attr, hasKeywordCol){
     var S = summarize(rows);
     var kwRows = rows.filter(function(r){ return r.keyword; });
     var nsRows = rows.filter(function(r){ return !r.keyword; });
@@ -1908,7 +2004,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       v: 1,
       meta: {
         dateMin: dates[0] || '', dateMax: dates[dates.length-1] || '',
-        rowCount: rows.length, kwCount: kws.length, filename: ''
+        rowCount: rows.length, kwCount: kws.length, filename: '',
+        attrDays: attr === 1 ? 1 : 14, hasKeywordCol: hasKeywordCol !== false, days: dates.length
       },
       total: S, kws: kws, products: products, campaigns: campaigns, placements: placements, options: options,
       daily: daily, placement: placement
@@ -1930,11 +2027,22 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       }
       else if (effRoas(k) >= aim) golden.push(k);
       else low.push(k);
+      k._enough = isEnoughData(k);
     });
     golden.sort(function(a,b){ return effRoas(b) - effRoas(a); });
     low.sort(function(a,b){ return b.cost - a.cost; });
     waste.sort(function(a,b){ return b.cost - a.cost; });
     watch.sort(function(a,b){ return b.cost - a.cost; });
+    var hay = [];
+    prods.forEach(function(p){ if (p && p.name) hay.push(String(p.name).toLowerCase()); });
+    (snap.campaigns || []).forEach(function(c){ if (c && c.name) hay.push(String(c.name).toLowerCase()); });
+    var hayStr = ' ' + hay.join(' ') + ' ';
+    waste.forEach(function(w){
+      w._rep = false;
+      String(w.name || '').toLowerCase().split(/[\s,+/|()\[\]{}·~-]+/).forEach(function(t){
+        if (t.length >= 2 && hayStr.indexOf(t) >= 0) w._rep = true;
+      });
+    });
     var tokenTop = buildTokenTop(waste);
 
     var lossProducts = [];
@@ -1942,17 +2050,20 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       prods.forEach(function(p){
         if (p && p.cost > 0){
           var pm = marginForProduct(p);
-          if (pm > 0 && effRoasOf(p) < beForMargin(pm)) lossProducts.push(p);
+          if (pm > 0 && effRoasOf(p) < beForMargin(pm) && isEnoughData(p)) lossProducts.push(p);
         }
       });
       lossProducts.sort(function(a,b){ return estProfit(a) - estProfit(b); });
     }
+    var smallCount = 0;
+    golden.forEach(function(k){ if (!k._enough) smallCount++; });
+    low.forEach(function(k){ if (!k._enough) smallCount++; });
 
     var kwTopCamp = {};
     kws.forEach(function(k){ kwTopCamp[k.name] = k.topCamp || ''; });
 
     return {S:S, kws:kws, products:prods, campaigns:snap.campaigns||[],
-            daily:snap.daily||[], golden:golden, low:low, waste:waste, lossProducts:lossProducts,
+            daily:snap.daily||[], golden:golden, low:low, waste:waste, lossProducts:lossProducts, smallCount:smallCount,
             kwTopCamp:kwTopCamp, placement:snap.placement||null, placements:snap.placements||[], options:snap.options||[],
             watch:watch, tokenTop:tokenTop, meta:snap.meta||{}};
   }
@@ -1967,17 +2078,25 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     $('sampleBtn').textContent = l.sample;
     $('uploadHint').textContent = l.uploadHint;
     if ($('guideSummary')) $('guideSummary').textContent = l.guideSummary;
-    if ($('guideBody')) $('guideBody').innerHTML = '<ol>' + (l.guideStepList || []).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol><p class="hint">' + esc(l.guideNote) + '</p>';
+    if ($('guideBody')) $('guideBody').innerHTML = '<ol>' + (l.guideStepList || []).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol><p class="hint">' + esc(l.guideNote) + '</p>' + ((l.guideTerms && l.guideTerms.length) ? '<div class="terms"><b>' + esc(l.guideTermsTitle) + '</b><ul>' + l.guideTerms.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '');
     $('setTitle').textContent = l.setTitle;
+    if ($('extraSummary')) $('extraSummary').textContent = l.extraSummary;
     $('targetLabel').textContent = l.targetLabel;
     $('targetHelp').textContent = l.targetHelp;
+    if ($('ruleSummary')) $('ruleSummary').textContent = l.ruleSummary;
+    if ($('ruleClicksL')) $('ruleClicksL').textContent = l.ruleClicksL;
+    if ($('ruleCostL')) $('ruleCostL').textContent = l.ruleCostL;
+    if ($('ruleHelp')) $('ruleHelp').textContent = l.ruleHelp;
+    if ($('waiveClicksInput')) $('waiveClicksInput').value = state.waiveClicks;
+    if ($('waiveCostInput')) $('waiveCostInput').value = state.waiveCost;
     $('vatLabel').textContent = l.vatLabel;
+    if ($('vatHelp')) $('vatHelp').textContent = l.vatHelp;
     $('clearData').textContent = l.clearData;
-    $('foot').textContent = l.foot;
     var btns = document.querySelectorAll('.lang button');
     for (var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].dataset.lang === state.lang ? 'true' : 'false');
     $('targetInput').value = state.target;
     $('vatCheck').checked = state.vat;
+    if ($('foot')) $('foot').textContent = dayText(l.foot);
     $('marginLabel').textContent = l.marginLabel;
     $('marginHelp').textContent = l.marginHelp;
     $('marginInput').placeholder = l.marginPlaceholder;
@@ -2023,8 +2142,18 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       (period ? '<span>' + esc(l.period) + ' ' + period + '</span>' : '') +
       '<span>' + int(rowsN) + ' ' + esc(l.rowCount) + '</span>' +
       '<span>' + int(kwN) + ' ' + esc(l.kwCount) + '</span>' +
+      '<span>' + esc(l.basisMeta(meta0.attrDays === 1 ? 1 : 14, state.vat)) + '</span>' +
       '</div>' +
       (DATA.source === 'sample' ? '<p class="hint" style="margin:-4px 4px 10px">' + esc(l.sampleHint) + '</p>' : '');
+
+    var warns = [];
+    if (meta0.attrDays === 1) warns.push(l.warnOneDay);
+    if (meta0.hasKeywordCol === false || kwN === 0) warns.push(l.warnNoKeyword);
+    if (!meta0.days) warns.push(l.warnNoDate);
+    if (meta0.days && meta0.days < 7 && meta0.attrDays !== 1) warns.push(l.warnShort(meta0.days));
+    var qualityHTML = warns.length
+      ? '<div class="warnbox quality"><b>' + esc(l.qualityTitle) + '</b>' + warns.map(function(w){ return '<div class="qitem">· ' + esc(w) + '</div>'; }).join('') + '</div>'
+      : '';
 
     var beRoas = beRoasValue();
     var recRoas = recRoasValue();
@@ -2035,62 +2164,67 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var onlineRoas = S.cost ? S.sales14/(S.cost*1.1)*100 : 0;
     var wasteCost = A.waste.reduce(function(s,k){ return s + k.cost; }, 0);
     var wasteShare = S.cost ? wasteCost/S.cost*100 : 0;
+    var goldenEnough = A.golden.filter(function(k){ return k._enough; });
+    var lowEnough = A.low.filter(function(k){ return k._enough; });
 
     var kpi = '<section class="kpi-grid">'
       + kpiTile(l.kCost, won(S.cost), esc(l.kCostSub) + ' ' + won(S.cost*1.1), null)
-      + kpiTile(l.kSales, won(S.sales14), esc(l.kSalesSub), null)
-      + kpiTile(l.kRoas, pct(S.roas), esc(l.kRoasSub) + ' ' + pct(onlineRoas), {val: roasClass})
+      + kpiTile(dayText(l.kSales), won(S.sales14), esc(dayText(l.kSalesSub)), null)
+      + kpiTile(l.kRoas, pct(curRoas), esc(state.vat ? l.kRoasSubReport : l.kRoasSub) + ' ' + pct(state.vat ? S.roas : onlineRoas), {val: roasClass})
       + kpiTile(l.kImp, int(S.imp), esc(l.kImpSub) + ' ' + pct(S.ctr), null)
       + kpiTile(l.kClick, int(S.clicks), esc(l.kClickSub) + ' ' + won(S.cpc), null)
-      + kpiTile(l.kOrder, int(S.orders14), esc(l.kOrderSub) + ' ' + pct(S.cvr), null)
+      + kpiTile(dayText(l.kOrder), int(S.orders14), esc(l.kOrderSub) + ' ' + pct(S.cvr), null)
       + kpiTile(l.kCpa, won(S.cpa), esc(l.kCpaSub), null)
       + kpiTile(l.kWaste, won(wasteCost), esc(l.kWasteSub) + ' ' + pct(wasteShare), {tile:'alert'})
       + '</section>'
-      + '<p class="hint ordnote">' + esc(l.orderNote) + '</p>';
+      + '<p class="hint ordnote">' + esc(dayText(l.orderNote)) + '</p>';
 
     var profitHTML = '';
     if (state.marginPct > 0){
-      var actualRoasAll = S.cost ? S.sales14 / (S.cost * 1.1) * 100 : 0;
-      var netProfitAll = S.sales14 * (state.marginPct / 100) - S.cost * 1.1;
+      var actualRoasAll = effRoasOf(S);
+      var profitAdCost = adCostOf(S);
+      var netProfitAll = S.sales14 * (state.marginPct / 100) - profitAdCost;
       var gapRoas = actualRoasAll - beRoas;
       var profitOk = actualRoasAll >= beRoas;
       profitHTML = '<section class="profitcard">' +
         '<div class="phead"><div class="ptitle">' + esc(l.npTitle) + '</div>' +
         '<span class="pbadge ' + (profitOk ? 'good' : 'bad') + '">' + esc(profitOk ? l.npBadgeGood : l.npBadgeBad) + '</span></div>' +
         '<div class="pgrid">' +
-        '<div><div class="plbl">' + esc(l.npProfit) + '</div><div class="pval ' + (netProfitAll >= 0 ? 'good' : 'bad') + '">' + signedWon(netProfitAll) + '</div><div class="psub">' + esc(l.npProfitSub) + '</div></div>' +
+        '<div><div class="plbl">' + esc(l.npProfit) + '</div><div class="pval ' + (netProfitAll >= 0 ? 'good' : 'bad') + '">' + signedWon(netProfitAll) + '</div><div class="psub">' + esc(l.npProfitSub(state.vat)) + '</div></div>' +
         '<div><div class="plbl">' + esc(l.npBe) + '</div><div class="pval">' + pct(beRoas) + '</div><div class="psub">' + esc(l.npBeSub(state.marginPct)) + '</div></div>' +
-        '<div><div class="plbl">' + esc(l.npActual) + '</div><div class="pval ' + (profitOk ? 'good' : 'bad') + '">' + pct(actualRoasAll) + '</div><div class="psub">' + esc(l.npActualSub) + '</div></div>' +
+        '<div><div class="plbl">' + esc(l.npActual(state.vat)) + '</div><div class="pval ' + (profitOk ? 'good' : 'bad') + '">' + pct(actualRoasAll) + '</div><div class="psub">' + esc(l.npActualSub(state.vat)) + '</div></div>' +
         '<div><div class="plbl">' + esc(l.npGap) + '</div><div class="pval ' + (profitOk ? 'good' : 'bad') + '">' + (gapRoas >= 0 ? '+' : '−') + pct(Math.abs(gapRoas)) + '</div><div class="psub">' + esc(l.npGapSub(gapRoas)) + '</div></div>' +
-        '</div><div class="pnote">' + esc(l.npNote) + '</div></section>';
+        '</div><div class="pnote">' + esc(l.npNote(state.vat)) + '</div></section>';
     }
 
     var watchCost = A.watch.reduce(function(s,k){ return s + k.cost; }, 0);
     var ins = [];
-    ins.push(l.insRoas(pct(curRoas), aimN, curRoas >= aim));
-    if (A.waste.length) ins.push(l.insWaste(A.waste.length, won(wasteCost), pct(wasteShare)));
+    ins.push(l.insRoas(pct(curRoas), aimN, curRoas >= aim, state.vat));
+    if (A.waste.length) ins.push(dayText(l.insWaste(A.waste.length, won(wasteCost), pct(wasteShare))));
     if (A.watch.length) ins.push(l.insWatch(A.watch.length, won(watchCost)));
-    if (A.golden.length) ins.push(l.insGold(A.golden.length, A.golden[0].name, pct(effRoas(A.golden[0]))));
+    if (goldenEnough.length) ins.push(l.insGold(goldenEnough.length, goldenEnough[0].name, pct(effRoas(goldenEnough[0]))));
     var insHTML = '<section class="card"><h2>' + esc(l.insightTitle) + '</h2><ul class="ins">' +
       ins.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>';
 
-    var lowCost = A.low.reduce(function(s,k){ return s + k.cost; }, 0);
-    var goldCost = A.golden.reduce(function(s,k){ return s + k.cost; }, 0);
+    var lowCost = lowEnough.reduce(function(s,k){ return s + k.cost; }, 0);
+    var goldCost = goldenEnough.reduce(function(s,k){ return s + k.cost; }, 0);
     var lossProfit = 0;
     A.lossProducts.forEach(function(p){ lossProfit += estProfit(p); });
     var actionItems = [];
     if (beRoas > 0 && A.lossProducts.length) actionItems.push(l.actLoss(A.lossProducts.length, signedWon(lossProfit)));
     if (A.waste.length) actionItems.push(l.actZero(A.waste.length, won(wasteCost)));
-    if (A.low.length) actionItems.push(l.actLow(A.low.length, won(lowCost)));
-    if (A.golden.length) actionItems.push(l.actRaise(A.golden.length, won(goldCost)));
+    if (lowEnough.length) actionItems.push(l.actLow(lowEnough.length, won(lowCost)));
+    if (goldenEnough.length) actionItems.push(l.actRaise(goldenEnough.length, won(goldCost)));
     var actionHTML = '<section class="card"><h2>' + esc(l.actionTitle) + '</h2>' +
       (beRoas <= 0 ? '<p class="desc">' + esc(l.marginUnset) + '</p>' : '') +
       '<p class="desc">' + esc(l.actionDesc) + '</p>' +
       (actionItems.length
         ? '<ul class="steps">' + actionItems.map(function(s,i){ return '<li><span class="n">' + (i+1) + '</span><span>' + esc(s) + '</span></li>'; }).join('') + '</ul>'
         : '<p class="desc">' + esc(l.actNone) + '</p>') +
+      (A.smallCount ? '<p class="hint">' + esc(l.smallSkip(A.smallCount)) + '</p>' : '') +
       '<p class="hint">' + esc(l.recheckNote) + '</p>' +
-      '<button class="btn dlbtn" id="copySummaryBtn" type="button">📋 ' + esc(l.copySummary) + '</button>' +
+      '<div class="btnrow"><button class="btn" id="copySummaryBtn" type="button">📋 ' + esc(l.copySummary) + '</button>' +
+      '<button class="btn" id="dlFullCsv" type="button">' + esc(l.dlFullCsv) + '</button></div>' +
       '</section>';
 
     var trendHTML = '';
@@ -2113,20 +2247,21 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (A.waste.length){
       var top = A.waste.slice(0, 10);
       wasteHTML = '<section class="card"><h2>' + esc(l.wasteTitle) + '</h2>' +
-        '<p class="desc">' + esc(l.wasteDesc(A.waste.length, won(wasteCost))) + '</p>' +
-        '<p class="hint">' + esc(l.wasteRule) + '</p>' +
+        '<p class="desc">' + esc(dayText(l.wasteDesc(A.waste.length, won(wasteCost)))) + '</p>' +
+        (function(){ var rn = A.waste.filter(function(k){ return k._rep; }).length; return rn ? '<p class="hint">' + esc(l.repNote(rn)) + '</p>' : ''; })() +
+        '<p class="hint">' + esc(l.wasteRule(state.waiveClicks, state.waiveCost)) + '</p>' +
         '<div class="tblwrap"><table class="t"><thead><tr>' +
         '<th>' + esc(l.thKeyword) + '</th><th>' + esc(l.thCampaign) + '</th><th class="num">' + esc(l.thCost) + '</th><th class="num">' + esc(l.thClicks) + '</th><th class="num">' + esc(l.thCtr) + '</th>' +
         '</tr></thead><tbody>' +
         top.map(function(k){
-          return '<tr><td class="kw">' + esc(k.name) + '</td><td class="small muted">' + esc(A.kwTopCamp[k.name] || '-') + '</td>' +
+          return '<tr><td class="kw">' + esc(k.name) + (k._rep ? '<div class="small warn">' + esc(l.repTag) + '</div>' : '') + '</td><td class="small muted">' + esc(A.kwTopCamp[k.name] || '-') + '</td>' +
             '<td class="num red">' + won(k.cost) + '</td><td class="num">' + int(k.clicks) + '</td><td class="num">' + pct(k.ctr) + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
         (A.waste.length > top.length ? '<p class="more">' + esc(l.more(A.waste.length - top.length)) + '</p>' : '') +
         '<div class="btnrow"><button class="btn" id="copyNegBtn" type="button">' + esc(l.copyNeg) + '</button>' +
         '<button class="btn dlbtn" id="dlCsv" type="button">' + esc(l.dlCsv) + '</button></div></section>';
     } else {
-      wasteHTML = '<section class="card"><h2>' + esc(l.wasteTitle) + '</h2><p class="hint">' + esc(l.wasteRule) + '</p><p class="desc">' + esc(l.wasteEmpty) + '</p></section>';
+      wasteHTML = '<section class="card"><h2>' + esc(l.wasteTitle) + '</h2><p class="hint">' + esc(l.wasteRule(state.waiveClicks, state.waiveCost)) + '</p><p class="desc">' + esc(dayText(l.wasteEmpty)) + '</p></section>';
     }
 
     var watchHTML = '';
@@ -2163,7 +2298,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         '<th>' + esc(l.thKeyword) + '</th><th class="num">' + esc(l.thCost) + '</th><th class="num">' + esc(l.thSales) + '</th><th class="num">' + esc(l.thRoas) + '</th><th class="num">' + esc(l.thOrders) + '</th>' +
         '</tr></thead><tbody>' +
         gtop.map(function(k){
-          return '<tr><td class="kw">' + esc(k.name) + '</td><td class="num">' + won(k.cost) + '</td><td class="num">' + won(k.sales14) + '</td>' +
+          return '<tr><td class="kw">' + esc(k.name) + (k._enough ? '' : '<div class="small muted">' + esc(l.smallSample) + '</div>') + '</td><td class="num">' + won(k.cost) + '</td><td class="num">' + won(k.sales14) + '</td>' +
             '<td class="num good">' + pct(effRoas(k)) + '</td><td class="num">' + int(k.orders14) + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
         (A.golden.length > gtop.length ? '<p class="more">' + esc(l.more(A.golden.length - gtop.length)) + '</p>' : '') +
@@ -2181,7 +2316,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         '<th>' + esc(l.thKeyword) + '</th><th class="num">' + esc(l.thCost) + '</th><th class="num">' + esc(l.thSales) + '</th><th class="num">' + esc(l.thRoas) + '</th><th class="num">' + esc(l.thOrders) + '</th>' +
         '</tr></thead><tbody>' +
         ltop.map(function(k){
-          return '<tr><td class="kw">' + esc(k.name) + '</td><td class="num">' + won(k.cost) + '</td><td class="num">' + won(k.sales14) + '</td>' +
+          return '<tr><td class="kw">' + esc(k.name) + (k._enough ? '' : '<div class="small muted">' + esc(l.smallSample) + '</div>') + '</td><td class="num">' + won(k.cost) + '</td><td class="num">' + won(k.sales14) + '</td>' +
             '<td class="num red">' + pct(effRoas(k)) + '</td><td class="num">' + int(k.orders14) + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
         (A.low.length > ltop.length ? '<p class="more">' + esc(l.more(A.low.length - ltop.length)) + '</p>' : '') +
@@ -2214,7 +2349,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
               '<td class="num ' + (prof < 0 ? 'red' : 'good') + '">' + signedWon(prof) + '</td>' +
               '<td>' + esc(l[stKey]) + '</td></tr>';
           }).join('') + '</tbody></table></div>' +
-          '<p class="hint">' + esc(l.profitNote) + '</p>' +
+          '<p class="hint">' + esc(l.profitNote(state.vat)) + '</p>' +
           (A.products.length > ptop.length ? '<p class="more">' + esc(l.more(A.products.length - ptop.length)) + '</p>' : '') +
           '</section>';
       } else {
@@ -2238,9 +2373,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         '<th>' + esc(l.thCampaign) + '</th><th class="num">' + esc(l.thCost) + '</th><th class="num">' + esc(l.thSales) + '</th><th class="num">' + esc(l.thRoas) + '</th>' +
         '</tr></thead><tbody>' +
         ctop.map(function(c){
-          var cls = c.roas >= state.target ? 'good' : 'red';
+          var cls = effRoasOf(c) >= aim ? 'good' : 'red';
           return '<tr><td class="kw">' + esc(c.name) + (c.ctype ? '<div class="small muted">' + esc(c.ctype) + '</div>' : '') + '</td>' +
-            '<td class="num">' + won(c.cost) + '</td><td class="num">' + won(c.sales14) + '</td><td class="num ' + cls + '">' + pct(c.roas) + '</td></tr>';
+            '<td class="num">' + won(c.cost) + '</td><td class="num">' + won(c.sales14) + '</td><td class="num ' + cls + '">' + pct(effRoasOf(c)) + '</td></tr>';
         }).join('') + '</tbody></table></div></section>';
     }
 
@@ -2285,16 +2420,19 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         '<div class="tblwrap"><table class="t"><thead><tr>' +
         '<th>' + '' + '</th><th class="num">' + esc(l.thCost) + '</th><th class="num">' + esc(l.thShare) + '</th><th class="num">' + esc(l.thSales) + '</th><th class="num">' + esc(l.thRoas) + '</th>' +
         '</tr></thead><tbody>' +
-        '<tr><td class="kw">' + esc(l.searchArea) + '</td><td class="num">' + won(ss.cost) + '</td><td class="num">' + pct(shareS) + '</td><td class="num">' + won(ss.sales14) + '</td><td class="num">' + pct(ss.roas) + '</td></tr>' +
-        '<tr><td class="kw">' + esc(l.nonSearchArea) + '</td><td class="num">' + won(sn.cost) + '</td><td class="num">' + pct(shareN) + '</td><td class="num">' + won(sn.sales14) + '</td><td class="num">' + pct(sn.roas) + '</td></tr>' +
+        '<tr><td class="kw">' + esc(l.searchArea) + '</td><td class="num">' + won(ss.cost) + '</td><td class="num">' + pct(shareS) + '</td><td class="num">' + won(ss.sales14) + '</td><td class="num">' + pct(effRoasOf(ss)) + '</td></tr>' +
+        '<tr><td class="kw">' + esc(l.nonSearchArea) + '</td><td class="num">' + won(sn.cost) + '</td><td class="num">' + pct(shareN) + '</td><td class="num">' + won(sn.sales14) + '</td><td class="num">' + pct(effRoasOf(sn)) + '</td></tr>' +
         '</tbody></table></div></section>';
     }
 
-    dyn.innerHTML = meta + kpi + profitHTML + insHTML + actionHTML + trendHTML + wasteHTML + watchHTML + tokenHTML + goldHTML + lowHTML + prodHTML + optHTML + campHTML + placeDetailHTML + placeHTML;
+    dyn.innerHTML = meta + qualityHTML + kpi + profitHTML + actionHTML + insHTML + trendHTML + wasteHTML + watchHTML + tokenHTML + goldHTML + lowHTML + prodHTML + optHTML + campHTML + placeDetailHTML + placeHTML;
 
     $('settingsCard').classList.remove('hidden');
     $('targetInput').value = state.target;
     $('vatCheck').checked = state.vat;
+    if ($('waiveClicksInput')) $('waiveClicksInput').value = state.waiveClicks;
+    if ($('waiveCostInput')) $('waiveCostInput').value = state.waiveCost;
+    $('foot').textContent = dayText(l.foot);
     $('marginInput').value = state.marginPct > 0 ? state.marginPct : '';
     $('marginSummary').textContent = state.marginPct > 0 ? l.marginSummary(pct(beRoas), pct(recRoas)) : l.marginUnset;
     updateCalcOut();
@@ -2307,7 +2445,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (!window.SAMPLE_ROWS) return null;
     try {
       var p = parseMatrix(window.SAMPLE_ROWS);
-      SAMPLE_SNAP = buildSnapshot(p.rows);
+      SAMPLE_SNAP = buildSnapshot(p.rows, p.attrDays, p.hasKeywordCol);
       SAMPLE_SNAP.meta.filename = '';
       return SAMPLE_SNAP;
     } catch(e){ console.warn(e); return null; }
@@ -2353,7 +2491,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     reader.onload = function(e){
       try {
         var p = parseWorkbook(new Uint8Array(e.target.result));
-        var snap = buildSnapshot(p.rows);
+        var snap = buildSnapshot(p.rows, p.attrDays, p.hasKeywordCol);
         snap.meta.filename = file.name || '';
         DATA = {snap: snap, source:'me', filename: file.name || ''};
         renderDyn();
@@ -2362,7 +2500,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         window.scrollTo({top: 0, behavior: 'smooth'});
       } catch(err){
         console.warn(err);
-        showError(L().errNoHeader);
+        var code = err && err.message;
+        showError(code === 'NO_METRICS' ? L().errNoMetrics : (code === 'NO_ROWS' ? L().errNoRows : L().errNoHeader));
       }
     };
     reader.onerror = function(){ showError(L().errRead); };
@@ -2372,10 +2511,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function downloadCsv(){
     if (!DATA) return;
     var A = analyzeSnap(DATA.snap);
-    var lines = ['keyword,campaign,cost,clicks,orders14,roas'];
+    var lines = ['keyword,campaign,cost,clicks,orders,roas,status'];
     A.waste.forEach(function(k){
       var camp = A.kwTopCamp[k.name] || '';
-      lines.push([k.name, camp, Math.round(k.cost), Math.round(k.clicks), Math.round(k.orders14), (Math.round(k.roas*10)/10)].map(function(c){
+      lines.push([k.name, camp, Math.round(k.cost), Math.round(k.clicks), Math.round(k.orders14), (Math.round(effRoas(k)*10)/10), 'waste'].map(function(c){
         return '"' + String(c).replace(/"/g,'""') + '"';
       }).join(','));
     });
@@ -2386,6 +2525,32 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     a.download = 'coupang-ads-negative-keywords.csv';
     document.body.appendChild(a);
     a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function downloadFullCsv(){
+    if (!DATA) return;
+    var A = analyzeSnap(DATA.snap);
+    var st = {};
+    A.waste.forEach(function(k){ st[k.name] = 'waste'; });
+    A.watch.forEach(function(k){ st[k.name] = 'watch'; });
+    A.golden.forEach(function(k){ st[k.name] = 'golden'; });
+    A.low.forEach(function(k){ st[k.name] = 'low'; });
+    var rows = [['keyword','campaign','status','enough_data','cost','clicks','ctr','orders','sales','roas','clicks_threshold','cost_threshold']];
+    A.kws.slice().sort(function(a,b){ return (b.cost||0) - (a.cost||0); }).forEach(function(k){
+      rows.push([k.name, A.kwTopCamp[k.name] || '', st[k.name] || 'other', isEnoughData(k) ? 'yes' : 'no',
+        Math.round(k.cost || 0), Math.round(k.clicks || 0), Math.round((k.ctr || 0) * 10) / 10,
+        Math.round(k.orders14 || 0), Math.round(k.sales14 || 0), Math.round(effRoas(k) * 10) / 10,
+        state.waiveClicks, state.waiveCost]);
+    });
+    var csv = rows.map(function(row){
+      return row.map(function(c){ return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\n');
+    var blob = new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'kpang-ad-keyword-diagnosis.csv';
+    document.body.appendChild(a); a.click();
     setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
   }
 
@@ -2422,30 +2587,35 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var A = analyzeSnap(DATA.snap), S = A.S, zh = state.lang === 'zh', lines = [];
     var aim = aimRoasValue();
     var meta = A.meta || {};
+    var attr = meta.attrDays === 1 ? 1 : 14;
+    var goldenEnough = A.golden.filter(function(k){ return k._enough; });
+    var lowEnough = A.low.filter(function(k){ return k._enough; });
     lines.push(zh ? '【Coupang 广告诊断】' : '[쿠팡 광고 진단]');
-    lines.push((zh ? '期间：' : '기간: ') + (meta.dateMin || '-') + (meta.dateMax && meta.dateMax !== meta.dateMin ? ' ~ ' + meta.dateMax : '') + (DATA.source === 'sample' ? (zh ? '（示例数据）' : ' (샘플 데이터)') : ''));
+    lines.push((zh ? '期间：' : '기간: ') + (meta.dateMin || '-') + (meta.dateMax && meta.dateMax !== meta.dateMin ? ' ~ ' + meta.dateMax : '') + (DATA.source === 'sample' ? (zh ? '（示例数据）' : ' (샘플 데이터)') : '') + (zh ? '｜' + attr + '天转化基准' : ' | ' + attr + '일 전환 기준') + (zh ? '｜广告费' + (state.vat ? '含VAT' : '按报表值') : ' | 광고비 ' + (state.vat ? 'VAT 포함' : '보고서 값')));
     lines.push((zh ? '广告费 ' : '광고비 ') + won(S.cost) + (zh ? '（含VAT ' : ' (VAT 포함 ') + won(S.cost * 1.1) + (zh ? '）｜广告销售额 ' : ') | 광고 매출 ') + won(S.sales14) + (zh ? '｜ROAS ' : ' | ROAS ') + pct(S.roas));
     lines.push((zh ? '广告订单 ' : '광고 주문 ') + int(S.orders14) + (zh ? '｜CPA ' : ' | CPA ') + won(S.cpa) + (zh ? '｜CTR ' : ' | CTR ') + pct(S.ctr) + (zh ? '｜CVR ' : ' | CVR ') + pct(S.cvr));
     if (state.marginPct > 0){
-      var actualRoas = S.cost ? S.sales14 / (S.cost * 1.1) * 100 : 0;
-      var netProfit = S.sales14 * (state.marginPct / 100) - S.cost * 1.1;
-      lines.push((zh ? '毛利率 ' : '마진율 ') + state.marginPct + '%' + (zh ? '｜保本 ROAS ' : ' | 손익분기 ROAS ') + pct(10000 / state.marginPct) + (zh ? '｜实际 ROAS(含VAT) ' : ' | 실제 ROAS(VAT 포함) ') + pct(actualRoas) + (zh ? '｜预计广告后净利 ' : ' | 예상 광고 후 순익 ') + signedWon(netProfit));
+      var actualRoas = effRoasOf(S);
+      var netProfit = S.sales14 * (state.marginPct / 100) - adCostOf(S);
+      lines.push((zh ? '毛利率 ' : '마진율 ') + state.marginPct + '%' + (zh ? '｜保本 ROAS ' : ' | 손익분기 ROAS ') + pct(10000 / state.marginPct) + (zh ? '｜实际 ROAS' + (state.vat ? '(含VAT) ' : '(按报表广告费) ') : ' | 실제 ROAS' + (state.vat ? '(VAT 포함) ' : '(보고서 광고비 기준) ')) + pct(actualRoas) + (zh ? '｜预计广告后净利 ' : ' | 예상 광고 후 순익 ') + signedWon(netProfit));
     }
     var wasteCost = A.waste.reduce(function(s, k){ return s + k.cost; }, 0);
     if (A.waste.length) lines.push((zh ? '0 广告订单关键词 ' : '광고 주문 0건 키워드 ') + A.waste.length + (zh ? ' 个，花了 ' : '개, 사용 ') + won(wasteCost) + (zh ? '：' : ': ') + A.waste.slice(0, 5).map(function(k){ return k.name; }).join(', '));
-    if (A.low.length) lines.push((zh ? '低效关键词 ' : '저효율 키워드 ') + A.low.length + (zh ? ' 个（ROAS 低于 ' : '개 (ROAS 목표 ') + pct(aim) + (zh ? '）：' : ' 미달): ') + A.low.slice(0, 4).map(function(k){ return k.name; }).join(', '));
-    if (A.golden.length) lines.push((zh ? '黄金关键词 ' : '황금 키워드 ') + A.golden.length + (zh ? ' 个：' : '개: ') + A.golden.slice(0, 4).map(function(k){ return k.name + '(' + pct(effRoas(k)) + ')'; }).join(', '));
+    if (A.watch.length) lines.push((zh ? '观察关键词 ' : '지켜볼 키워드 ') + A.watch.length + (zh ? ' 个' : '개'));
+    if (lowEnough.length) lines.push((zh ? '低效关键词 ' : '저효율 키워드 ') + lowEnough.length + (zh ? ' 个（ROAS 低于 ' : '개 (ROAS 목표 ') + pct(aim) + (zh ? '）：' : ' 미달): ') + lowEnough.slice(0, 4).map(function(k){ return k.name; }).join(', '));
+    if (goldenEnough.length) lines.push((zh ? '黄金关键词 ' : '황금 키워드 ') + goldenEnough.length + (zh ? ' 个：' : '개: ') + goldenEnough.slice(0, 4).map(function(k){ return k.name + '(' + pct(effRoas(k)) + ')'; }).join(', '));
+    if (A.smallCount) lines.push(zh ? '样本较少的 ' + A.smallCount + ' 个高/低效关键词未放进自动建议。' : '표본이 적은 고효율·저효율 키워드 ' + A.smallCount + '개는 자동 추천에서 뺐어요.');
     if (zh){
       lines.push('建议：');
       if (A.waste.length) lines.push('1) 把上面的 0 单烧钱词加入否定关键词');
-      if (A.low.length) lines.push('2) 低效词降低出价或改详情页');
-      if (A.golden.length) lines.push('3) 黄金词单独开手动广告守住');
+      if (lowEnough.length) lines.push('2) 低效词降低出价或改详情页');
+      if (goldenEnough.length) lines.push('3) 黄金词单独开手动广告守住');
       lines.push('执行后 3~7 天再下载同一张报表复测。');
     } else {
       lines.push('제안:');
       if (A.waste.length) lines.push('1) 광고 주문 0건 키워드는 제외 키워드에 추가');
-      if (A.low.length) lines.push('2) 저효율 키워드는 입찰가 인하·상세페이지 점검');
-      if (A.golden.length) lines.push('3) 황금 키워드는 수동 광고로 따로 지키기');
+      if (lowEnough.length) lines.push('2) 저효율 키워드는 입찰가 인하·상세페이지 점검');
+      if (goldenEnough.length) lines.push('3) 황금 키워드는 수동 광고로 따로 지키기');
       lines.push('조정 후 3~7일 뒤 같은 보고서로 재점검.');
     }
     return lines.join('\n');
@@ -2468,6 +2638,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (t.id === 'pickBtn'){ $('file').click(); return; }
     if (t.id === 'sampleBtn'){ showSample(); return; }
     if (t.id === 'dlCsv'){ downloadCsv(); return; }
+    if (t.id === 'dlFullCsv'){ downloadFullCsv(); return; }
     if (t.closest && t.closest('#copyNegBtn')){ copyNegKeywords(); return; }
     if (t.closest && t.closest('#copySummaryBtn')){ copyText(summaryText(), L().summaryCopied); return; }
     if (t.id === 'mcApply'){
@@ -2513,6 +2684,16 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     state.vat = !!e.target.checked;
     setSess('ca_vat', state.vat ? '1' : '0');
     renderDyn();
+  });
+  if ($('waiveClicksInput')) $('waiveClicksInput').addEventListener('change', function(e){
+    var v = parseFloat(e.target.value);
+    if (isFinite(v) && v >= 1){ state.waiveClicks = Math.round(v); try { localStorage.setItem('ca_waive_clicks', String(state.waiveClicks)); } catch(err){} renderDyn(); }
+    else e.target.value = state.waiveClicks;
+  });
+  if ($('waiveCostInput')) $('waiveCostInput').addEventListener('change', function(e){
+    var v = parseFloat(e.target.value);
+    if (isFinite(v) && v >= 1){ state.waiveCost = Math.round(v); try { localStorage.setItem('ca_waive_cost', String(state.waiveCost)); } catch(err){} renderDyn(); }
+    else e.target.value = state.waiveCost;
   });
   $('marginInput').addEventListener('input', function(e){
     var v = parseFloat(e.target.value);
@@ -2563,6 +2744,12 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var tv = parseFloat(getSess('ca_target'));
     state.target = (isFinite(tv) && tv > 0) ? tv : 300;
     state.vat = getSess('ca_vat') === '1';
+    try {
+      var wc = parseFloat(localStorage.getItem('ca_waive_clicks'));
+      var wv = parseFloat(localStorage.getItem('ca_waive_cost'));
+      if (isFinite(wc) && wc >= 1) state.waiveClicks = Math.round(wc);
+      if (isFinite(wv) && wv >= 1) state.waiveCost = Math.round(wv);
+    } catch(err){}
     loadMarginState();
 
     updateWide();

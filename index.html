@@ -509,151 +509,6 @@
 /* ===== Kpang sourcing workbench (scoped under #suiteSourcing) ===== */
 #suiteSourcing{
   --src-ink:#0f172a; --src-mut:#34425a; --src-line:#c8d3e3; --src-card:#fff;
-  --src-blue:#2f6fab; --src-blue-deep:#1f4f84; --src-soft:#e8f1fb;
-  --src-green:#16704f; --src-green-soft:#e2f3ea; --src-red:#b83227; --src-red-soft:#fdebe8;
-  --src-amber:#8a5200; --src-amber-soft:#fff1cc; --src-purple:#4b3a8f; --src-purple-soft:#eee9fa;
-  color:var(--src-ink); font-size:16px; line-height:1.55;
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Microsoft YaHei","PingFang SC",sans-serif;
-  -webkit-text-size-adjust:100%;
-}
-#suiteSourcing *{box-sizing:border-box}
-#suiteSourcing button, #suiteSourcing input, #suiteSourcing select, #suiteSourcing textarea{font:inherit}
-#suiteSourcing button{cursor:pointer}
-#suiteSourcing .src-head{margin:4px 2px 16px}
-#suiteSourcing .src-pill{display:inline-block;background:#e1edfb;color:#123f6e;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:850;margin-bottom:7px}
-#suiteSourcing .src-head h2{font-size:23px;line-height:1.3;letter-spacing:-.4px;margin:0;color:var(--src-ink)}
-#suiteSourcing .src-head p{margin:6px 0 0;color:#26364d;font-size:15px;line-height:1.6}
-#suiteSourcing .src-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-#suiteSourcing .src-tab{border:1.5px solid #b7c5d9;background:#fff;color:#26364d;padding:11px 16px;border-radius:999px;font-weight:800;font-size:14px;min-height:44px}
-#suiteSourcing .src-tab[aria-selected="true"]{background:var(--src-ink);border-color:var(--src-ink);color:#fff}
-#suiteSourcing .src-card{background:var(--src-card);border:1px solid var(--src-line);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(23,32,51,.06);margin-bottom:16px;min-width:0}
-#suiteSourcing .src-card h3{font-size:18px;margin:0 0 5px;letter-spacing:-.25px;color:var(--src-ink)}
-#suiteSourcing .src-desc{color:#26364d;font-size:14.5px;line-height:1.6;margin:0 0 14px}
-#suiteSourcing .src-note{color:#34445d;font-size:13px;line-height:1.55;margin:8px 0 0}
-#suiteSourcing .src-error{background:var(--src-red-soft);border:1px solid #e7b1a8;color:#7e241d;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
-#suiteSourcing .src-ok{background:var(--src-green-soft);border:1px solid #a9d2bf;color:#14553d;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
-#suiteSourcing .src-searchrow{display:flex;gap:8px;flex-wrap:wrap}
-#suiteSourcing .src-searchrow input{flex:1 1 240px;min-width:0}
-#suiteSourcing .src-input, #suiteSourcing .src-select, #suiteSourcing .src-textarea{width:100%;min-height:48px;border:1.5px solid #9fb0c7;border-radius:10px;padding:10px 12px;background:#fff;color:var(--src-ink);font-size:16px;font-weight:650}
-#suiteSourcing .src-input:focus, #suiteSourcing .src-select:focus, #suiteSourcing .src-textarea:focus{outline:2px solid rgba(47,111,171,.3);border-color:var(--src-blue)}
-#suiteSourcing .src-textarea{min-height:150px;line-height:1.6;resize:vertical}
-#suiteSourcing .src-btn{border:1.5px solid #b7c5d9;background:#fff;color:var(--src-ink);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;min-height:46px}
-#suiteSourcing .src-btn:active{transform:scale(.985)}
-#suiteSourcing .src-btn.primary{background:var(--src-blue);border-color:var(--src-blue);color:#fff}
-#suiteSourcing .src-btn.primary:hover{background:var(--src-blue-deep)}
-#suiteSourcing .src-btn.good{background:var(--src-green);border-color:var(--src-green);color:#fff}
-#suiteSourcing .src-btn.danger{color:var(--src-red);border-color:#e0b1aa}
-#suiteSourcing .src-btn.small{padding:8px 11px;font-size:13px;min-height:40px}
-#suiteSourcing .src-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-#suiteSourcing .src-suggest-wrap{margin-top:14px}
-#suiteSourcing .src-sug-title{font-size:13.5px;font-weight:800;color:#33445e;margin:0 0 7px}
-#suiteSourcing .src-chips{display:flex;gap:8px;flex-wrap:wrap}
-#suiteSourcing .src-chip{border:1.5px solid #9fb5d1;background:#f5f9ff;color:#18497c;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:800;line-height:1.25;min-height:42px}
-#suiteSourcing .src-chip:hover{border-color:var(--src-blue);background:#eaf3fe}
-#suiteSourcing .src-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-#suiteSourcing .src-grid2>.src-card{margin-bottom:0}
-#suiteSourcing .src-modgroup{margin:10px 0 0}
-#suiteSourcing .src-modlabel{font-size:13.5px;font-weight:800;color:#33445e;margin:0 0 6px}
-#suiteSourcing .src-checks{display:flex;flex-wrap:wrap;gap:8px}
-#suiteSourcing .src-check{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #b7c5d9;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700;background:#fff;color:#1f2e44;min-height:42px}
-#suiteSourcing .src-check input{width:18px;height:18px;accent-color:var(--src-blue)}
-#suiteSourcing .src-resultbox{background:#f0f5fc;border:1.5px solid #b9c9dd;border-radius:12px;padding:12px;margin-top:14px}
-#suiteSourcing .src-resultbox h4{font-size:14px;margin:0 0 8px;color:#1b2c44}
-#suiteSourcing .src-combo{display:flex;flex-wrap:wrap;gap:8px}
-#suiteSourcing .src-combo span{background:#fff;border:1px solid #c6d3e3;border-radius:8px;padding:7px 10px;font-size:14px;font-weight:650;color:#1d304a}
-#suiteSourcing .src-table-wrap{overflow-x:auto;border:1.5px solid var(--src-line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
-#suiteSourcing table.src-table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;min-width:760px}
-#suiteSourcing table.src-table th,#suiteSourcing table.src-table td{border-right:1px solid #dce4ef;border-bottom:1px solid #dce4ef;padding:9px 10px;text-align:left;white-space:nowrap;vertical-align:middle}
-#suiteSourcing table.src-table tr:last-child td{border-bottom:0}
-#suiteSourcing table.src-table th:last-child,#suiteSourcing table.src-table td:last-child{border-right:0}
-#suiteSourcing table.src-table th{background:#eaf2fb;color:#14243b;font-size:13px;font-weight:850}
-#suiteSourcing table.src-table input{width:100%;min-width:86px;min-height:42px;border:1.5px solid #aebdd2;border-radius:8px;padding:7px 9px;font-size:16px;color:var(--src-ink);text-align:right;background:#fff}
-#suiteSourcing table.src-table input[data-mf="keyword"]{min-width:150px;text-align:left}
-#suiteSourcing table.src-table td.score{font-weight:850;font-size:16px}
-#suiteSourcing .src-empty{border:1.5px dashed #9fb2ca;background:#f8fbff;border-radius:14px;padding:22px 16px;text-align:center;color:#2d4059;font-size:15px}
-#suiteSourcing .src-summarybar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
-#suiteSourcing .src-stat{background:#f8fafd;border:1.5px solid var(--src-line);border-radius:13px;padding:12px 13px;min-width:0}
-#suiteSourcing .src-stat .sl{font-size:13px;font-weight:750;color:#33445e}
-#suiteSourcing .src-stat .sv{font-size:22px;font-weight:850;margin-top:3px;color:var(--src-ink);overflow-wrap:anywhere}
-#suiteSourcing .src-stat .ss{font-size:12.5px;color:#40516a;margin-top:2px}
-#suiteSourcing .src-stat.good .sv{color:var(--src-green)}
-#suiteSourcing .src-stat.bad .sv{color:var(--src-red)}
-#suiteSourcing .src-cand{border:1.5px solid #c2cfe1;background:#fff;border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 5px 16px rgba(23,32,51,.05)}
-#suiteSourcing .src-cand-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-#suiteSourcing .src-cand-name{font-size:18px;font-weight:850;color:var(--src-ink);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
-#suiteSourcing .src-cand-kw{font-size:13px;color:#34445d;margin-top:2px}
-#suiteSourcing .src-badges{display:flex;gap:6px;flex-wrap:wrap}
-#suiteSourcing .src-badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:850;white-space:nowrap}
-#suiteSourcing .src-badge.good{background:var(--src-green-soft);color:#12533b}
-#suiteSourcing .src-badge.warn{background:var(--src-amber-soft);color:#724200}
-#suiteSourcing .src-badge.bad{background:var(--src-red-soft);color:#8f251c}
-#suiteSourcing .src-badge.neutral{background:#eaf2fb;color:#1d4c7e}
-#suiteSourcing .src-cand-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-#suiteSourcing .src-cm{background:#f4f8fd;border:1px solid #d2ddeb;border-radius:10px;padding:9px 10px;min-width:0}
-#suiteSourcing .src-cm .cl{font-size:12px;font-weight:750;color:#3b4c64}
-#suiteSourcing .src-cm .cv{font-size:18px;font-weight:850;margin-top:2px;color:var(--src-ink);overflow-wrap:anywhere}
-#suiteSourcing .src-cm .cv.good{color:var(--src-green)}
-#suiteSourcing .src-cm .cv.bad{color:var(--src-red)}
-#suiteSourcing .src-cand-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px}
-#suiteSourcing .src-cand-note{font-size:13px;color:#34445d;line-height:1.5;flex:1 1 220px;word-break:keep-all;overflow-wrap:anywhere}
-#suiteSourcing .src-cand-actions{display:flex;gap:8px;flex-wrap:wrap}
-#suiteSourcing .src-link{color:#1c5894;font-weight:800;text-decoration:none;border-bottom:1px solid #8fb1d6}
-#suiteSourcing .src-form{background:#f6f9fe;border:1.5px solid #b9c9dd;border-radius:16px;padding:16px;margin-bottom:16px}
-#suiteSourcing .src-form h3{margin-top:0}
-#suiteSourcing .src-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#suiteSourcing .src-field{display:block;min-width:0}
-#suiteSourcing .src-field.full{grid-column:1/-1}
-#suiteSourcing .src-field>span{display:block;font-size:13.5px;font-weight:800;color:#16263c;margin-bottom:5px;line-height:1.4}
-#suiteSourcing .src-field small{display:block;font-size:12.5px;color:#3b4c64;margin-top:4px;line-height:1.45;font-weight:550}
-#suiteSourcing .src-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#suiteSourcing .src-inline .src-input{flex:1 1 110px;min-width:0}
-#suiteSourcing .src-review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-#suiteSourcing .src-review-layout>.src-card{margin-bottom:0}
-#suiteSourcing .src-review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-#suiteSourcing .src-keywordbars{display:flex;flex-direction:column;gap:8px}
-#suiteSourcing .src-kbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-#suiteSourcing .src-kbar .kb-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:750;color:#1b2b42}
-#suiteSourcing .src-kbar .kb-track{height:8px;background:#e4ebf4;border-radius:999px;overflow:hidden;margin-top:4px}
-#suiteSourcing .src-kbar .kb-fill{height:100%;background:var(--src-blue);border-radius:999px}
-#suiteSourcing .src-painlist{display:flex;flex-direction:column;gap:9px}
-#suiteSourcing .src-pain{border:1px solid #d2ddeb;border-radius:11px;padding:10px 11px;background:#f7faff}
-#suiteSourcing .src-pain b{font-size:14px;color:#182a43}
-#suiteSourcing .src-pain p{font-size:13.5px;color:#2d3f57;margin:4px 0 0;line-height:1.5}
-#suiteSourcing .src-copybox{white-space:pre-wrap;background:#f0f5fc;border:1.5px solid #b9c9dd;border-radius:12px;padding:12px;font-size:14px;line-height:1.65;color:#16263d;margin-top:12px}
-#suiteSourcing .src-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:750;opacity:0;pointer-events:none;transition:all .2s ease;z-index:130}
-#suiteSourcing .src-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#suiteSourcing .src-modal{position:fixed;inset:0;background:rgba(15,23,42,.48);display:flex;align-items:center;justify-content:center;padding:18px;z-index:140}
-#suiteSourcing .src-modal[hidden]{display:none}
-#suiteSourcing .src-modalbox{background:#fff;border:1.5px solid var(--src-line);border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(15,23,42,.3);color:var(--src-ink)}
-#suiteSourcing .src-modalbox h4{font-size:17px;margin:0 0 8px}
-#suiteSourcing .src-modalbox p{font-size:14px;color:#34445d;margin:0 0 10px}
-#suiteSourcing .src-modalbox textarea{width:100%;min-height:180px;border:1.5px solid #b7c5d9;border-radius:10px;padding:10px;font-size:14px;line-height:1.55;color:var(--src-ink);background:#f7f9fc;white-space:pre;resize:vertical;user-select:text;-webkit-user-select:text}
-#suiteSourcing .src-modalactions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px}
-#suiteSourcing .src-footer{color:#33445d;font-size:13px;line-height:1.65;margin:18px 4px 0}
-@media (max-width:720px){
-  #suiteSourcing .src-head h2{font-size:21px}
-  #suiteSourcing .src-card{padding:14px;border-radius:15px}
-  #suiteSourcing .src-grid2, #suiteSourcing .src-review-layout{grid-template-columns:1fr}
-  #suiteSourcing .src-summarybar{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #suiteSourcing .src-cand-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #suiteSourcing .src-form-grid{grid-template-columns:1fr}
-  #suiteSourcing .src-field.full{grid-column:auto}
-  #suiteSourcing .src-tab{padding:10px 13px;font-size:13.5px}
-}
-@media (max-width:480px){
-  #suiteSourcing .src-review-stats{grid-template-columns:1fr}
-  #suiteSourcing .src-head h2{font-size:20px}
-  #suiteMargin, #suiteSourcing{padding:10px!important;border-radius:15px}
-}
-@media print{
-  #suiteSourcing{display:none!important}
-}
-
-
-/* refreshed sourcing css */
-/* ===== Kpang sourcing workbench (scoped under #suiteSourcing) ===== */
-#suiteSourcing{
-  --src-ink:#0f172a; --src-mut:#34425a; --src-line:#c8d3e3; --src-card:#fff;
   background:#f3f6fb; padding:12px; border-radius:18px; color-scheme:light;
   --src-blue:#2f6fab; --src-blue-deep:#1f4f84; --src-soft:#e8f1fb;
   --src-green:#16704f; --src-green-soft:#e2f3ea; --src-red:#b83227; --src-red-soft:#fdebe8;
@@ -823,7 +678,79 @@
   #suiteSourcing{display:none!important}
 }
 
-  /* ===== Kpang ads: action TOP · comparison · conversion · price adj · BCG · funnel ===== */
+/* ===== v2: 잘 팔리는 상품 찾기 (find · keyword analysis · honey items) ===== */
+#suiteSourcing .src-fixednote{background:#fff8e6;border:1.5px solid #e6c983;border-radius:14px;padding:10px 14px;margin:0 0 14px;color:#4a3505}
+#suiteSourcing .src-fixednote p{margin:0;font-size:13px;font-weight:750;line-height:1.65}
+#suiteSourcing .src-fixednote p+p{margin-top:2px}
+#suiteSourcing .src-filters{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.9fr) auto;gap:10px;align-items:end}
+#suiteSourcing .src-filters .src-field{min-width:0}
+#suiteSourcing .src-findbtn{min-height:48px;padding:10px 22px;white-space:nowrap}
+#suiteSourcing .src-meta{font-size:13.5px;color:#2a3b54;font-weight:650;line-height:1.6;margin:10px 0 0}
+#suiteSourcing .src-sortrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+#suiteSourcing .src-sortlabel{font-size:13px;font-weight:800;color:#33445e}
+#suiteSourcing .src-pillbtn{border:1.5px solid #b7c5d9;background:#fff;color:#24364d;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;min-height:40px}
+#suiteSourcing .src-pillbtn.on{background:var(--src-ink);border-color:var(--src-ink);color:#fff}
+#suiteSourcing .src-onlymovers{margin-left:6px}
+#suiteSourcing table.src-findtable{min-width:660px}
+#suiteSourcing table.src-findtable td.kw{font-weight:850;font-size:15px;color:#10243c;white-space:normal;min-width:120px;overflow-wrap:anywhere}
+#suiteSourcing table.src-findtable td.rank{font-weight:850;font-size:15px}
+#suiteSourcing .src-delta{display:inline-block;font-weight:850;font-size:14px;border-radius:8px;padding:3px 8px;white-space:nowrap}
+#suiteSourcing .src-delta.up{background:#e2f3ea;color:#12533b}
+#suiteSourcing .src-delta.down{background:#fdebe8;color:#8f251c}
+#suiteSourcing .src-delta.flat{background:#eef1f6;color:#4b5b72}
+#suiteSourcing .src-delta.new{background:#fff1cc;color:#724200}
+#suiteSourcing .src-delta.gone{background:#eef1f6;color:#5b6b82}
+#suiteSourcing .src-season{font-size:13px;font-weight:750;color:#24364d;white-space:normal}
+#suiteSourcing .src-flag{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:850;white-space:nowrap;margin-right:4px}
+#suiteSourcing .src-flag.new{background:#fff1cc;color:#724200}
+#suiteSourcing .src-flag.rise{background:#e2f3ea;color:#12533b}
+#suiteSourcing .src-flag.plain{background:#eaf2fb;color:#1d4c7e}
+#suiteSourcing .src-anhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:14px;padding-top:14px;border-top:2px solid #d2ddeb}
+#suiteSourcing .src-ankw{font-size:22px;font-weight:850;letter-spacing:-.3px;color:#0f1c30;line-height:1.3;overflow-wrap:anywhere}
+#suiteSourcing .src-ansub{font-size:13px;color:#3b4c64;margin-top:3px;line-height:1.5}
+#suiteSourcing .src-anblock{margin-top:14px}
+#suiteSourcing .src-anblock>h4{font-size:15.5px;font-weight:850;margin:0 0 8px;color:#13243d;line-height:1.4}
+#suiteSourcing .src-anblock>h4 small{font-weight:650;font-size:12.5px;color:#3f5169;margin-left:4px}
+#suiteSourcing .src-mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#suiteSourcing .src-mgrid .src-cm .cv{font-size:16.5px}
+#suiteSourcing .src-minibars{display:flex;align-items:flex-end;gap:14px;height:78px;padding:8px 10px;background:#f4f8fd;border:1px solid #d2ddeb;border-radius:12px}
+#suiteSourcing .src-mb{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;min-width:64px}
+#suiteSourcing .src-mb .bar{width:34px;border-radius:6px 6px 2px 2px;background:#9cc2e8}
+#suiteSourcing .src-mb.now .bar{background:var(--src-blue)}
+#suiteSourcing .src-mb .val{font-size:12.5px;font-weight:850;color:#10243c;white-space:nowrap}
+#suiteSourcing .src-mb .lbl{font-size:11.5px;font-weight:700;color:#3b4c64;white-space:nowrap}
+#suiteSourcing .src-emptybar{height:6px;background:#e4ebf4;border-radius:999px;width:34px}
+#suiteSourcing .src-evgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+#suiteSourcing .src-evline{font-size:13.5px;line-height:1.55;color:#1c2e47;background:#f6f9fe;border:1px solid #d7e1ee;border-radius:10px;padding:7px 10px;font-weight:650}
+#suiteSourcing .src-evline b{font-weight:850}
+#suiteSourcing .src-honey-item{border:1.5px solid #c2cfe1;background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 5px 16px rgba(23,32,51,.05)}
+#suiteSourcing .src-honey-item.pass{border-color:#6fae90;background:#f5fbf8}
+#suiteSourcing .src-honey-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+#suiteSourcing .src-honey-kw{font-size:19px;font-weight:850;color:#10243c;line-height:1.3;overflow-wrap:anywhere}
+#suiteSourcing .src-honey-sub{font-size:13px;color:#34445d;margin-top:2px}
+#suiteSourcing .src-cks{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+#suiteSourcing .src-ck{display:inline-flex;align-items:center;border-radius:9px;padding:5px 9px;font-size:12.5px;font-weight:800;line-height:1.35}
+#suiteSourcing .src-ck.ok{background:#e2f3ea;color:#12533b;border:1px solid #a9d2bf}
+#suiteSourcing .src-ck.no{background:#f0f2f6;color:#5b6b82;border:1px solid #d4dae3}
+#suiteSourcing .src-criteria{font-size:13.5px;line-height:1.6;color:#1c2e47;background:#f6f9fe;border:1.5px solid #c8d6e8;border-radius:12px;padding:9px 12px;margin:0 0 12px;font-weight:650}
+#suiteSourcing .src-criteria b{font-weight:850}
+#suiteSourcing .src-hprods{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+#suiteSourcing .src-hprod{display:flex;gap:8px;align-items:center;border:1px solid #d7e1ee;border-radius:10px;padding:8px 10px;background:#fbfdff;min-width:0}
+#suiteSourcing .src-hprod .nm{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:750;color:#14243b;line-height:1.4;overflow-wrap:anywhere}
+#suiteSourcing .src-hprod .pr{flex:0 0 auto;font-size:14px;font-weight:850;color:#10243c;white-space:nowrap}
+#suiteSourcing .src-hacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#suiteSourcing .src-anprod-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){
+  #suiteSourcing .src-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #suiteSourcing .src-findbtn{grid-column:1/-1}
+  #suiteSourcing .src-mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #suiteSourcing .src-evgrid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  #suiteSourcing .src-filters{grid-template-columns:1fr}
+  #suiteSourcing .src-anprod-actions{gap:6px}
+}
+/* ===== Kpang ads: action TOP · comparison · conversion · price adj · BCG · funnel ===== */
   .tagpill{display:inline-block;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap;line-height:1.5}
   .tagpill.t-loss{background:var(--accent-soft);color:var(--accent)}
   .tagpill.t-zero{background:var(--accent-soft);color:var(--accent)}
@@ -1242,34 +1169,115 @@
       </div>
     </div>
   </section>
-  <section id="suiteSourcing" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabSourcing">
+          <section id="suiteSourcing" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabSourcing">
     <div class="src-wrap">
       <div class="src-head">
         <span class="src-pill" data-src-i18n="pill">쿠팡 소싱 워크벤치 · 选品工作台</span>
-        <h2 data-src-i18n="title">팔 상품, 데이터로 고르고 마진까지 확인하세요</h2>
-        <p data-src-i18n="intro">키워드 확장 → 시장 후보 → 1688 소싱 링크 → 리뷰 개선점까지 한곳에서 정리합니다. 모든 계산은 기기 안에서 즉시 이뤄집니다.</p>
+        <h2 data-src-i18n="title">팔리는 상품 찾기 — 신규·급상승 키워드와 꿀 아이템</h2>
+        <p data-src-i18n="intro">네이버 데이터랩 인기검색어·네이버 쇼핑 상위 상품·쿠팡 검색창 제안어를 모아, 지금 뜨는 키워드와 경쟁이 낮은 틈새 상품을 찾아 드립니다. 쿠팡 판매·검색 데이터는 아닙니다.</p>
       </div>
 
       <nav class="src-tabs" role="tablist" aria-label="소싱 도구">
-        <button type="button" class="src-tab" id="srcTabMarket" role="tab" aria-selected="true" data-src-tab="market" data-src-i18n="tabMarket">시장 탐색</button>
+        <button type="button" class="src-tab" id="srcTabFind" role="tab" aria-selected="true" data-src-tab="find" data-src-i18n="tabFind">잘 팔리는 상품</button>
+        <button type="button" class="src-tab" id="srcTabMarket" role="tab" aria-selected="false" data-src-tab="market" data-src-i18n="tabMarket">키워드 확장</button>
         <button type="button" class="src-tab" id="srcTabBoard" role="tab" aria-selected="false" data-src-tab="board" data-src-i18n="tabBoard">소싱 보드</button>
         <button type="button" class="src-tab" id="srcTabReviews" role="tab" aria-selected="false" data-src-tab="reviews" data-src-i18n="tabReviews">리뷰 분석</button>
       </nav>
 
-      <section id="srcPanelMarket" class="src-panel" role="tabpanel" aria-labelledby="srcTabMarket">
+      <div class="src-fixednote" id="srcFixedNote">
+        <p data-src-i18n="fixedNote1">네이버 데이터랩·네이버 쇼핑 상위 n개 기준 · 쿠팡 판매·검색 데이터 아님</p>
+        <p data-src-i18n="fixedNote2">데이터랩 값은 순위(1~500위)이며 검색량 숫자가 아님</p>
+        <p data-src-i18n="fixedNote3">구매수는 일부 상품만 표시</p>
+        <p data-src-i18n="fixedNote4">점수는 자체 산식 추정치</p>
+      </div>
+
+      <!-- ===================== ① 잘 팔리는 상품 (find) ===================== -->
+      <section id="srcPanelFind" class="src-panel" role="tabpanel" aria-labelledby="srcTabFind">
+        <div class="src-card" id="srcFindCard">
+          <h3 data-src-i18n="findTitle">① 오늘의 신규·급상승 키워드</h3>
+          <p class="src-desc" data-src-i18n="findDesc">카테고리를 고르고 기준일을 정하면 네이버 쇼핑인사이트 인기검색어 TOP 60을 어제·7일 전과 비교해 순위 변동과 신규 진입을 보여 드립니다.</p>
+          <div class="src-filters">
+            <label class="src-field"><span data-src-i18n="majorL">대분류</span><select id="srcMajor" class="src-select"></select></label>
+            <label class="src-field"><span data-src-i18n="subL">2차 카테고리</span><select id="srcSub" class="src-select"></select></label>
+            <label class="src-field"><span data-src-i18n="dateL">기준일</span><input id="srcDate" type="date" class="src-input"></label>
+            <button type="button" id="srcFindRun" class="src-btn primary src-findbtn" data-src-i18n="findRun">조회</button>
+          </div>
+          <p class="src-meta" id="srcFindMeta"></p>
+          <div class="src-error hidden" id="srcFindError"></div>
+          <div class="src-empty hidden" id="srcFindLoading" data-src-i18n="findLoading">데이터랩 인기검색어를 불러오는 중… (처음 조회는 5초 정도 걸려요)</div>
+          <div id="srcFindResult" class="hidden">
+            <div class="src-sortrow">
+              <span class="src-sortlabel" data-src-i18n="sortL2">정렬</span>
+              <button type="button" class="src-pillbtn" data-fsort="rank" data-src-i18n="sortRank">오늘 순위</button>
+              <button type="button" class="src-pillbtn" data-fsort="rising" data-src-i18n="sortRising">급상승</button>
+              <button type="button" class="src-pillbtn" data-fsort="new" data-src-i18n="sortNew">신규</button>
+              <label class="src-check src-onlymovers"><input type="checkbox" id="srcFindOnlyMovers"><span data-src-i18n="onlyMovers">신규·급상승만</span></label>
+            </div>
+            <div class="src-table-wrap">
+              <table class="src-table src-findtable" id="srcFindTable">
+                <thead><tr>
+                  <th data-src-i18n="colKw">키워드</th>
+                  <th data-src-i18n="colRank">오늘 순위</th>
+                  <th data-src-i18n="colDay">어제 대비</th>
+                  <th data-src-i18n="colWeek">7일 전 대비</th>
+                  <th data-src-i18n="colNew">신규</th>
+                  <th data-src-i18n="colSeason">계절성(월)</th>
+                  <th data-src-i18n="colAction">분석</th>
+                </tr></thead>
+                <tbody id="srcFindBody"></tbody>
+              </table>
+            </div>
+            <div class="src-actions">
+              <button type="button" id="srcSeasonBtn" class="src-btn small" data-src-i18n="seasonBtn">계절성(월별 인기) 불러오기</button>
+              <span class="src-note" id="srcSeasonNote" style="margin:0"></span>
+            </div>
+            <p class="src-note" id="srcFindNote"></p>
+          </div>
+        </div>
+
+        <div class="src-card" id="srcAnalysisCard">
+          <h3 data-src-i18n="anTitle">② 키워드 분석 카드</h3>
+          <p class="src-desc" data-src-i18n="anDesc">키워드를 넣으면 데이터랩 순위, 네이버 쇼핑 상위 상품의 경쟁·가격·리뷰 지표, 상품명에 자주 쓰인 단어, 잘 팔리는 상품 TOP 10을 한 장으로 보여 드립니다.</p>
+          <div class="src-searchrow">
+            <input id="srcAnalyzeKw" class="src-input" type="search" placeholder="키워드 직접 입력 (예: 가습기)" autocomplete="off">
+            <button type="button" class="src-btn primary" id="srcAnalyzeBtn" data-src-i18n="anBtn">분석</button>
+          </div>
+          <div class="src-error hidden" id="srcAnalyzeError"></div>
+          <div class="src-empty hidden" id="srcAnalyzeLoading" data-src-i18n="anLoading">키워드 분석 중… (네이버 쇼핑 상위 상품을 불러와요)</div>
+          <div id="srcAnalyzeResult"></div>
+        </div>
+
+        <div class="src-card" id="srcHoneyCard">
+          <div class="src-cand-head">
+            <div>
+              <h3 data-src-i18n="honeyTitle">③ 꿀 아이템 후보 TOP 10</h3>
+              <p class="src-desc" data-src-i18n="honeyDesc">신규 진입·급상승이면서 리뷰 장벽과 상위권 쏠림이 낮고, 가격대가 맞고, 쿠팡 검색창 제안어에도 등장하는 키워드를 자체 점수로 정렬합니다.</p>
+            </div>
+            <button type="button" class="src-btn small" id="srcHoneyRun" data-src-i18n="honeyRun">꿀 아이템 찾기</button>
+          </div>
+          <p class="src-criteria" id="srcHoneyCriteria"></p>
+          <div class="src-error hidden" id="srcHoneyError"></div>
+          <div class="src-empty hidden" id="srcHoneyLoading" data-src-i18n="honeyLoading">후보 키워드의 네이버 쇼핑 상위 상품을 확인하는 중…</div>
+          <div id="srcHoneyList"></div>
+        </div>
+      </section>
+
+      <!-- ===================== 키워드 확장 (market) ===================== -->
+      <section id="srcPanelMarket" class="src-panel hidden" role="tabpanel" aria-labelledby="srcTabMarket">
         <div class="src-card">
-          <h3 data-src-i18n="kwTitle">1. 쿠팡 키워드 확장 — 연관 검색어 찾기</h3>
-          <p class="src-desc" data-src-i18n="kwDesc">한국어 키워드를 넣으면 쿠팡 검색창의 추천 키워드와 검색 결과의 연관 검색어를 실시간으로 가져와요. 중국어 키워드는 淘宝 联想词를 함께 보여드립니다.</p>
+          <h3 data-src-i18n="kwTitle">쿠팡 키워드 확장 — 연관 검색어 찾기</h3>
+          <p class="src-desc" data-src-i18n="kwDesc">한국어 키워드를 넣으면 쿠팡 검색창의 추천 키워드와 한 단계 더 확장한 키워드를 실시간으로 가져와요. 중국어 키워드는 淘宝 联想词를 함께 보여드립니다.</p>
           <div class="src-searchrow">
             <input id="srcKw" class="src-input" type="search" placeholder="예: 보온병 / 保温杯" autocomplete="off">
-            <button type="button" class="src-btn primary" id="srcKwBtn" data-src-i18n="kwBtn">시장 데이터 찾기</button>
+            <button type="button" class="src-btn primary" id="srcKwBtn" data-src-i18n="kwBtn">연관 키워드 찾기</button>
           </div>
           <div class="src-chips" id="srcSeedChips" style="margin-top:10px"></div>
-          <p class="src-note" data-src-i18n="seedHint">추천 검색어를 누르면 바로 골든 키워드 후보와 잘 팔리는 제품을 불러와요. 중국어 검색어는 대표 단어를 한국어로 바꿔서 찾아요.</p>
+          <p class="src-note" data-src-i18n="seedHint">추천 검색어를 누르면 쿠팡 검색창 제안어를 바로 불러와요. 중국어 대표 검색어는 한국어로 바꿔서 찾아요.</p>
           <div class="src-actions">
             <a class="src-btn small" id="srcCoupangLink" href="https://www.coupang.com/" target="_blank" rel="noopener" data-src-i18n="openCoupang">쿠팡에서 검색</a>
             <a class="src-btn small" id="srcNaverLink" href="https://search.naver.com/" target="_blank" rel="noopener" data-src-i18n="openNaver">네이버에서 검색</a>
             <a class="src-btn small" id="src1688Link" href="https://www.1688.com/" target="_blank" rel="noopener" data-src-i18n="open1688">1688에서 검색</a>
+            <button type="button" class="src-btn small" id="srcKwAnalyze" data-src-i18n="kwAnalyze">이 키워드 분석하기</button>
           </div>
           <div class="src-error hidden" id="srcSugError"></div>
           <div class="src-suggest-wrap hidden" id="srcSuggestWrap">
@@ -1288,29 +1296,9 @@
           </div>
         </div>
 
-        <div class="src-card" id="srcGoldenCard">
-          <div class="src-cand-head">
-            <div>
-              <h3 data-src-i18n="goldenTitle">골든 키워드 후보 &amp; 잘 팔리는 제품</h3>
-              <p class="src-desc" data-src-i18n="goldenDesc">한국어 검색어를 넣으면 네이버 쇼핑 상위 상품의 실제 구매수·리뷰·가격을 모아 수요와 경쟁을 비교하고, 구매가 많은 상품을 보여드려요.</p>
-            </div>
-            <button type="button" class="src-btn small" id="srcGoldenRefresh" data-src-i18n="goldenRefresh">다시 불러오기</button>
-          </div>
-          <div class="src-error hidden" id="srcGoldenError"></div>
-          <div class="src-empty hidden" id="srcGoldenLoading" data-src-i18n="goldenLoading">네이버 쇼핑에서 골든 키워드 후보와 인기 상품을 불러오는 중…</div>
-          <div id="srcGoldenResult" class="hidden">
-            <h4 class="src-subhead" data-src-i18n="goldenListTitle">골든 키워드 후보</h4>
-            <div class="src-golden-list" id="srcGoldenList"></div>
-            <h4 class="src-subhead" data-src-i18n="topProductsTitle">잘 팔리는 제품</h4>
-            <p class="src-note" id="srcTopProductsNote"></p>
-            <div class="src-product-grid" id="srcTopProducts"></div>
-          </div>
-          <p class="src-note" data-src-i18n="goldenNote">점수는 네이버 쇼핑 상위 상품의 구매수·리뷰·가격으로 계산한 참고 지표예요. 쿠팡 검색량·전환율 데이터가 아니며, 쿠팡에서 확인할 때는 각 키워드의 「쿠팡 검색」을 눌러 주세요.</p>
-        </div>
-
         <div class="src-grid2">
           <div class="src-card">
-            <h3 data-src-i18n="comboTitle">2. 상품명 조합기</h3>
+            <h3 data-src-i18n="comboTitle">상품명 조합기</h3>
             <p class="src-desc" data-src-i18n="comboDesc">핵심 키워드에 수식어를 붙여 상품명 후보를 만듭니다. 마음에 드는 문구는 복사해 상품명·광고 키워드로 써 보세요.</p>
             <label class="src-field"><span data-src-i18n="comboSeedL">핵심 키워드</span><input id="srcComboSeed" class="src-input" type="text" placeholder="예: 보온병" autocomplete="off"></label>
             <div class="src-modgroup">
@@ -1338,8 +1326,8 @@
           </div>
 
           <div class="src-card">
-            <h3 data-src-i18n="marketTitle">4. 직접 입력 시장 점수 (보조)</h3>
-            <p class="src-desc" data-src-i18n="marketDesc">쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 수집이 막힌 수치는 예시 없이 직접 입력·CSV로 관리해요.</p>
+            <h3 data-src-i18n="marketTitle">직접 입력 시장 점수 (보조)</h3>
+            <p class="src-desc" data-src-i18n="marketDesc">쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 데이터는 「잘 팔리는 상품」 탭의 분석 카드를 쓰고, 여기는 직접 조사한 숫자로 비교할 때 쓰세요.</p>
             <div class="src-table-wrap">
               <table class="src-table" id="srcMarketTable">
                 <thead><tr>
@@ -1366,6 +1354,7 @@
         </div>
       </section>
 
+      <!-- ===================== 소싱 보드 (board) ===================== -->
       <section id="srcPanelBoard" class="src-panel hidden" role="tabpanel" aria-labelledby="srcTabBoard">
         <div class="src-summarybar" id="srcBoardSummary"></div>
         <div class="src-card">
@@ -1450,6 +1439,7 @@
         </div>
       </section>
 
+      <!-- ===================== 리뷰 분석 (reviews) ===================== -->
       <section id="srcPanelReviews" class="src-panel hidden" role="tabpanel" aria-labelledby="srcTabReviews">
         <div class="src-review-layout">
           <div class="src-card">
@@ -1470,7 +1460,7 @@
         </div>
       </section>
 
-      <p class="src-footer" data-src-i18n="footer">키워드 자동완성은 네이버·淘宝 공개 자동완성 API, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 쿠팡·1688의 실시간 판매량·검색량·공급가 같은 비공개 데이터는 별도 제휴·계정 연동이 필요해 아직 자동 수집하지 않습니다. 계산과 저장은 사용자가 입력한 값 기준입니다.</p>
+      <p class="src-footer" data-src-i18n="footer">키워드 확장은 쿠팡 검색창 자동완성, 중국어 联想词는 淘宝에서 가져옵니다. 「잘 팔리는 상품」의 인기검색어 순위는 네이버 데이터랩 쇼핑인사이트, 상품·리뷰·가격 지표는 네이버 모바일 검색 상위 상품 카드, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 이 값들은 쿠팡 검색량·판매량·전환율이 아닌 참고 지표이며, 점수는 자체 산식 추정치입니다. 쿠팡·1688의 실시간 판매 데이터와 1688 공급가는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.</p>
     </div>
     <div class="src-toast" id="srcToast"></div>
     <div class="src-modal" id="srcCopyModal" hidden>
@@ -1485,6 +1475,10 @@
       </div>
     </div>
   </section>
+
+
+
+
 
 </main>
 <div class="toast" id="toast"></div>
@@ -5462,153 +5456,219 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   var I18N = {
     ko: {
       pill: '쿠팡 소싱 워크벤치 · 选品工作台',
-      title: '팔 상품, 데이터로 고르고 마진까지 확인하세요',
-      intro: '키워드 확장 → 시장 후보 → 1688 소싱 링크 → 리뷰 개선점까지 한곳에서 정리합니다. 모든 계산은 기기 안에서 즉시 이뤄집니다.',
-      tabMarket: '시장 탐색', tabBoard: '소싱 보드', tabReviews: '리뷰 분석',
-      kwTitle: '1. 쿠팡 키워드 확장 — 연관 검색어 찾기',
-      kwDesc: '한국어 키워드를 넣으면 쿠팡 검색창의 추천 키워드와 검색 결과의 연관 검색어를 실시간으로 가져와요. 중국어 키워드는 淘宝 联想词를 함께 보여드립니다.',
-      kwBtn: '시장 데이터 찾기', openCoupang: '쿠팡에서 검색', openNaver: '네이버에서 검색', open1688: '1688에서 검색',
-      seedHint: '추천 검색어를 누르면 바로 불러와요. 중국어 대표 검색어는 한국어로 바꿔서 찾아요.',
-      goldenTitle: '골든 키워드 후보 & 잘 팔리는 제품',
-      goldenDesc: '쿠팡 연관 키워드로 후보를 찾고, 각 키워드의 네이버 쇼핑 상위 상품 구매수·리뷰·가격을 모아 골든 키워드 후보와 잘 팔리는 제품을 보여드려요.',
-      goldenRefresh: '다시 불러오기', goldenLoading: '쿠팡 연관 키워드와 네이버 쇼핑 인기 상품을 불러오는 중…',
-      goldenListTitle: '골든 키워드 후보', topProductsTitle: '잘 팔리는 제품',
-      goldenNote: '점수는 각 키워드의 네이버 쇼핑 상위 상품 구매수·리뷰·가격으로 계산한 참고 지표예요. 쿠팡 검색량·전환율 데이터가 아니며, 쿠팡에서 확인할 때는 각 키워드의 「쿠팡 검색」을 눌러 주세요.',
-      goldenErr: '시장 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
-      goldenErrWeb: '웹 정적 버전에서는 시장 데이터 서버에 연결할 수 없어요. Pickle 미니앱에서 확인해 주세요.',
-      goldenNeedKorean: '이 중국어 검색어는 한국어 변환이 없어요. 추천 검색어를 누르거나 한국어 키워드로 검색해 주세요.',
-      goldenEmpty: '이 검색어로는 네이버 쇼핑 상품을 찾지 못했어요. 더 짧은 한국어 키워드로 다시 찾아보세요.',
-      gScore: '기회 점수', gBuy: '구매수 합계', gReviews: '리뷰 합계', gMidReviews: '중간 리뷰', gAvgPrice: '평균가', gProducts: '상품 수',
-      gUseKw: '이 키워드로 보기', gCoupang: '쿠팡 검색', topNote: '네이버 쇼핑 「{q}」 상위 상품 기준 · 쿠팡 판매 데이터 아님',
-      prodBuy: '구매 {n}', prodReview: '리뷰 {n}', prodRating: '평점 {n}', prodView: '상품 보기', prodAdd: '소싱 보드에 담기',
-      prodAddToast: '소싱 보드에 상품을 채워 넣었어요. 원가·수수료 확인 후 저장하세요.', prodNoImage: '이미지 없음',
-      marketTitle: '4. 직접 입력 시장 점수 (보조)',
-      marketDesc: '쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 데이터는 위의 골든 키워드 카드를 쓰고, 여기는 직접 조사한 숫자로 비교할 때 쓰세요.',
-      sugKr: '쿠팡 검색창 — 입력할 때 뜨는 추천 키워드', sugRelated: '쿠팡 검색 결과 — 연관 검색어', sugZh: '淘宝 联想词',
-      sugExpanded: '쿠팡 연관 키워드 — 자동완성 확장',
+      title: '팔리는 상품 찾기 — 신규·급상승 키워드와 꿀 아이템',
+      intro: '네이버 데이터랩 인기검색어·네이버 쇼핑 상위 상품·쿠팡 검색창 제안어를 모아, 지금 뜨는 키워드와 경쟁이 낮은 틈새 상품을 찾아 드립니다. 쿠팡 판매·검색 데이터는 아닙니다.',
+      tabFind: '잘 팔리는 상품', tabMarket: '키워드 확장', tabBoard: '소싱 보드', tabReviews: '리뷰 분석',
+      fixedNote1: '네이버 데이터랩·네이버 쇼핑 상위 n개 기준 · 쿠팡 판매·검색 데이터 아님',
+      fixedNote2: '데이터랩 값은 순위(1~500위)이며 검색량 숫자가 아님',
+      fixedNote3: '구매수는 일부 상품만 표시',
+      fixedNote4: '점수는 자체 산식 추정치',
+
+      findTitle: '① 오늘의 신규·급상승 키워드',
+      findDesc: '카테고리를 고르고 기준일을 정하면 네이버 쇼핑인사이트 인기검색어 TOP 60을 어제·7일 전과 비교해 순위 변동과 신규 진입을 보여 드립니다.',
+      majorL: '대분류', subL: '2차 카테고리', dateL: '기준일', subAll: '전체 (2차 없음)', findRun: '조회',
+      findLoading: '데이터랩 인기검색어를 불러오는 중… (처음 조회는 5초 정도 걸려요)',
+      findErr: '데이터랩 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
+      findErrWeb: '웹 정적 버전에서는 데이터 서버에 연결할 수 없어요. Pickle 미니앱에서 확인해 주세요.',
+      findErrBadDate: '기준일은 최근 1년 안의 날짜로 골라 주세요.',
+      findPartial: '일부 페이지를 불러오지 못해 신규 판정이 제한될 수 있어요. 다시 조회하면 빠진 페이지만 채웁니다.',
+      sortL2: '정렬', sortRank: '오늘 순위', sortRising: '급상승', sortNew: '신규', onlyMovers: '신규·급상승만',
+      colKw: '키워드', colRank: '오늘 순위', colDay: '어제 대비', colWeek: '7일 전 대비', colNew: '신규', colSeason: '계절성(월)', colAction: '분석',
+      findNote: '데이터랩 인기검색어는 네이버 쇼핑인사이트 카테고리별 순위(1~500위)입니다. 「신규」는 7일 전 TOP {n} 밖에 있다가 오늘 들어온 키워드, 「급상승」은 어제 대비 10계단 이상 또는 7일 전 대비 20계단 이상 오른 키워드예요. 어제·7일 전도 같은 TOP {n} 기준으로 비교합니다.',
+      seasonBtn: '계절성(월별 인기) 불러오기', seasonLoading: '12개월 월별 인기 순위를 불러오는 중…', seasonNote: '계절성 = 지난 12개월 월별 인기 순위 TOP 20에 든 달(최대 2개월 표시).', seasonNoteProgress: '계절성 불러오는 중… {a}/12개월', seasonErr: '계절성 데이터를 불러오지 못했어요.', seasonNoteDone: '계절성 12개월 불러왔어요.',
+      newWeek: 'NEW', newDay: '어제 신규', risingFlag: '급상승', deltaNone: '—', deltaFlat: '0',
+
+      anTitle: '② 키워드 분석 카드',
+      anDesc: '키워드를 넣으면 데이터랩 순위, 네이버 쇼핑 상위 상품의 경쟁·가격·리뷰 지표, 상품명에 자주 쓰인 단어, 잘 팔리는 상품 TOP 10을 한 장으로 보여 드립니다.',
+      anPlaceholder: '키워드 직접 입력 (예: 가습기)', anBtn: '분석',
+      anLoading: '키워드 분석 중… (네이버 쇼핑 상위 상품을 불러와요)',
+      anErr: '분석하지 못했어요. 잠시 후 다시 시도해 주세요.',
+      anNeedKorean: '이 중국어 단어는 한국어 변환이 없어요. 한국어 키워드로 넣어 주세요.',
+      anEmpty: '이 키워드로는 네이버 쇼핑 상품을 찾지 못했어요. 더 짧은 한국어 키워드로 다시 찾아보세요.',
+      anSubFmt: '수집 {at} · 네이버 모바일 쇼핑 상위 {n}개 상품 카드 기준',
+      secDemand: '수요 — 데이터랩 순위 · 쿠팡 검색창 제안어',
+      secComp: '경쟁 — 네이버 쇼핑 상위 {n}개 기준',
+      secPrice: '가격 — 네이버 상위 상품 기준',
+      secTokens: '상품명 키워드 빈도 Top 10',
+      secTop: '잘 팔리는 상품 TOP 10',
+      secCands: '후보 키워드 비교 (쿠팡 검색창 제안어 기준)',
+      dlRankLabel: '데이터랩 순위', dlOutFmt: '이 카테고리·기준일 데이터랩 TOP {n} 밖', dlNoData: '데이터랩 순위가 없어요. 위 보드에서 이 카테고리·기준일을 먼저 조회하면 함께 표시됩니다.',
+      dlWeek: '7일 전', dlPrev: '어제', dlToday: '기준일',
+      dlLineFmt: '데이터랩 「{date}」 {rank}위 · 어제 {day} · 7일 전 {week}',
+      dlSeasonLabel: '계절성(월별 TOP 20 진입 월)',
+      sugTitle: '쿠팡 검색창 제안어', sugHitFmt: '쿠팡 검색창 제안어에 이 키워드가 등장합니다 (예: {ex}).', sugNoHit: '쿠팡 검색창 제안어에는 이 키워드가 없습니다.',
+      metN: '상품 수 (표본)', metMedian: '중위 리뷰수', metShare: '상위 10개 리뷰 점유율', metAd: '광고 비중', metNew: '신상품 비율', metOversea: '해외상품 비율', metBrand: '브랜드 스토어 비율', metPurchaseCov: '구매수 표시 상품', metCovFmt: '{a} / {n}개',
+      metRating: '평균 평점', metReviews: '리뷰 합계', metPurchases: '구매수 합계',
+      priceCore: '핵심 가격대 (Q1~Q3)', priceMin: '최저가', priceAvg: '평균가', priceMax: '최고가', priceSpread: '가격 편차율',
+      scoreGolden: '골든 키워드 점수', badgeGolden: '골든 키워드', badgeHoney: '꿀 아이템', honeyCondFmt: '꿀 아이템 조건 {a}/5',
+      evTitle: '판정 근거', evDlRank: '데이터랩「{date}」 {rank}위 (어제 {day}, 7일 전 {week})', evDlOut: '데이터랩「{date}」 TOP {n} 밖', evNoDl: '데이터랩 순위 없음 — 보드에서 이 카테고리·기준일을 먼저 조회하면 표시됩니다',
+      evComp: '네이버 상위 {n}개 상품: 중위 리뷰 {med} · 상위 10개 리뷰 점유율 {share}% · 광고 {ad}%', evPrice: '핵심 가격대 {low}~{high} · 평균 {avg}', evSuggestHit: '쿠팡 검색창 제안어에 등장 (예: {ex})', evSuggestNo: '쿠팡 검색창 제안어에 없음',
+      evDayNone: '—', evDayUp: '+{n}계단', evDayDown: '{n}계단', evDayFlat: '변동 없음',
+      compNote: '측정 기준: 네이버 모바일 검색 「{q}」 상위 {n}개 상품 카드 · 쿠팡 데이터 아님. 중위 리뷰는 리뷰 많은 순이 아닌 검색 노출 순 상품 기준입니다.',
+      tokensNote: '상위 상품명에서 자주 나온 단어(숫자·모델명 제외).',
+      topNote: '네이버 쇼핑 「{q}」 상위 상품 기준 · 쿠팡 판매 데이터 아님',
+      candKwCol: '키워드', candGoldenCol: '골든 점수', candMedCol: '중위 리뷰', candShareCol: '상위10 점유율', candAvgCol: '평균가', candBtn: '분석',
+      prodBuy: '구매 {n}', prodReview: '리뷰 {n}', prodRating: '평점 {n}', prodView: '상품 보기', prodAdd: '소싱 보드 담기', prodAd: '광고', prodCoupang: '쿠팡 검색', prod1688: '1688 검색', prodNoImage: '이미지 없음', prodPurchNone: '구매수 미표시', goldenEmpty: '표시할 상품이 없어요.',
+      prodAddToast: '소싱 보드에 상품을 채워 넣었어요. 원가·수수료 확인 후 저장하세요.',
+
+      honeyTitle: '③ 꿀 아이템 후보 TOP 10',
+      honeyDesc: '신규 진입·급상승이면서 리뷰 장벽과 상위권 쏠림이 낮고, 가격대가 맞고, 쿠팡 검색창 제안어에도 등장하는 키워드를 자체 점수로 정렬합니다.',
+      honeyRun: '꿀 아이템 찾기', honeyLoading: '후보 키워드의 네이버 쇼핑 상위 상품을 확인하는 중…',
+      honeyErr: '꿀 아이템 후보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
+      honeyEmpty: '이 카테고리에서는 신규·급상승 후보를 찾지 못했어요. 다른 카테고리나 기준일로 조회해 보세요.',
+      honeyNone: '오늘은 5가지 조건을 모두 채운 후보가 없어요. 조건에 가까운 순서로 보여 드립니다.',
+      honeySummary: '후보 {n}개 · 조건 5/5 충족 {h}개 · 평가 {ev}개(신규·급상승 후보 {pool}개 중)',
+      critTitle: '기본 기준 —', critFmt: '① 신규 진입(7일 전 TOP {top} 밖) 또는 급상승(어제 +{jump}계단 · 7일 전 +{wjump}계단 이상) ② 중위 리뷰 ≤ {med} ③ 상위 10개 리뷰 점유율 ≤ {share}% ④ 핵심 가격대(Q1~Q3)가 {low}~{high}와 겹침 ⑤ 쿠팡 검색창 제안어 등장. 모두 자체 산식 기준입니다.',
+      ckMomNewWeek: '신규 진입 (7일 전 TOP 밖)', ckMomNewDay: '어제 TOP 밖 → 진입', ckMomRise: '급상승', ckMomDay: '계단(어제)', ckMomWeek: '계단(7일 전)',
+      ckReviewsFmt: '중위 리뷰 {v}', ckShareFmt: '상위10 리뷰 {v}%', ckPriceFmt: '핵심가 {low}~{high}', ckSuggest: '쿠팡 제안어 등장', ckSuggestNo: '쿠팡 제안어 없음', ckMomentumNo: '신규·급상승 아님',
+      honeyScoreLabel: '꿀 아이템 점수', honeyOpen: '분석 카드에서 보기',
+
+      kwTitle: '쿠팡 키워드 확장 — 연관 검색어 찾기',
+      kwDesc: '한국어 키워드를 넣으면 쿠팡 검색창의 추천 키워드와 한 단계 더 확장한 키워드를 실시간으로 가져와요. 중국어 키워드는 淘宝 联想词를 함께 보여드립니다.',
+      kwBtn: '연관 키워드 찾기', kwAnalyze: '이 키워드 분석하기', openCoupang: '쿠팡에서 검색', openNaver: '네이버에서 검색', open1688: '1688에서 검색',
+      seedHint: '추천 검색어를 누르면 쿠팡 검색창 제안어를 바로 불러와요. 중국어 대표 검색어는 한국어로 바꿔서 찾아요.',
+      sugKr: '쿠팡 검색창 — 입력할 때 뜨는 추천 키워드', sugRelated: '쿠팡 검색 결과 — 연관 검색어', sugZh: '淘宝 联想词', sugExpanded: '쿠팡 연관 키워드 — 자동완성 확장',
       sugExpandedNote: '쿠팡 검색 결과 페이지는 서버에서 바로 불러오지 못해, 쿠팡 검색창 자동완성에서 한 단계 더 뽑은 키워드를 함께 보여드려요.',
-      sugCopy: '전체 복사', sugCopyTitle: '쿠팡 연관 키워드',
-      comboTitle: '2. 상품명 조합기',
-      comboDesc: '핵심 키워드에 수식어를 붙여 상품명 후보를 만듭니다. 마음에 드는 문구는 복사해 상품명·광고 키워드로 써 보세요.',
+      sugCopy: '전체 복사', sugCopyTitle: '쿠팡 연관 키워드', suggRelatedEmpty: '쿠팡 연관 키워드를 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.',
+      suggErr: '쿠팡 연관어를 불러오지 못했어요. 잠시 후 다시 시도하거나 검색어를 직접 바꿔 보세요.', suggErrWeb: '웹 정적 버전에서는 쿠팡 연관어 서버에 연결할 수 없어요. Pickle 미니앱에서 자동으로 불러오거나, 검색어를 직접 입력해 주세요.',
+      suggEmpty: '쿠팡에서 연관 검색어를 찾지 못했어요. 더 짧은 핵심 단어로 다시 찾아보세요.', suggLoading: '쿠팡 연관어 찾는 중…', suggSource: '출처: {s} · 쿠팡이 제시하는 키워드라 검색량과는 달라요.',
+
+      comboTitle: '상품명 조합기', comboDesc: '핵심 키워드에 수식어를 붙여 상품명 후보를 만듭니다. 마음에 드는 문구는 복사해 상품명·광고 키워드로 써 보세요.',
       comboSeedL: '핵심 키워드', comboModL: '붙일 수식어 (여러 개 선택)', comboBtn: '조합 만들기', comboResult: '생성된 상품명 후보', copy: '복사',
 
+      marketTitle: '직접 입력 시장 점수 (보조)', marketDesc: '쿠팡에서 직접 확인한 숫자를 넣으면 수요·경쟁·가격·리뷰 장벽을 합쳐 기회 점수를 계산합니다. 자동 데이터는 「잘 팔리는 상품」 탭의 분석 카드를 쓰고, 여기는 직접 조사한 숫자로 비교할 때 쓰세요.',
       mKeyword: '키워드', mSearch: '월 검색량', mProducts: '쿠팡 상품 수', mPrice: '평균 판매가(₩)', mReviews: '평균 리뷰 수', mScore: '기회 점수',
-      marketEmpty: '아직 입력한 키워드가 없어요. 행을 추가해 직접 조사한 숫자를 넣어 보세요.',
-      addRow: '＋ 행 추가', sampleRow: '예시 채우기', copySummary: '요약 복사', exportCsv: 'CSV 저장',
-      marketNote: '점수는 입력값을 바탕으로 한 참고용 지표예요. 검색량·상품 수·평균가·리뷰 수를 모르면 일부 항목만 비워 둬도 계산됩니다.',
-      boardTitle: '소싱 후보 보드',
-      boardDesc: '후보를 저장하면 마진·손익분기 ROAS·최대 매입가·진입 점수를 자동 계산합니다. 1688 검색 링크와 메모까지 한 카드에 모아요.',
+      marketEmpty: '아직 입력한 키워드가 없어요. 행을 추가해 직접 조사한 숫자를 넣어 보세요.', addRow: '＋ 행 추가', sampleRow: '예시 채우기', copySummary: '요약 복사', exportCsv: 'CSV 저장',
+      marketNote: '점수는 입력값을 바탕으로 한 참고용 지표예요. 검색량·상품 수·평균가·리뷰 수를 모르면 일부 항목만 비워 둬도 계산됩니다.', marketScoreNote: '계산식: 수요(검색량) 30% + 경쟁(검색량÷상품 수) 30% + 가격대 20% + 리뷰 장벽 20%. 입력이 빠진 항목은 빼고 계산해요.',
+
+      boardTitle: '소싱 후보 보드', boardDesc: '후보를 저장하면 마진·손익분기 ROAS·최대 매입가·진입 점수를 자동 계산합니다. 1688 검색 링크와 메모까지 한 카드에 모아요.',
       addCandidate: '＋ 후보 추가', sortL: '정렬', sortScore: '점수 높은 순', sortMargin: '순익률 높은 순', sortProfit: '개당 순익 높은 순', sortNew: '최근 추가 순', rateSource: '환율 출처',
-      formAdd: '새 소싱 후보', formEdit: '소싱 후보 수정',
-      fName: '상품명 / 메모 제목', fKeyword: '쿠팡 검색 키워드', fZh: '1688 중국어 검색어', fStatus: '진행 상태',
-      stReview: '검토 중', stSample: '샘플 주문', stOrdered: '발주 완료', stHold: '보류', stExcluded: '제외',
-      fPrice: '쿠팡 판매가 (₩)', fSales: '월 예상 판매량 (선택)', fReviews: '평균 리뷰 수 (선택)', fComp: '경쟁 강도',
-      compLow: '낮음 — 상위 5개 리뷰 적음', compMid: '보통', compHigh: '높음 — 대형 셀러 많음',
-      formCost: '원가·마진', fCost: '1688 매입가 (¥ / 개)', fFreight: '중국→한국 운송비 (¥ / 개)', fRate: '환율 (1¥ = ?₩)', loadRate: '시세 불러오기',
+      formAdd: '새 소싱 후보', formEdit: '소싱 후보 수정', fName: '상품명 / 메모 제목', fKeyword: '쿠팡 검색 키워드', fZh: '1688 중국어 검색어', fStatus: '진행 상태',
+      stReview: '검토 중', stSample: '샘플 주문', stOrdered: '발주 완료', stHold: '보류', stExcluded: '제외', fPrice: '쿠팡 판매가 (₩)', fSales: '월 예상 판매량 (선택)', fReviews: '평균 리뷰 수 (선택)', fComp: '경쟁 강도',
+      compLow: '낮음 — 상위 5개 리뷰 적음', compMid: '보통', compHigh: '높음 — 대형 셀러 많음', formCost: '원가·마진', fCost: '1688 매입가 (¥ / 개)', fFreight: '중국→한국 운송비 (¥ / 개)', fRate: '환율 (1¥ = ?₩)', loadRate: '시세 불러오기',
       fFee: '플랫폼 수수료율 (% + VAT)', fFulfill: '배송 방식', fulfillRocket: '로켓그로스', fulfillSeller: '셀러 자체배송', fFulfillFee: '배송·처리비 (₩ / 개)',
-      fRoas: '광고 ROAS (%)', fReturn: '반품률 (%)', fReturnLoss: '반품 1건 손실 (₩)', fTarget: '목표 순익률 (%)', fNote: '메모',
-      save: '저장', cancel: '취소', formNote: '저장하면 이 브라우저에 남고, 계산은 입력 즉시 반영됩니다.',
-      revTitle: '리뷰에서 불만·개선점 찾기',
-      revDesc: '쿠팡 상품 리뷰를 한 줄에 하나씩 붙여 넣으세요. 별점이 있으면 `1|내용`처럼 앞에 숫자를 붙이면 됩니다. 단어 빈도와 부정 표현을 기기 안에서 분석합니다.',
-      revRun: '리뷰 분석', revSample: '예시 채우기', clear: '지우기', revResultTitle: '분석 결과', revEmpty: '리뷰를 붙여 넣고 「리뷰 분석」을 눌러 주세요.',
-      revNote: '리뷰 원문은 저장·전송하지 않습니다. 분석 결과는 이 화면에만 표시돼요.',
-      footer: '키워드 자동완성과 연관 검색어는 쿠팡, 중국어 联想词는 淘宝에서 가져옵니다. 골든 키워드·인기 상품 지표는 네이버 쇼핑 공개 검색 결과, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 네이버 쇼핑 수치는 쿠팡 검색량·전환율·판매량이 아닌 참고 지표이며, 쿠팡·1688의 실시간 판매 데이터는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.',
+      fRoas: '광고 ROAS (%)', fReturn: '반품률 (%)', fReturnLoss: '반품 1건 손실 (₩)', fTarget: '목표 순익률 (%)', fNote: '메모', save: '저장', cancel: '취소', formNote: '저장하면 이 브라우저에 남고, 계산은 입력 즉시 반영됩니다.',
+
+      revTitle: '리뷰에서 불만·개선점 찾기', revDesc: '쿠팡 상품 리뷰를 한 줄에 하나씩 붙여 넣으세요. 별점이 있으면 `1|내용`처럼 앞에 숫자를 붙이면 됩니다. 단어 빈도와 부정 표현을 기기 안에서 분석합니다.',
+      revRun: '리뷰 분석', revSample: '예시 채우기', clear: '지우기', revResultTitle: '분석 결과', revEmpty: '리뷰를 붙여 넣고 「리뷰 분석」을 눌러 주세요.', revNote: '리뷰 원문은 저장·전송하지 않습니다. 분석 결과는 이 화면에만 표시돼요.',
+      footer: '키워드 확장은 쿠팡 검색창 자동완성, 중국어 联想词는 淘宝에서 가져옵니다. 「잘 팔리는 상품」의 인기검색어 순위는 네이버 데이터랩 쇼핑인사이트, 상품·리뷰·가격 지표는 네이버 모바일 검색 상위 상품 카드, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 이 값들은 쿠팡 검색량·판매량·전환율이 아닌 참고 지표이며, 점수는 자체 산식 추정치입니다. 쿠팡·1688의 실시간 판매 데이터와 1688 공급가는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.',
       selectAll: '전체 선택', close: '닫기',
-      suggErr: '쿠팡 연관어를 불러오지 못했어요. 잠시 후 다시 시도하거나 검색어를 직접 바꿔 보세요.',
-      suggErrWeb: '웹 정적 버전에서는 쿠팡 연관어 서버에 연결할 수 없어요. Pickle 미니앱에서 자동으로 불러오거나, 검색어를 직접 입력해 주세요.',
-      suggEmpty: '쿠팡에서 연관 검색어를 찾지 못했어요. 더 짧은 핵심 단어로 다시 찾아보세요.',
-      suggLoading: '쿠팡 연관어 찾는 중…', suggSource: '출처: {s} · 쿠팡이 제시하는 키워드라 검색량과는 달라요.',
-      suggRelatedEmpty: '쿠팡 연관 키워드를 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.',
-      addCandSaved: '소싱 후보를 저장했어요.', addCandUpdated: '소싱 후보를 수정했어요.', candDeleted: '후보를 삭제했어요.',
-      confirmDelete: '한 번 더 누르면 삭제', dataMissing: '일부 추정', recGood: '추천', recCheck: '검토', recCare: '주의', recLoss: '적자',
-      boardEmpty: '아직 저장한 소싱 후보가 없어요. 「＋ 후보 추가」로 첫 상품을 넣어 보세요.',
-      avgMargin: '평균 순익률', recommended: '추천 후보', lossCount: '적자 후보',
-      metricPrice: '판매가', metricProfit: '개당 순익', metricMargin: '순익률', metricScore: '진입 점수',
-      metricSub: '손익분기 ROAS {b} · 최대 매입가 {m}', noBe: '없음', maxBuy: '—',
+      addCandSaved: '소싱 후보를 저장했어요.', addCandUpdated: '소싱 후보를 수정했어요.', candDeleted: '후보를 삭제했어요.', confirmDelete: '한 번 더 누르면 삭제', dataMissing: '일부 추정', recGood: '추천', recCheck: '검토', recCare: '주의', recLoss: '적자',
+      boardEmpty: '아직 저장한 소싱 후보가 없어요. 「＋ 후보 추가」로 첫 상품을 넣어 보세요.', avgMargin: '평균 순익률', recommended: '추천 후보', lossCount: '적자 후보',
+      metricPrice: '판매가', metricProfit: '개당 순익', metricMargin: '순익률', metricScore: '진입 점수', metricSub: '손익분기 ROAS {b} · 최대 매입가 {m}', noBe: '없음', maxBuy: '—',
       statusLabel: '상태', open1688Short: '1688 검색', edit: '수정', del: '삭제', sourceKeyword: '키워드',
       rateOk: '환율 {r}원을 불러왔어요.', rateErr: '환율을 불러오지 못했어요. 직접 입력해 주세요.', rateErrWeb: '웹 정적 버전에서는 환율을 자동으로 불러올 수 없어요. Pickle 미니앱에서 불러오거나 환율을 직접 입력해 주세요.',
       exportEmpty: '내보낼 항목이 없어요.', copied: '복사할 내용을 열었어요.',
-      marketScoreNote: '계산식: 수요(검색량) 30% + 경쟁(검색량÷상품 수) 30% + 가격대 20% + 리뷰 장벽 20%. 입력이 빠진 항목은 빼고 계산해요.',
-      revStatsTotal: '전체 리뷰', revStatsNeg: '부정 리뷰', revStatsPos: '긍정 리뷰',
-      revTopWords: '많이 나온 단어', revPains: '주요 불만 카테고리', revMemo: '개선 메모', revNoPain: '뚜렷한 불만 카테고리가 없어요. 긍정 포인트를 상세페이지에 살려 보세요.',
-      revNeedText: '분석할 리뷰를 먼저 붙여 넣어 주세요.', revNoData: '아직 분석한 리뷰가 없어요.',
-      copyTitle: '복사할 내용', copyHint: '아래 내용을 길게 눌러서 복사하세요.',
-      loadRateDef: '시세 불러오기', sampleSuffix: '예시'
+      revStatsTotal: '전체 리뷰', revStatsNeg: '부정 리뷰', revStatsPos: '긍정 리뷰', revTopWords: '많이 나온 단어', revPains: '주요 불만 카테고리', revMemo: '개선 메모', revNoPain: '뚜렷한 불만 카테고리가 없어요. 긍정 포인트를 상세페이지에 살려 보세요.',
+      revNeedText: '분석할 리뷰를 먼저 붙여 넣어 주세요.', revNoData: '아직 분석한 리뷰가 없어요.', copyTitle: '복사할 내용', copyHint: '아래 내용을 길게 눌러서 복사하세요.', loadRateDef: '시세 불러오기', sampleSuffix: '예시'
     },
     zh: {
       pill: 'Coupang 选品工作台 · 韩国选品',
-      title: '用数据选品，顺手算清利润',
-      intro: '关键词扩展 → 市场候选 → 1688 货源链接 → 评论改进点，在一处整理。所有计算都在本机立即完成。',
-      tabMarket: '市场探索', tabBoard: '选品看板', tabReviews: '评论分析',
-      kwTitle: '1. Coupang 关键词扩展 — 查找关联词',
-      kwDesc: '输入韩语关键词后，实时获取 Coupang 搜索框的自动补全推荐词和搜索结果页的关联搜索词。中文关键词同时显示淘宝联想词。',
-      kwBtn: '加载市场数据', openCoupang: '在 Coupang 搜索', openNaver: '在 Naver 搜索', open1688: '在 1688 搜',
-      seedHint: '点击推荐词即可加载。中文代表词会先换成韩语再查。',
-      goldenTitle: '黄金关键词候选 & 热销商品',
-      goldenDesc: '输入韩语关键词后，用 Coupang 关联词找候选，并汇总每个关键词在 Naver Shopping 顶部商品的购买数、评论数和价格，展示黄金关键词候选和热销商品。',
-      goldenRefresh: '重新加载', goldenLoading: '正在加载 Coupang 关联词和 Naver Shopping 热销商品…',
-      goldenListTitle: '黄金关键词候选', topProductsTitle: '热销商品',
-      goldenNote: '分数是根据各关键词在 Naver Shopping 顶部商品的购买数、评论数、价格计算的参考指标，不是 Coupang 搜索量或转化率。想核对 Coupang 情况请点各关键词的「Coupang 搜索」。',
-      goldenErr: '市场数据没拉到，请稍后再试。',
-      goldenErrWeb: '网页静态版无法连接市场数据服务器，请在 Pickle 迷你应用里查看。',
-      goldenNeedKorean: '这个中文词没有对应韩语，请点推荐词或用韩语关键词搜索。',
-      goldenEmpty: '这个关键词没找到 Naver Shopping 商品，换更短的韩语关键词试试。',
-      gScore: '机会分', gBuy: '购买数合计', gReviews: '评论合计', gMidReviews: '评论中位数', gAvgPrice: '平均价', gProducts: '商品数',
-      gUseKw: '用这个词查看', gCoupang: 'Coupang 搜索', topNote: '来源：Naver Shopping “{q}” 顶部商品 · 不是 Coupang 销售数据',
-      prodBuy: '购买 {n}', prodReview: '评论 {n}', prodRating: '评分 {n}', prodView: '查看商品', prodAdd: '加入选品看板',
-      prodAddToast: '已把商品填入选品看板，确认成本·佣金后保存。', prodNoImage: '无图片',
-      marketTitle: '4. 手动输入市场评分（辅助）',
-      marketDesc: '填入自己在 Coupang 查到的数字，系统把需求、竞争、价格、评论门槛合成机会分。自动数据请用上面的黄金关键词卡片，这里适合用自己查到的数字对比。',
-      sugKr: 'Coupang 搜索框 — 输入时推荐的关键词', sugRelated: 'Coupang 搜索结果 — 关联搜索词', sugZh: '淘宝联想词',
-      sugExpanded: 'Coupang 关联关键词 — 自动补全覆盖',
+      title: '找爆款 — 新晋·飙升关键词与蓝海机会',
+      intro: '汇总 Naver DataLab 人气搜索词、Naver 购物顶部商品和 Coupang 搜索框推荐词，帮你找出正在上升的关键词和竞争较低的机会商品。并非 Coupang 销售或搜索数据。',
+      tabFind: '爆款选品', tabMarket: '关键词扩展', tabBoard: '选品看板', tabReviews: '评论分析',
+      fixedNote1: '数据来源：Naver DataLab 购物趋势 + Naver 购物前 n 名 · 并非 Coupang 销售或搜索数据',
+      fixedNote2: 'DataLab 数值是排名（1–500 位），不是搜索量数字',
+      fixedNote3: '购买数仅部分商品显示',
+      fixedNote4: '分数为自有公式估算值',
+
+      findTitle: '① 今日新晋·飙升关键词',
+      findDesc: '选择品类和基准日，对比 Naver 购物趋势人气搜索词 TOP 60 与昨天、7 天前的排名变化和新晋词。',
+      majorL: '一级品类', subL: '二级品类', dateL: '基准日', subAll: '全部（不限二级）', findRun: '查询',
+      findLoading: '正在加载 DataLab 人气搜索词…（首次查询约 5 秒）',
+      findErr: '没能加载 DataLab 数据，请稍后再试。',
+      findErrWeb: '网页静态版无法连接数据服务器，请在 Pickle 迷你应用里查看。',
+      findErrBadDate: '基准日请选择最近一年内的日期。',
+      findPartial: '有部分页面未加载，新晋判定可能受限；再次查询即可补全缺失页面。',
+      sortL2: '排序', sortRank: '今日排名', sortRising: '飙升', sortNew: '新晋', onlyMovers: '只看新晋·飙升',
+      colKw: '关键词', colRank: '今日排名', colDay: '较昨日', colWeek: '较7天前', colNew: '新晋', colSeason: '季节(月)', colAction: '分析',
+      findNote: 'DataLab 人气搜索词是 Naver 购物趋势各品类的排名（1–500 位）。「新晋」= 7 天前在 TOP {n} 之外、今天进入的词；「飙升」= 较昨日上升 10 位以上或较7天前上升 20 位以上。昨天与7天前也按同样的 TOP {n} 比较。',
+      seasonBtn: '加载季节数据（按月份）', seasonLoading: '正在加载 12 个月各月人气排名…', seasonNote: '季节 = 该词进入过去 12 个月各月人气排名 TOP 20 的月份（最多显示 2 个）。', seasonNoteProgress: '正在加载季节数据… {a}/12 个月', seasonErr: '没能加载季节数据。', seasonNoteDone: '12 个月季节数据已加载。',
+      newWeek: 'NEW', newDay: '昨日新晋', risingFlag: '飙升', deltaNone: '—', deltaFlat: '0',
+
+      anTitle: '② 关键词分析卡',
+      anDesc: '输入关键词，一页展示 DataLab 排名、Naver 购物顶部商品的竞争·价格·评论指标、商品名高频词和热销商品 TOP 10。',
+      anPlaceholder: '直接输入关键词（例：加湿器）', anBtn: '分析',
+      anLoading: '正在分析…（正在加载 Naver 购物顶部商品）',
+      anErr: '分析失败，请稍后再试。',
+      anNeedKorean: '这个中文词没有对应韩语，请用韩语关键词。',
+      anEmpty: '该关键词没找到 Naver 购物商品，换更短的韩语词试试。',
+      anSubFmt: '采集 {at} · 基于 Naver 移动购物前 {n} 名商品卡',
+      secDemand: '需求 — DataLab 排名 · Coupang 搜索框推荐词',
+      secComp: '竞争 — Naver 购物前 {n} 名',
+      secPrice: '价格 — Naver 顶部商品',
+      secTokens: '商品名高频词 Top 10',
+      secTop: '热销商品 TOP 10',
+      secCands: '候选关键词对比（按 Coupang 搜索框推荐词扩展）',
+      dlRankLabel: 'DataLab 排名', dlOutFmt: '该品类·基准日 DataLab TOP {n} 之外', dlNoData: '没有 DataLab 排名。先在上方看板查询该品类·基准日即可一起显示。',
+      dlWeek: '7天前', dlPrev: '昨天', dlToday: '基准日',
+      dlLineFmt: 'DataLab「{date}」第 {rank} 位 · 昨日 {day} · 7天前 {week}',
+      dlSeasonLabel: '季节（进入各月 TOP 20 的月份）',
+      sugTitle: 'Coupang 搜索框推荐词', sugHitFmt: 'Coupang 搜索框推荐词中出现了该关键词（例：{ex}）。', sugNoHit: 'Coupang 搜索框推荐词中没有出现该关键词。',
+      metN: '商品数（样本）', metMedian: '评论中位数', metShare: '前10评论占比', metAd: '广告占比', metNew: '新品比例', metOversea: '海外商品比例', metBrand: '品牌店比例', metPurchaseCov: '显示购买数的商品', metCovFmt: '{a} / {n} 个',
+      metRating: '平均评分', metReviews: '评论合计', metPurchases: '购买数合计',
+      priceCore: '核心价格带（Q1~Q3）', priceMin: '最低价', priceAvg: '平均价', priceMax: '最高价', priceSpread: '价格离散度',
+      scoreGolden: '黄金关键词分', badgeGolden: '黄金关键词', badgeHoney: '蓝海机会', honeyCondFmt: '蓝海条件 {a}/5',
+      evTitle: '判定依据', evDlRank: 'DataLab「{date}」第 {rank} 位（昨日 {day}，7天前 {week}）', evDlOut: 'DataLab「{date}」TOP {n} 之外', evNoDl: '无 DataLab 排名 — 先在看板查询该品类·基准日即可显示',
+      evComp: 'Naver 前 {n} 名商品：评论中位数 {med} · 前10评论占比 {share}% · 广告 {ad}%', evPrice: '核心价格带 {low}~{high} · 均价 {avg}', evSuggestHit: '出现在 Coupang 搜索框推荐词中（例：{ex}）', evSuggestNo: '未出现在 Coupang 搜索框推荐词中',
+      evDayNone: '—', evDayUp: '+{n} 位', evDayDown: '{n} 位', evDayFlat: '无变化',
+      compNote: '测量标准：Naver 移动搜索「{q}」前 {n} 名商品卡 · 并非 Coupang 数据。评论中位数按搜索曝光顺序取全部样本，不是按评论多少排序。',
+      tokensNote: '顶部商品名中频繁出现的词（已去掉数字与型号）。',
+      topNote: '来源：Naver 购物“{q}”顶部商品 · 不是 Coupang 销售数据',
+      candKwCol: '关键词', candGoldenCol: '黄金分', candMedCol: '评论中位数', candShareCol: '前10占比', candAvgCol: '均价', candBtn: '分析',
+      prodBuy: '购买 {n}', prodReview: '评论 {n}', prodRating: '评分 {n}', prodView: '查看商品', prodAdd: '加入选品看板', prodAd: '广告', prodCoupang: 'Coupang 搜索', prod1688: '搜索 1688', prodNoImage: '无图片', prodPurchNone: '未显示购买数', goldenEmpty: '没有可显示的商品。',
+      prodAddToast: '已把商品填入选品看板，确认成本·佣金后保存。',
+
+      honeyTitle: '③ 蓝海机会 TOP 10',
+      honeyDesc: '按自有评分排序：新晋·飙升、评论门槛低、头部集中度低、价格带合适、且出现在 Coupang 搜索框推荐词中的关键词。',
+      honeyRun: '找蓝海机会', honeyLoading: '正在确认候选关键词的 Naver 购物顶部商品…',
+      honeyErr: '没能加载蓝海机会，请稍后再试。',
+      honeyEmpty: '该品类没有找到新晋·飙升候选，换个品类或基准日试试。',
+      honeyNone: '今天没有满足全部 5 个条件的候选，按接近程度排序显示。',
+      honeySummary: '候选 {n} 个 · 条件 5/5 全满足 {h} 个 · 已评估 {ev} 个（新晋·飙升候选 {pool} 个）',
+      critTitle: '默认标准 —', critFmt: '① 新晋（7天前 TOP {top} 之外）或飙升（较昨日 +{jump} 位 · 较7天前 +{wjump} 位以上）② 评论中位数 ≤ {med} ③ 前10评论占比 ≤ {share}% ④ 核心价格带（Q1~Q3）与 {low}~{high} 有重叠 ⑤ 出现在 Coupang 搜索框推荐词中。均为自有公式标准。',
+      ckMomNewWeek: '新晋（7天前榜外）', ckMomNewDay: '昨日榜外 → 进榜', ckMomRise: '飙升', ckMomDay: '位（昨日）', ckMomWeek: '位（7天前）',
+      ckReviewsFmt: '评论中位数 {v}', ckShareFmt: '前10评论 {v}%', ckPriceFmt: '核心价 {low}~{high}', ckSuggest: '出现 Coupang 推荐词', ckSuggestNo: '无 Coupang 推荐词', ckMomentumNo: '非新晋·飙升',
+      honeyScoreLabel: '蓝海分', honeyOpen: '在分析卡中查看',
+
+      kwTitle: 'Coupang 关键词扩展 — 查找关联词',
+      kwDesc: '输入韩语关键词后，实时获取 Coupang 搜索框的自动补全推荐词和再扩展一级的关键词。中文关键词同时显示淘宝联想词。',
+      kwBtn: '查找关联关键词', kwAnalyze: '分析这个词', openCoupang: '在 Coupang 搜索', openNaver: '在 Naver 搜索', open1688: '在 1688 搜',
+      seedHint: '点击推荐词即可加载 Coupang 搜索框推荐词。中文代表词会先换成韩语再查。',
+      sugKr: 'Coupang 搜索框 — 输入时推荐的关键词', sugRelated: 'Coupang 搜索结果 — 关联搜索词', sugZh: '淘宝联想词', sugExpanded: 'Coupang 关联关键词 — 自动补全覆盖',
       sugExpandedNote: '暂时无法直接读取 Coupang 搜索结果页，这里一并展示从 Coupang 搜索框自动补全扩展出的关键词。',
-      sugCopy: '复制全部', sugCopyTitle: 'Coupang 关联关键词',
-      comboTitle: '2. 商品名组合器',
-      comboDesc: '在核心关键词上叠加修饰词，生成商品名候选。喜欢的文案可复制到商品名或广告关键词测试。',
+      sugCopy: '复制全部', sugCopyTitle: 'Coupang 关联关键词', suggRelatedEmpty: '暂时无法加载 Coupang 关联关键词，仅显示搜索框推荐词。',
+      suggErr: '暂时没拉到 Coupang 关联词，请稍后再试，或直接修改关键词。', suggErrWeb: '网页静态版没有 Coupang 关联词接口。请在 Pickle 迷你应用里自动获取，或直接手动输入关键词。',
+      suggEmpty: 'Coupang 没有返回关联词，换更短的核心词试试。', suggLoading: '正在查找 Coupang 关联词…', suggSource: '来源：{s} · 这是 Coupang 给出的关键词，不是搜索量。',
+
+      comboTitle: '商品名组合器', comboDesc: '在核心关键词上叠加修饰词，生成商品名候选。喜欢的文案可复制到商品名或广告关键词测试。',
       comboSeedL: '核心关键词', comboModL: '叠加修饰词（可多选）', comboBtn: '生成组合', comboResult: '生成的商品名候选', copy: '复制',
 
+      marketTitle: '手动输入市场评分（辅助）', marketDesc: '填入自己在 Coupang 查到的数字，系统把需求、竞争、价格、评论门槛合成机会分。自动数据请用「爆款选品」里的分析卡，这里适合用自己查到的数字对比。',
       mKeyword: '关键词', mSearch: '月搜索量', mProducts: 'Coupang 商品数', mPrice: '平均售价(₩)', mReviews: '平均评论数', mScore: '机会分',
-      marketEmpty: '还没有输入关键词。添加一行，填入手动查到的数字试试。',
-      addRow: '＋ 添加一行', sampleRow: '填入示例', copySummary: '复制摘要', exportCsv: '导出 CSV',
-      marketNote: '分数只是基于输入值的参考指标。搜索量、商品数、均价、评论数不知道时，留空一部分也能计算。',
-      boardTitle: '选品候选看板',
-      boardDesc: '保存候选后自动计算利润、保本 ROAS、最高采购价和进入分。1688 搜索链接和备注也收在同一张卡里。',
+      marketEmpty: '还没有输入关键词。添加一行，填入手动查到的数字试试。', addRow: '＋ 添加一行', sampleRow: '填入示例', copySummary: '复制摘要', exportCsv: '导出 CSV',
+      marketNote: '分数只是基于输入值的参考指标。搜索量、商品数、均价、评论数不知道时，留空一部分也能计算。', marketScoreNote: '计算：需求(搜索量) 30% + 竞争(搜索量÷商品数) 30% + 价格带 20% + 评论门槛 20%。缺项自动剔除后计算。',
+
+      boardTitle: '选品候选看板', boardDesc: '保存候选后自动计算利润、保本 ROAS、最高采购价和进入分。1688 搜索链接和备注也收在同一张卡里。',
       addCandidate: '＋ 添加候选', sortL: '排序', sortScore: '分数高到低', sortMargin: '利润率从高到低', sortProfit: '单件利润从高到低', sortNew: '最近添加', rateSource: '汇率来源',
-      formAdd: '新增选品候选', formEdit: '修改选品候选',
-      fName: '商品名 / 备注标题', fKeyword: 'Coupang 搜索关键词', fZh: '1688 中文搜索词', fStatus: '进行状态',
-      stReview: '评估中', stSample: '样品下单', stOrdered: '已下大货', stHold: '暂缓', stExcluded: '排除',
-      fPrice: 'Coupang 售价 (₩)', fSales: '月预计销量（可选）', fReviews: '平均评论数（可选）', fComp: '竞争强度',
-      compLow: '低 — 前 5 名评论较少', compMid: '普通', compHigh: '高 — 大卖家很多',
-      formCost: '成本·利润', fCost: '1688 采购价 (¥ / 件)', fFreight: '中国→韩国运费 (¥ / 件)', fRate: '汇率 (1¥ = ?₩)', loadRate: '获取实时汇率',
+      formAdd: '新增选品候选', formEdit: '修改选品候选', fName: '商品名 / 备注标题', fKeyword: 'Coupang 搜索关键词', fZh: '1688 中文搜索词', fStatus: '进行状态',
+      stReview: '评估中', stSample: '样品下单', stOrdered: '已下大货', stHold: '暂缓', stExcluded: '排除', fPrice: 'Coupang 售价 (₩)', fSales: '月预计销量（可选）', fReviews: '平均评论数（可选）', fComp: '竞争强度',
+      compLow: '低 — 前 5 名评论较少', compMid: '普通', compHigh: '高 — 大卖家很多', formCost: '成本·利润', fCost: '1688 采购价 (¥ / 件)', fFreight: '中国→韩国运费 (¥ / 件)', fRate: '汇率 (1¥ = ?₩)', loadRate: '获取实时汇率',
       fFee: '平台佣金率（% + VAT）', fFulfill: '配送方式', fulfillRocket: '火箭仓', fulfillSeller: '卖家自发货', fFulfillFee: '配送·处理费 (₩ / 件)',
-      fRoas: '广告 ROAS (%)', fReturn: '退货率 (%)', fReturnLoss: '每件退货损失 (₩)', fTarget: '目标净利率 (%)', fNote: '备注',
-      save: '保存', cancel: '取消', formNote: '保存后留在本浏览器，输入时计算立即更新。',
-      revTitle: '从评论找痛点与改进点',
-      revDesc: '把 Coupang 商品评论一行一条粘进来。有星级就写成 `1|内容`。词频与负面表达只在本机分析。',
-      revRun: '分析评论', revSample: '填入示例', clear: '清空', revResultTitle: '分析结果', revEmpty: '粘贴评论后点击「分析评论」。',
-      revNote: '评论原文不会保存或上传，分析结果只显示在当前画面。',
-      footer: '关键词自动补全和关联搜索词来自 Coupang，中文联想词来自淘宝，黄金关键词·热销商品信号来自 Naver Shopping 公开搜索结果，汇率来自 Frankfurter（ECB 参考）。Naver Shopping 数据不是 Coupang 搜索量·转化率·销量，仅供参考；Coupang·1688 的实时销售数据不会自动抓取。计算与保存均以输入值为准。',
+      fRoas: '广告 ROAS (%)', fReturn: '退货率 (%)', fReturnLoss: '每件退货损失 (₩)', fTarget: '目标净利率 (%)', fNote: '备注', save: '保存', cancel: '取消', formNote: '保存后留在本浏览器，输入时计算立即更新。',
+
+      revTitle: '从评论找痛点与改进点', revDesc: '把 Coupang 商品评论一行一条粘进来。有星级就写成 `1|内容`。词频与负面表达只在本机分析。',
+      revRun: '分析评论', revSample: '填入示例', clear: '清空', revResultTitle: '分析结果', revEmpty: '粘贴评论后点击「分析评论」。', revNote: '评论原文不会保存或上传，分析结果只显示在当前画面。',
+      footer: '关键词扩展来自 Coupang 搜索框自动补全，中文联想词来自淘宝；「爆款选品」的人气搜索词排名来自 Naver DataLab 购物趋势，商品·评论·价格指标来自 Naver 移动搜索顶部商品卡，汇率来自 Frankfurter（ECB 参考）。这些数值不是 Coupang 搜索量·销量·转化率，仅供参考，分数为自有公式估算值；不会自动抓取 Coupang·1688 的实时销售数据和 1688 供货价。计算与保存均以输入值为准。',
       selectAll: '全选', close: '关闭',
-      suggErr: '暂时没拉到 Coupang 关联词，请稍后再试，或直接修改关键词。',
-      suggErrWeb: '网页静态版没有 Coupang 关联词接口。请在 Pickle 迷你应用里自动获取，或直接手动输入关键词。',
-      suggEmpty: 'Coupang 没有返回关联词，换更短的核心词试试。',
-      suggLoading: '正在查找 Coupang 关联词…', suggSource: '来源：{s} · 这是 Coupang 给出的关键词，不是搜索量。',
-      suggRelatedEmpty: '暂时无法加载 Coupang 关联关键词，仅显示搜索框推荐词。',
-      addCandSaved: '已保存选品候选。', addCandUpdated: '已修改选品候选。', candDeleted: '已删除候选。',
-      confirmDelete: '再点一次删除', dataMissing: '部分估算', recGood: '推荐', recCheck: '评估', recCare: '注意', recLoss: '亏损',
-      boardEmpty: '还没有保存的选品候选。点「＋ 添加候选」录入第一个商品吧。',
-      avgMargin: '平均利润率', recommended: '推荐候选', lossCount: '亏损候选',
-      metricPrice: '售价', metricProfit: '单件利润', metricMargin: '利润率', metricScore: '进入分',
-      metricSub: '保本 ROAS {b} · 最高采购价 {m}', noBe: '无', maxBuy: '—',
+      addCandSaved: '已保存选品候选。', addCandUpdated: '已修改选品候选。', candDeleted: '已删除候选。', confirmDelete: '再点一次删除', dataMissing: '部分估算', recGood: '推荐', recCheck: '评估', recCare: '注意', recLoss: '亏损',
+      boardEmpty: '还没有保存的选品候选。点「＋ 添加候选」录入第一个商品吧。', avgMargin: '平均利润率', recommended: '推荐候选', lossCount: '亏损候选',
+      metricPrice: '售价', metricProfit: '单件利润', metricMargin: '利润率', metricScore: '进入分', metricSub: '保本 ROAS {b} · 最高采购价 {m}', noBe: '无', maxBuy: '—',
       statusLabel: '状态', open1688Short: '搜索 1688', edit: '修改', del: '删除', sourceKeyword: '关键词',
       rateOk: '已获取汇率 {r} 韩元。', rateErr: '汇率没拉到，请直接输入。', rateErrWeb: '网页静态版不能自动获取汇率。请在 Pickle 迷你应用里获取，或直接输入汇率。',
       exportEmpty: '没有可导出的项目。', copied: '已打开复制内容。',
-      marketScoreNote: '计算：需求(搜索量) 30% + 竞争(搜索量÷商品数) 30% + 价格带 20% + 评论门槛 20%。缺项自动剔除后计算。',
-      revStatsTotal: '全部评论', revStatsNeg: '负面评论', revStatsPos: '正面评论',
-      revTopWords: '高频词', revPains: '主要痛点分类', revMemo: '改进备忘', revNoPain: '没有明显负面分类。可以把好评点放大到详情页。',
-      revNeedText: '请先粘贴要分析的评论。', revNoData: '还没有分析过的评论。',
-      copyTitle: '复制内容', copyHint: '长按下面文字即可复制。',
-      loadRateDef: '获取实时汇率', sampleSuffix: '示例'
+      revStatsTotal: '全部评论', revStatsNeg: '负面评论', revStatsPos: '正面评论', revTopWords: '高频词', revPains: '主要痛点分类', revMemo: '改进备忘', revNoPain: '没有明显负面分类。可以把好评点放大到详情页。',
+      revNeedText: '请先粘贴要分析的评论。', revNoData: '还没有分析过的评论。', copyTitle: '复制内容', copyHint: '长按下面文字即可复制。', loadRateDef: '获取实时汇率', sampleSuffix: '示例'
     }
   };
 
@@ -5619,14 +5679,12 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     candIndex: 'kpang_sourcing_cand_index_v1',
     candPrefix: 'kpang_sourcing_cand_'
   };
-  var S = {lang:'ko', tab:'market', sort:'score', reviewMemo:''};
+  var S = {lang:'zh', tab:'find', sort:'score', reviewMemo:'', major:'', sub:'', date:'', fsort:'rising', onlyMovers:false};
   var marketRows = [];
   var candidates = [];
   var editingId = '';
   var lastCombo = [];
   var suggested = null;
-  var goldenData = null;
-  var goldenLoading = false;
   var deleteArmed = {};
   var SEEDS = [
     {ko:'보온병', zh:'保温杯'}, {ko:'휴대폰 케이스', zh:'手机壳'}, {ko:'수납박스', zh:'收纳盒'},
@@ -5634,9 +5692,21 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     {ko:'파우치', zh:'化妆包'}, {ko:'요가매트', zh:'瑜伽垫'}
   ];
 
+  // ===== find (잘 팔리는 상품) state =====
+  var cats = null;
+  var findData = null;
+  var findLoading = false;
+  var honeyData = null;
+  var honeyLoading = false;
+  var analyzeData = null;
+  var analyzeLoading = false;
+  var seasonData = null;
+  var seasonLoading = false;
+  var seasonAttempts = 0;
+
   function $(id){ return document.getElementById(id); }
   function $$(sel, root){ return (root || document).querySelectorAll(sel); }
-  function esc(v){ return String(v === null || v === undefined ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function esc(v){ return String(v === null || v === undefined ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;'); }
   function num(v){ var n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/,/g,'')); return isFinite(n) ? n : 0; }
   function maybeNum(v){ if (v === null || v === undefined || String(v).trim() === '') return null; var n = num(v); return isFinite(n) ? n : null; }
   function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
@@ -5644,18 +5714,30 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function readJSON(key, fallback){ try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch(e){ return fallback; } }
   function writeJSON(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
   function delKey(key){ try { localStorage.removeItem(key); } catch(e){} }
-  function t(key){ var d = I18N[S.lang] || I18N.ko; return d[key] !== undefined ? d[key] : (I18N.ko[key] !== undefined ? I18N.ko[key] : key); }
-  function tpl(key, map){ var s = t(key); Object.keys(map || {}).forEach(function(k){ s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), map[k]); }); return s; }
+  function t(key){ var d = I18N[S.lang] || I18N.zh; return d[key] !== undefined ? d[key] : (I18N.ko[key] !== undefined ? I18N.ko[key] : key); }
+  function tpl(key, map){ var s = t(key); Object.keys(map || {}).forEach(function(k){ s = s.split('{' + k + '}').join(String(map[k])); }); return s; }
   function fmtWon(n){ if (n === null || n === undefined || !isFinite(n)) return '—'; var x = Math.round(n); return '₩' + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function fmtNum(n, d){ if (n === null || n === undefined || !isFinite(n)) return '—'; return Number(n).toFixed(d === undefined ? 0 : d); }
   function fmtPct(n, d){ if (n === null || n === undefined || !isFinite(n)) return '—'; return Number(n).toFixed(d === undefined ? 1 : d) + '%'; }
   function fmtCny(n){ if (n === null || n === undefined || !isFinite(n) || n <= 0) return '—'; return '¥' + Number(n).toFixed(1); }
+  function fmtKst(iso){ if (!iso) return '—'; var m = String(iso).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/); return m ? (m[1] + ' ' + m[2]) : String(iso); }
+  function fmtDateShort(ymd){ if (!ymd) return '—'; var m = String(ymd).match(/^\d{4}-(\d{2})-(\d{2})$/); return m ? (m[1] + '-' + m[2]) : String(ymd); }
+  function squash(s){ return String(s === null || s === undefined ? '' : s).replace(/\s+/g, '').toLowerCase(); }
+  function zhFor(kw){ var k = squash(kw); for (var i = 0; i < SEEDS.length; i++){ if (squash(SEEDS[i].ko) === k) return SEEDS[i].zh; } return ''; }
+  function show(el){ if (el) el.classList.remove('hidden'); }
+  function hide(el){ if (el) el.classList.add('hidden'); }
+  function setText(el, txt){ if (el) el.textContent = txt; }
 
   function loadAll(){
     var st = readJSON(STORE.settings, {});
     if (st && (st.lang === 'ko' || st.lang === 'zh')) S.lang = st.lang;
     if (st && st.tab) S.tab = st.tab;
     if (st && st.sort) S.sort = st.sort;
+    if (st && st.major) S.major = st.major;
+    if (st && typeof st.sub === 'string') S.sub = st.sub;
+    if (st && st.date) S.date = st.date;
+    if (st && st.fsort) S.fsort = st.fsort;
+    if (st && st.onlyMovers) S.onlyMovers = true;
     try {
       var mraw = localStorage.getItem('billybro_margin_calc_v1');
       if (mraw) { var ms = JSON.parse(mraw); if (ms && (ms.lang === 'ko' || ms.lang === 'zh')) S.lang = ms.lang; }
@@ -5682,6 +5764,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     refreshSugLabels();
     var ph = {
       srcKw: S.lang === 'zh' ? '例: 保温杯 / 보온병' : '예: 보온병 / 保温杯',
+      srcAnalyzeKw: S.lang === 'zh' ? '直接输入关键词（例：加湿器）' : '키워드 직접 입력 (예: 가습기)',
       srcComboSeed: S.lang === 'zh' ? '例: 保温杯' : '예: 보온병',
       cName: S.lang === 'zh' ? '例: 1L 不锈钢保温杯' : '예: 1L 스테인리스 보온병',
       cKeyword: S.lang === 'zh' ? '例: 保温杯' : '예: 보온병',
@@ -5706,11 +5789,14 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     }
     updateOpenLinks();
     renderSeedChips();
-    renderGolden();
     renderMarket();
     renderBoard();
     renderReviewResult();
     if (lastCombo.length) renderCombo();
+    renderFind();
+    renderHoney();
+    renderAnalysis();
+    if (seasonData) updateSeasonNote();
   }
 
   function init(){
@@ -5720,21 +5806,22 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       var params = new URLSearchParams(location.search || '');
       qtab = params.get('sourcing') || params.get('subtab') || '';
     } catch(e){}
-    if (qtab === 'board' || qtab === 'reviews' || qtab === 'market') S.tab = qtab;
+    if (qtab === 'find' || qtab === 'market' || qtab === 'board' || qtab === 'reviews') S.tab = qtab;
+    if (S.tab === 'market' || S.tab === 'board' || S.tab === 'reviews' || S.tab === 'find') { /* ok */ } else S.tab = 'find';
     bindEvents();
     applyLang(S.lang);
-    showPanel(S.tab || 'market');
+    showPanel(S.tab || 'find');
   }
 
+  var PANELS = {find: ['srcPanelFind', 'srcTabFind'], market: ['srcPanelMarket', 'srcTabMarket'], board: ['srcPanelBoard', 'srcTabBoard'], reviews: ['srcPanelReviews', 'srcTabReviews']};
   function showPanel(name){
-    if (['market','board','reviews'].indexOf(name) < 0) name = 'market';
+    if (!PANELS[name]) name = 'find';
     S.tab = name; saveSettings();
-    ['market','board','reviews'].forEach(function(n){
-      var p = $('srcPanel' + (n === 'market' ? 'Market' : n === 'board' ? 'Board' : 'Reviews'));
-      if (p) p.classList.toggle('hidden', n !== name);
-      var b = $('srcTab' + (n === 'market' ? 'Market' : n === 'board' ? 'Board' : 'Reviews'));
-      if (b) b.setAttribute('aria-selected', n === name ? 'true' : 'false');
+    Object.keys(PANELS).forEach(function(n){
+      var p = $(PANELS[n][0]); if (p) p.classList.toggle('hidden', n !== name);
+      var b = $(PANELS[n][1]); if (b) b.setAttribute('aria-selected', n === name ? 'true' : 'false');
     });
+    if (name === 'find') { if (!cats && !findLoading) loadCategories(); }
   }
 
   function bindEvents(){
@@ -5749,16 +5836,31 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       if (chip){ if ($('srcKw')) $('srcKw').value = chip.getAttribute('data-kw'); loadMarket(); return; }
       var seed = el.closest('.src-seed[data-seed]');
       if (seed){ if ($('srcKw')) $('srcKw').value = seed.getAttribute('data-seed'); loadMarket(); return; }
-      var gkw = el.closest('[data-gkw]');
-      if (gkw){ if ($('srcKw')) $('srcKw').value = gkw.getAttribute('data-gkw'); loadMarket(); return; }
-      var addp = el.closest('[data-addprod]');
-      if (addp){ addProductToBoard(Number(addp.getAttribute('data-addprod'))); return; }
-      if (el.id === 'srcComboCopy' || el.id === 'srcMarketCopy' || el.id === 'srcBoardCopy') { /* handled below by dedicated ids */ }
+      var an = el.closest('[data-analyse]');
+      if (an){ var kwA = an.getAttribute('data-analyse'); if (S.tab !== 'find') showPanel('find'); analyzeKeyword(kwA); return; }
+      var anChip = el.closest('[data-anchip]');
+      if (anChip){ analyzeKeyword(anChip.getAttribute('data-anchip')); return; }
+      var fsortBtn = el.closest('[data-fsort]');
+      if (fsortBtn){ S.fsort = fsortBtn.getAttribute('data-fsort'); saveSettings(); renderFind(); return; }
+      var addA = el.closest('[data-add-analysis]');
+      if (addA){
+        var idxA = Number(addA.getAttribute('data-add-analysis'));
+        if (analyzeData && analyzeData.products && analyzeData.products[idxA]) addProductToBoard(analyzeData.products[idxA], analyzeData.used_query || analyzeData.query || '');
+        return;
+      }
+      var addH = el.closest('[data-add-honey]');
+      if (addH){
+        var parts = String(addH.getAttribute('data-add-honey')).split(':');
+        var h = honeyData && honeyData.items ? honeyData.items[Number(parts[0])] : null;
+        var p = h && h.top_products ? h.top_products[Number(parts[1])] : null;
+        if (p) addProductToBoard(p, h.keyword || '');
+        return;
+      }
     });
     if ($('srcKwBtn')) $('srcKwBtn').addEventListener('click', loadMarket);
     if ($('srcKw')) $('srcKw').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); loadMarket(); } });
     if ($('srcKw')) $('srcKw').addEventListener('input', updateOpenLinks);
-    if ($('srcGoldenRefresh')) $('srcGoldenRefresh').addEventListener('click', fetchGolden);
+    if ($('srcKwAnalyze')) $('srcKwAnalyze').addEventListener('click', function(){ var v = $('srcKw') ? $('srcKw').value.trim() : ''; if (!v){ showToast(S.lang === 'zh' ? '请先输入关键词。' : '먼저 키워드를 입력해 주세요.'); return; } analyzeKeyword(v); });
     if ($('srcSugCopy')) $('srcSugCopy').addEventListener('click', copySuggested);
     if ($('srcComboBtn')) $('srcComboBtn').addEventListener('click', makeCombos);
     if ($('srcComboCopy')) $('srcComboCopy').addEventListener('click', function(){ if (!lastCombo.length){ makeCombos(); } if (lastCombo.length) openCopy(t('comboResult'), t('copyHint'), lastCombo.join('\n')); });
@@ -5795,6 +5897,16 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if ($('srcCopyClose')) $('srcCopyClose').addEventListener('click', closeCopy);
     if ($('srcCopyModal')) $('srcCopyModal').addEventListener('click', function(e){ if (e.target === $('srcCopyModal')) closeCopy(); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && $('srcCopyModal') && !$('srcCopyModal').hidden) closeCopy(); });
+    // ---- find panel events ----
+    if ($('srcFindRun')) $('srcFindRun').addEventListener('click', function(){ runFind(); });
+    if ($('srcMajor')) $('srcMajor').addEventListener('change', function(){ S.major = this.value; S.sub = ''; saveSettings(); loadChildren(S.major, function(){ runFind(); }); });
+    if ($('srcSub')) $('srcSub').addEventListener('change', function(){ S.sub = this.value; saveSettings(); runFind(); });
+    if ($('srcDate')) $('srcDate').addEventListener('change', function(){ S.date = this.value; saveSettings(); if (S.date) runFind(); });
+    if ($('srcFindOnlyMovers')) $('srcFindOnlyMovers').addEventListener('change', function(){ S.onlyMovers = !!this.checked; saveSettings(); renderFind(); });
+    if ($('srcSeasonBtn')) $('srcSeasonBtn').addEventListener('click', loadSeason);
+    if ($('srcAnalyzeBtn')) $('srcAnalyzeBtn').addEventListener('click', function(){ analyzeKeyword($('srcAnalyzeKw') ? $('srcAnalyzeKw').value : ''); });
+    if ($('srcAnalyzeKw')) $('srcAnalyzeKw').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); analyzeKeyword(this.value); } });
+    if ($('srcHoneyRun')) $('srcHoneyRun').addEventListener('click', function(){ runHoney(); });
   }
 
   function showToast(msg){
@@ -5816,10 +5928,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var kw = $('srcKw') ? $('srcKw').value.trim() : '';
     if ($('srcCoupangLink')) $('srcCoupangLink').href = kw ? 'https://www.coupang.com/np/search?q=' + encodeURIComponent(kw) : 'https://www.coupang.com/';
     if ($('srcNaverLink')) $('srcNaverLink').href = kw ? 'https://search.naver.com/search.naver?query=' + encodeURIComponent(kw) : 'https://search.naver.com/';
-    if ($('src1688Link')) $('src1688Link').href = kw ? 'https://s.1688.com/selloffer/offer_search.htm?keywords=' + encodeURIComponent(kw) : 'https://www.1688.com/';
+    if ($('src1688Link')) $('src1688Link').href = kw ? 'https://s.1688.com/selloffer/offer_search.htm?keywords=' + encodeURIComponent(zhFor(kw) || kw) : 'https://www.1688.com/';
   }
 
-  function isStaticWeb(){ return !!(location.hostname && location.hostname.indexOf('github.io') >= 0); }
+  function isStaticWeb(){ return !!(location.hostname && location.hostname.indexOf('github.io') >= 0) || location.protocol === 'file:'; }
   function renderSeedChips(){
     var box = $('srcSeedChips'); if (!box) return;
     box.innerHTML = SEEDS.map(function(s){
@@ -5830,99 +5942,571 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function loadMarket(){
     updateOpenLinks();
     fetchSuggestions();
-    fetchGolden();
   }
-  function showGoldenError(msg){
-    var box = $('srcGoldenError'); if (!box) return;
+
+  // ======================= FIND PANEL: categories / board =======================
+  function showFindError(msg){
+    var box = $('srcFindError'); if (!box) return;
     if (!msg){ box.textContent = ''; box.classList.add('hidden'); return; }
     box.textContent = msg; box.classList.remove('hidden');
   }
-  function fetchGolden(){
-    if (goldenLoading) return;
-    var kw = $('srcKw') ? $('srcKw').value.trim() : '';
-    if (!kw){ showGoldenError(S.lang === 'zh' ? '请先输入关键词。' : '먼저 키워드를 입력해 주세요.'); return; }
-    if (isStaticWeb()){ goldenData = null; showGoldenError(t('goldenErrWeb')); if ($('srcGoldenResult')) $('srcGoldenResult').classList.add('hidden'); return; }
-    goldenLoading = true;
-    var btn = $('srcGoldenRefresh'); if (btn) btn.disabled = true;
-    showGoldenError('');
-    if ($('srcGoldenResult')) $('srcGoldenResult').classList.add('hidden');
-    if ($('srcGoldenLoading')) $('srcGoldenLoading').classList.remove('hidden');
+  function showAnalyzeError(msg){
+    var box = $('srcAnalyzeError'); if (!box) return;
+    if (!msg){ box.textContent = ''; box.classList.add('hidden'); return; }
+    box.textContent = msg; box.classList.remove('hidden');
+  }
+  function showHoneyError(msg){
+    var box = $('srcHoneyError'); if (!box) return;
+    if (!msg){ box.textContent = ''; box.classList.add('hidden'); return; }
+    box.textContent = msg; box.classList.remove('hidden');
+  }
+  function currentCid(){ return S.sub || S.major || ''; }
+  function findDate(){ return ($('srcDate') && $('srcDate').value) || S.date || ''; }
+
+  function loadCategories(){
+    if (isStaticWeb()){ showFindError(t('findErrWeb')); return; }
+    fetch('api/sourcing/datalab/categories').then(function(r){ return r.json(); }).then(function(data){
+      if (!data || !data.ok || !data.majors || !data.majors.length){ showFindError(t('findErr')); return; }
+      cats = data;
+      if ($('srcDate')){
+        if (!S.date) { S.date = data.default_date || ''; }
+        $('srcDate').value = S.date || data.default_date || '';
+        if (data.today_kst) $('srcDate').max = data.today_kst;
+      }
+      var majorSel = $('srcMajor');
+      if (majorSel){
+        majorSel.innerHTML = data.majors.map(function(m){
+          return '<option value="' + esc(m.cid) + '">' + esc(m.name) + '</option>';
+        }).join('');
+        var have = false;
+        data.majors.forEach(function(m){ if (m.cid === S.major) have = true; });
+        if (!have) S.major = (function(){ for (var i = 0; i < data.majors.length; i++){ if (data.majors[i].cid === '50000008') return '50000008'; } return data.majors[0].cid; })();
+        majorSel.value = S.major;
+      }
+      loadChildren(S.major, function(){ runFind(); });
+    }).catch(function(){ showFindError(t('findErr')); });
+  }
+
+  function loadChildren(major, cb){
+    if (!major){ if (cb) cb(); return; }
+    var subSel = $('srcSub');
+    if (subSel) subSel.innerHTML = '<option value="">' + esc(t('subAll')) + '</option>';
+    if (isStaticWeb()){ if (cb) cb(); return; }
+    fetch('api/sourcing/datalab/categories?major=' + encodeURIComponent(major)).then(function(r){ return r.json(); }).then(function(data){
+      if (data && data.ok && data.children && subSel){
+        var html = '<option value="">' + esc(t('subAll')) + '</option>';
+        data.children.forEach(function(c){
+          html += '<option value="' + esc(c.cid) + '">' + esc(c.name) + '</option>';
+        });
+        subSel.innerHTML = html;
+        var keepSub = false;
+        data.children.forEach(function(c){ if (c.cid === S.sub) keepSub = true; });
+        if (!keepSub) S.sub = '';
+        subSel.value = S.sub || '';
+      }
+      if (cb) cb();
+    }).catch(function(){ if (cb) cb(); });
+  }
+
+  function runFind(){
+    if (isStaticWeb()){ showFindError(t('findErrWeb')); return; }
+    if (findLoading) return;
+    var cid = currentCid(); if (!cid) return;
+    findLoading = true;
+    showFindError('');
+    hide($('srcFindResult'));
+    show($('srcFindLoading'));
+    if ($('srcFindRun')) $('srcFindRun').disabled = true;
+    var date = findDate();
+    var url = 'api/sourcing/datalab/board?cid=' + encodeURIComponent(cid) + '&date=' + encodeURIComponent(date || '') + '&pages=3';
     var done = function(data){
-      goldenLoading = false; if (btn) btn.disabled = false;
-      if ($('srcGoldenLoading')) $('srcGoldenLoading').classList.add('hidden');
+      findLoading = false;
+      if ($('srcFindRun')) $('srcFindRun').disabled = false;
+      hide($('srcFindLoading'));
       if (!data || !data.ok){
-        goldenData = null;
-        showGoldenError(t(data && data.error === 'need_korean' ? 'goldenNeedKorean' : 'goldenErr'));
+        findData = null;
+        hide($('srcFindResult'));
+        showFindError(t(data && data.error === 'date_out_of_range' ? 'findErrBadDate' : 'findErr'));
         return;
       }
-      if (!Array.isArray(data.candidates) || !data.candidates.length){
-        goldenData = null;
-        showGoldenError(t('goldenEmpty'));
-        return;
+      findData = data;
+      S.date = data.date; saveSettings();
+      if ($('srcDate') && data.date) $('srcDate').value = data.date;
+      if (S.lang === 'ko' && $('srcMajor')){
+        // keep selects in sync when data came from stored settings
+        if ($('srcMajor').value !== S.major) $('srcMajor').value = S.major;
+        if ($('srcSub') && $('srcSub').value !== (S.sub || '')) $('srcSub').value = S.sub || '';
       }
-      goldenData = data;
-      renderGolden();
+      renderFind();
+      if (!honeyData || honeyData.cid !== data.cid || honeyData.date !== data.date){ runHoney(); }
     };
     try {
-      fetch('api/sourcing/golden?q=' + encodeURIComponent(kw)).then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); });
+      fetch(url).then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); });
     } catch(e){ done(null); }
   }
-  function renderGolden(){
-    var res = $('srcGoldenResult'); if (!res) return;
-    if (!goldenData || !Array.isArray(goldenData.candidates) || !goldenData.candidates.length){ res.classList.add('hidden'); return; }
-    res.classList.remove('hidden');
-    var data = goldenData;
-    if ($('srcGoldenList')){
-      $('srcGoldenList').innerHTML = data.candidates.map(function(c, i){
-        var scCls = c.golden >= 70 ? '' : (c.golden >= 55 ? ' warn' : ' mid');
-        var cpHref = 'https://www.coupang.com/np/search?q=' + encodeURIComponent(c.keyword);
-        var medal = i === 0 ? '🥇 ' : i === 1 ? '🥈 ' : i === 2 ? '🥉 ' : '';
-        return '<div class="src-golden' + (i === 0 ? ' top' : '') + '">' +
-          '<div class="src-golden-head"><div class="src-golden-kw">' + medal + esc(c.keyword) + '</div>' +
-          '<span class="src-score' + scCls + '">' + esc(t('gScore')) + ' <b>' + esc(c.golden) + '</b>/100</span></div>' +
-          '<div class="src-golden-metrics">' +
-            '<div class="src-gm"><div class="gl">' + esc(t('gBuy')) + '</div><div class="gv">' + esc(fmtNum(c.purchases)) + '</div></div>' +
-            '<div class="src-gm"><div class="gl">' + esc(t('gReviews')) + '</div><div class="gv">' + esc(fmtNum(c.reviews)) + '</div></div>' +
-            '<div class="src-gm"><div class="gl">' + esc(t('gAvgPrice')) + '</div><div class="gv">' + fmtWon(c.avg_price) + '</div></div>' +
-            '<div class="src-gm"><div class="gl">' + esc(t('gMidReviews')) + '</div><div class="gv">' + esc(fmtNum(c.median_reviews)) + '</div></div>' +
-          '</div>' +
-          '<div class="src-golden-actions"><button type="button" class="src-btn small" data-gkw="' + esc(c.keyword) + '">' + esc(t('gUseKw')) + '</button>' +
-          '<a class="src-link" href="' + esc(cpHref) + '" target="_blank" rel="noopener">' + esc(t('gCoupang')) + '</a>' +
-          '<span class="src-note" style="margin:0">' + esc(S.lang === 'zh' ? '需求 ' : '수요 ') + esc(c.demand) + ' · ' + esc(S.lang === 'zh' ? '竞争 ' : '경쟁 ') + esc(c.competition) + ' · ' + esc(t('gProducts')) + ' ' + esc(c.product_count) + '</span></div></div>';
-      }).join('');
-    }
-    if ($('srcTopProductsNote')) $('srcTopProductsNote').textContent = tpl('topNote', {q: data.used_query || data.query || ''});
-    if ($('srcTopProducts')){
-      var prods = data.products || [];
-      if (!prods.length){ $('srcTopProducts').innerHTML = '<div class="src-empty">' + esc(t('goldenEmpty')) + '</div>'; return; }
-      $('srcTopProducts').innerHTML = prods.map(function(p, i){
-        var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer">' : '<div class="src-prod-ph">' + esc(t('prodNoImage')) + '</div>';
-        var meta = [];
-        if (p.purchases > 0) meta.push(tpl('prodBuy', {n: fmtNum(p.purchases)}));
-        if (p.reviews > 0) meta.push(tpl('prodReview', {n: fmtNum(p.reviews)}));
-        if (p.rating > 0) meta.push(tpl('prodRating', {n: p.rating}));
-        var url = p.url || ('https://search.shopping.naver.com/search/all?query=' + encodeURIComponent(data.used_query || ''));
-        return '<article class="src-prod"><div class="src-prod-top">' + img + '<div class="src-prod-info"><div class="src-prod-name">' + esc(p.name) + '</div><div class="src-prod-price">' + fmtWon(p.price) + '</div><div class="src-prod-meta">' + esc(meta.join(' · ')) + (p.mall ? '<br>' + esc(p.mall) : '') + '</div></div></div>' +
-          '<div class="src-prod-actions"><a class="src-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t('prodView')) + '</a><button type="button" class="src-btn small" data-addprod="' + i + '">' + esc(t('prodAdd')) + '</button></div></article>';
-      }).join('');
-    }
+
+  function deltaText(v){
+    if (v === null || v === undefined) return '';
+    if (v > 0) return '+' + v;
+    return String(v);
   }
-  function addProductToBoard(idx){
-    if (!goldenData || !goldenData.products || !goldenData.products[idx]) return;
-    var p = goldenData.products[idx];
-    var orig = goldenData.query || '';
-    var zh = /[\u4e00-\u9fff]/.test(orig) ? orig : '';
-    var comp = p.reviews >= 2000 ? 'high' : (p.reviews > 0 && p.reviews <= 300 ? 'low' : 'mid');
+  function deltaCell(v, isNew){
+    if (isNew && (v === null || v === undefined)) return '<span class="src-delta new">NEW</span>';
+    if (v === null || v === undefined) return '<span class="src-delta gone">' + esc(t('deltaNone')) + '</span>';
+    if (v > 0) return '<span class="src-delta up">▲ ' + esc(v) + '</span>';
+    if (v < 0) return '<span class="src-delta down">▼ ' + esc(Math.abs(v)) + '</span>';
+    return '<span class="src-delta flat">' + esc(t('deltaFlat')) + '</span>';
+  }
+  function evDay(v){
+    if (v === null || v === undefined) return t('evDayNone');
+    if (v > 0) return tpl('evDayUp', {n: v});
+    if (v < 0) return tpl('evDayDown', {n: v});
+    return t('evDayFlat');
+  }
+  function seasonMonthsFor(kw, item){
+    var cid = currentCid();
+    if (seasonData && seasonData.months && (!cid || seasonData.cid === cid || seasonData.cid === S.major)){
+      var out = [];
+      Object.keys(seasonData.months).sort().forEach(function(ym){
+        var list = seasonData.months[ym] || [];
+        if (list.indexOf(kw) >= 0 && out.indexOf(ym) < 0) out.push(ym);
+      });
+      if (out.length) return out.slice(-2);
+      return [];
+    }
+    return (item && item.season_months) ? item.season_months : [];
+  }
+  function seasonHtml(kw, item){
+    var ms = seasonMonthsFor(kw, item);
+    if (!ms || !ms.length) return '—';
+    var parts = ms.map(function(ym){ var m = String(Number(String(ym).slice(5, 7))); return S.lang === 'zh' ? (m + '月') : (m + '월'); });
+    return parts.join(' · ');
+  }
+  function sortedFindItems(){
+    var items = (findData && findData.items) ? findData.items.slice() : [];
+    if (S.onlyMovers) items = items.filter(function(x){ return x.is_new_week || x.is_new_day || x.is_rising; });
+    var big = function(v){ return (v === null || v === undefined) ? -9999 : v; };
+    if (S.fsort === 'rising'){
+      items.sort(function(a, b){
+        var d = big(b.day_delta) - big(a.day_delta); if (d) return d;
+        d = big(b.week_delta) - big(a.week_delta); if (d) return d;
+        return a.rank - b.rank;
+      });
+    } else if (S.fsort === 'new'){
+      items.sort(function(a, b){
+        var an = (b.is_new_week ? 2 : 0) + (b.is_new_day ? 1 : 0);
+        var bn = (a.is_new_week ? 2 : 0) + (a.is_new_day ? 1 : 0);
+        if (an !== bn) return bn - an;
+        return a.rank - b.rank;
+      });
+    } else {
+      items.sort(function(a, b){ return a.rank - b.rank; });
+    }
+    return items;
+  }
+
+  function renderFind(){
+    var res = $('srcFindResult'); if (!res) return;
+    if (!findData || !findData.items || !findData.items.length){ hide(res); return; }
+    show(res);
+    var data = findData;
+    var sm = data.summary || {};
+    var meta = [];
+    meta.push((S.lang === 'zh' ? '品类 ' : '카테고리 ') + (data.category || data.cid));
+    meta.push((S.lang === 'zh' ? '基准日 ' : '기준일 ') + data.date);
+    meta.push((S.lang === 'zh' ? '昨日 ' : '어제 ') + fmtDateShort(data.prev_date) + ' · ' + (S.lang === 'zh' ? '7天前 ' : '7일 전 ') + fmtDateShort(data.week_date));
+    meta.push('TOP ' + data.top_n);
+    meta.push((S.lang === 'zh' ? '采集 ' : '수집 ') + fmtKst(data.collected_at));
+    meta.push((S.lang === 'zh' ? '新晋 ' : '신규 ') + (sm.new_count || 0) + ' · ' + (S.lang === 'zh' ? '飙升 ' : '급상승 ') + (sm.rising_count || 0));
+    if (data.calls === 0) meta.push(S.lang === 'zh' ? '缓存' : '캐시');
+    setText($('srcFindMeta'), meta.join(' · '));
+    var partial = data.errors && data.errors.length;
+    if ($('srcFindNote')){
+      $('srcFindNote').textContent = (partial ? t('findPartial') + ' ' : '') + tpl('findNote', {n: data.top_n || 60});
+    }
+    $$('#srcFindCard [data-fsort]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-fsort') === S.fsort); });
+    if ($('srcFindOnlyMovers')) $('srcFindOnlyMovers').checked = !!S.onlyMovers;
+    var rows = sortedFindItems();
+    var body = $('srcFindBody');
+    if (!body) return;
+    if (!rows.length){
+      body.innerHTML = '<tr><td colspan="7">' + esc(S.lang === 'zh' ? '没有符合条件的词。' : '조건에 맞는 키워드가 없어요.') + '</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function(x){
+      var kw = x.keyword;
+      var flags = '';
+      if (x.is_rising) flags += '<span class="src-flag rise">' + esc(t('risingFlag')) + '</span>';
+      var newCell = '—';
+      if (x.is_new_week) newCell = '<span class="src-flag new">' + esc(t('newWeek')) + '</span>';
+      else if (x.is_new_day) newCell = '<span class="src-flag new">' + esc(t('newDay')) + '</span>';
+      return '<tr data-fkw="' + esc(kw) + '">' +
+        '<td class="kw">' + esc(kw) + ' ' + flags + '</td>' +
+        '<td class="rank">' + esc(x.rank) + '</td>' +
+        '<td>' + deltaCell(x.day_delta, x.is_new_day) + '</td>' +
+        '<td>' + deltaCell(x.week_delta, x.is_new_week) + '</td>' +
+        '<td>' + newCell + '</td>' +
+        '<td><span class="src-season">' + esc(seasonHtml(kw, x)) + '</span></td>' +
+        '<td><button type="button" class="src-btn small" data-analyse="' + esc(kw) + '">' + esc(t('colAction')) + '</button></td>' +
+        '</tr>';
+    }).join('');
+    updateSeasonNote();
+  }
+
+  function updateSeasonNote(){
+    var note = $('srcSeasonNote'); var btn = $('srcSeasonBtn');
+    if (!note) return;
+    if (seasonLoading){
+      note.textContent = tpl('seasonNoteProgress', {a: seasonLoadedCount()});
+      if (btn){ btn.disabled = true; }
+      return;
+    }
+    if (btn) btn.disabled = false;
+    if (seasonData && seasonData.done) note.textContent = t('seasonNoteDone');
+    else note.textContent = t('seasonNote');
+  }
+  function seasonLoadedCount(){
+    if (!seasonData || !seasonData.months) return 0;
+    var c = 0; Object.keys(seasonData.months).forEach(function(k){ c++; }); return c;
+  }
+  function loadSeason(){
+    if (isStaticWeb()){ showFindError(t('findErrWeb')); return; }
+    if (seasonLoading) return;
+    var cid = currentCid(); if (!cid) return;
+    if (seasonData && seasonData.done && seasonData.cid === cid) return;
+    seasonLoading = true; seasonAttempts = 0;
+    seasonData = {cid: cid, months: {}, done: false};
+    updateSeasonNote();
+    function step(){
+      seasonAttempts++;
+      fetch('api/sourcing/datalab/season?cid=' + encodeURIComponent(cid) + '&per_call=4').then(function(r){ return r.json(); }).then(function(data){
+        if (!data || !data.ok){ seasonLoading = false; seasonData = null; showToast(t('seasonErr')); updateSeasonNote(); renderFind(); return; }
+        seasonData = {cid: cid, months: data.months || {}, done: !!data.done, month_order: data.month_order || []};
+        if (!data.done && seasonAttempts < 5 && (data.remaining || 0) > 0){ updateSeasonNote(); step(); return; }
+        seasonLoading = false; renderFind();
+      }).catch(function(){ seasonLoading = false; showToast(t('seasonErr')); updateSeasonNote(); });
+    }
+    step();
+  }
+
+  // ======================= keyword analysis card =======================
+  function analyzeKeyword(kw, opts){
+    kw = String(kw === null || kw === undefined ? '' : kw).trim();
+    if (!kw) return;
+    if (isStaticWeb()){ showAnalyzeError(t('findErrWeb')); return; }
+    if (analyzeLoading) return;
+    if ($('srcAnalyzeKw')) $('srcAnalyzeKw').value = kw;
+    analyzeLoading = true;
+    showAnalyzeError('');
+    if ($('srcAnalyzeResult')) $('srcAnalyzeResult').innerHTML = '';
+    show($('srcAnalyzeLoading'));
+    if ($('srcAnalyzeBtn')) $('srcAnalyzeBtn').disabled = true;
+    var cid = currentCid();
+    var date = (findData && findData.date) || findDate() || '';
+    var url = 'api/sourcing/golden?q=' + encodeURIComponent(kw) + (cid ? '&cid=' + encodeURIComponent(cid) : '') + (date ? '&date=' + encodeURIComponent(date) : '');
+    var done = function(data){
+      analyzeLoading = false;
+      hide($('srcAnalyzeLoading'));
+      if ($('srcAnalyzeBtn')) $('srcAnalyzeBtn').disabled = false;
+      if (!data || !data.ok){
+        analyzeData = null;
+        showAnalyzeError(t(data && data.error === 'need_korean' ? 'anNeedKorean' : 'anErr'));
+        return;
+      }
+      if (!data.metrics){ analyzeData = null; showAnalyzeError(t('anEmpty')); return; }
+      analyzeData = data;
+      renderAnalysis();
+      if ($('srcAnalysisCard') && $('srcAnalysisCard').scrollIntoView){ try { $('srcAnalysisCard').scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){} }
+    };
+    try { fetch(url).then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); }); } catch(e){ done(null); }
+  }
+
+  function productsHtml(prods, kw, attrName){
+    if (!prods || !prods.length) return '<div class="src-empty">' + esc(t('goldenEmpty')) + '</div>';
+    var zh = zhFor(kw) || kw;
+    var cpLink = 'https://www.coupang.com/np/search?q=' + encodeURIComponent(kw);
+    var zzLink = 'https://s.1688.com/selloffer/offer_search.htm?keywords=' + encodeURIComponent(zh);
+    return '<div class="src-product-grid">' + prods.map(function(p, i){
+      var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer">' : '<div class="src-prod-ph">' + esc(t('prodNoImage')) + '</div>';
+      var metaParts = [];
+      if (p.reviews > 0) metaParts.push(tpl('prodReview', {n: fmtNum(p.reviews)}));
+      if (p.rating > 0) metaParts.push(tpl('prodRating', {n: p.rating}));
+      if (p.purchases > 0) metaParts.push(tpl('prodBuy', {n: fmtNum(p.purchases)}));
+      var meta = metaParts.join(' · ');
+      var mall = (p.mall || '') + (p.source === 'AD' ? (p.mall ? ' · ' : '') + t('prodAd') : '');
+      var url = p.url || ('https://search.shopping.naver.com/search/all?query=' + encodeURIComponent(kw));
+      return '<article class="src-prod"><div class="src-prod-top">' + img + '<div class="src-prod-info">' +
+        '<div class="src-prod-name">' + esc(p.name) + '</div>' +
+        '<div class="src-prod-price">' + fmtWon(p.price) + '</div>' +
+        '<div class="src-prod-meta">' + esc(meta) + (mall ? '<br>' + esc(mall) : '') + '</div>' +
+        '</div></div>' +
+        '<div class="src-prod-actions">' +
+        '<a class="src-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t('prodView')) + '</a>' +
+        '<a class="src-link" href="' + esc(cpLink) + '" target="_blank" rel="noopener">' + esc(t('prodCoupang')) + '</a>' +
+        '<a class="src-link" href="' + esc(zzLink) + '" target="_blank" rel="noopener">' + esc(t('prod1688')) + '</a>' +
+        '<button type="button" class="src-btn small" ' + attrName + '="' + i + '">' + esc(t('prodAdd')) + '</button>' +
+        '</div></article>';
+    }).join('') + '</div>';
+  }
+
+  function metricCell(label, value){
+    return '<div class="src-cm"><div class="cl">' + esc(label) + '</div><div class="cv">' + esc(value) + '</div></div>';
+  }
+
+  function renderAnalysis(){
+    var box = $('srcAnalyzeResult'); if (!box) return;
+    if (!analyzeData){ box.innerHTML = ''; return; }
+    var data = analyzeData;
+    var m = data.metrics || {};
+    var dl = data.datalab || null;
+    var sug = data.suggest || {auto: [], expanded: [], hit: false};
+    var hc = data.honey_check || null;
+    var kw = data.used_query || data.query || '';
+    var html = '';
+
+    html += '<div class="src-anhead"><div>' +
+      '<div class="src-ankw">' + esc(kw) + '</div>' +
+      '<div class="src-ansub">' + esc(tpl('anSubFmt', {at: fmtKst(data.collected_at), n: m.product_count || 0})) + '</div>' +
+      '</div><div class="src-badges">' +
+      (m.golden >= 70 ? '<span class="src-badge good">' + esc(t('badgeGolden')) + ' ' + esc(m.golden) + '/100</span>'
+                      : '<span class="src-badge neutral">' + esc(t('scoreGolden')) + ' ' + esc(m.golden) + '/100</span>') +
+      (hc ? (hc.honey ? '<span class="src-badge good">' + esc(t('badgeHoney')) + ' ' + esc(hc.score) + '</span>'
+                       : '<span class="src-badge ' + (hc.pass_count >= 4 ? 'warn' : 'neutral') + '">' + esc(tpl('honeyCondFmt', {a: hc.pass_count})) + '</span>') : '') +
+      '</div></div>';
+
+    // evidence
+    var ev = [];
+    if (dl){
+      if (dl.rank) ev.push(tpl('evDlRank', {date: dl.date, rank: dl.rank, day: evDay(dl.day_delta), week: evDay(dl.week_delta)}));
+      else ev.push(tpl('evDlOut', {date: dl.date, n: dl.tracked_top_n}));
+    } else ev.push(t('evNoDl'));
+    ev.push(tpl('evComp', {n: m.product_count || 0, med: fmtNum(m.median_reviews), share: m.top10_review_share, ad: m.ad_ratio}));
+    ev.push(tpl('evPrice', {low: fmtWon(m.price_q1), high: fmtWon(m.price_q3), avg: fmtWon(m.avg_price)}));
+    var exHit = '';
+    (sug.auto || []).forEach(function(s){ if (!exHit && squash(s).indexOf(squash(kw)) >= 0) exHit = s; });
+    ev.push(sug.hit ? tpl('evSuggestHit', {ex: exHit || (sug.auto || [])[0] || ''}) : t('evSuggestNo'));
+    html += '<div class="src-anblock"><h4>' + esc(t('evTitle')) + '</h4><div class="src-evgrid">' + ev.map(function(x){ return '<div class="src-evline">' + esc(x) + '</div>'; }).join('') + '</div></div>';
+
+    // demand block: datalab + coupang suggestions
+    html += '<div class="src-anblock"><h4>' + esc(t('secDemand')) + '</h4>';
+    if (dl && dl.rank){
+      var topn = dl.tracked_top_n || 60;
+      var bars = [
+        {lbl: t('dlWeek'), r: dl.week_rank},
+        {lbl: t('dlPrev'), r: dl.prev_rank},
+        {lbl: t('dlToday'), r: dl.rank, now: true}
+      ];
+      html += '<div class="src-minibars">' + bars.map(function(b){
+        var h = b.r ? Math.max(6, Math.round((topn - b.r + 1) / topn * 44)) : 0;
+        var bar = b.r ? '<div class="bar" style="height:' + h + 'px"></div>' : '<div class="src-emptybar"></div>';
+        return '<div class="src-mb' + (b.now ? ' now' : '') + '">' +
+          '<div class="val">' + (b.r ? ('#' + esc(b.r)) : '—') + '</div>' + bar +
+          '<div class="lbl">' + esc(b.lbl) + '</div></div>';
+      }).join('') + '</div>';
+      html += '<p class="src-note" style="margin-top:8px">' + esc(tpl('dlLineFmt', {date: dl.date, rank: dl.rank, day: evDay(dl.day_delta), week: evDay(dl.week_delta)})) + '</p>';
+      var badges = '';
+      if (dl.is_new_week) badges += '<span class="src-flag new">' + esc(t('ckMomNewWeek')) + '</span>';
+      else if (dl.is_new_day) badges += '<span class="src-flag new">' + esc(t('ckMomNewDay')) + '</span>';
+      if (dl.day_delta !== null && dl.day_delta !== undefined && dl.day_delta >= 10) badges += '<span class="src-flag rise">' + esc(t('ckMomRise')) + ' ' + evDay(dl.day_delta) + '</span>';
+      if (badges) html += '<div class="src-cks">' + badges + '</div>';
+      if (dl.season_months && dl.season_months.length){
+        var ms = dl.season_months.map(function(ym){ var mm = String(Number(String(ym).slice(5, 7))); return S.lang === 'zh' ? (mm + '月') : (mm + '월'); });
+        html += '<p class="src-note">' + esc(t('dlSeasonLabel')) + ': ' + esc(ms.join(' · ')) + '</p>';
+      }
+    } else if (dl){
+      html += '<p class="src-note">' + esc(tpl('dlOutFmt', {n: dl.tracked_top_n})) + '</p>';
+    } else {
+      html += '<p class="src-note">' + esc(t('dlNoData')) + '</p>';
+    }
+    var chips = (sug.auto || []).concat(sug.expanded || []);
+    if (chips.length){
+      html += '<p class="src-sug-title" style="margin-top:12px">' + esc(t('sugTitle')) + '</p><div class="src-chips">' +
+        chips.map(function(s){ return '<button type="button" class="src-chip" data-anchip="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>';
+      html += '<p class="src-note">' + esc(sug.hit ? tpl('evSuggestHit', {ex: exHit || (sug.auto || [])[0] || ''}) : t('sugNoHit')) + '</p>';
+    } else {
+      html += '<p class="src-note">' + esc(t('sugNoHit')) + '</p>';
+    }
+    html += '</div>';
+
+    // competition block
+    html += '<div class="src-anblock"><h4>' + esc(tpl('secComp', {n: m.product_count || 0})) + '</h4>' +
+      '<div class="src-mgrid">' +
+      metricCell(t('metN'), fmtNum(m.product_count)) +
+      metricCell(t('metMedian'), fmtNum(m.median_reviews)) +
+      metricCell(t('metShare'), fmtPct(m.top10_review_share, 1)) +
+      metricCell(t('metAd'), fmtPct(m.ad_ratio, 1)) +
+      metricCell(t('metNew'), fmtPct(m.new_ratio, 1)) +
+      metricCell(t('metOversea'), fmtPct(m.oversea_ratio, 1)) +
+      metricCell(t('metBrand'), fmtPct(m.brand_ratio, 1)) +
+      metricCell(t('metPurchaseCov'), tpl('metCovFmt', {a: m.n_with_purchase, n: m.product_count})) +
+      '</div>' +
+      '<p class="src-note">' + esc(tpl('compNote', {q: kw, n: m.product_count || 0})) + '</p></div>';
+
+    // price block
+    var pmin = m.price_min || 0, pmax = m.price_max || 0, q1 = m.price_q1 || 0, q3 = m.price_q3 || 0;
+    var barHtml = '';
+    if (pmax > pmin){
+      var left = clamp((q1 - pmin) / (pmax - pmin) * 100, 0, 100);
+      var width = clamp((q3 - q1) / (pmax - pmin) * 100, 2, 100 - left);
+      barHtml = '<div class="src-pbar"><div class="src-pfill" style="left:' + left.toFixed(1) + '%;width:' + width.toFixed(1) + '%"></div></div>' +
+        '<p class="src-note" style="margin-top:4px">' + fmtWon(pmin) + ' — ' + fmtWon(pmax) + '</p>';
+    }
+    html += '<div class="src-anblock"><h4>' + esc(t('secPrice')) + '</h4>' +
+      '<div class="src-mgrid">' +
+      metricCell(t('priceCore'), fmtWon(q1) + ' ~ ' + fmtWon(q3)) +
+      metricCell(t('priceMin'), fmtWon(pmin)) +
+      metricCell(t('priceAvg'), fmtWon(m.avg_price)) +
+      metricCell(t('priceMax'), fmtWon(pmax)) +
+      metricCell(t('priceSpread'), fmtPct(m.price_spread, 1)) +
+      metricCell(t('metRating'), m.avg_rating ? String(m.avg_rating) : '—') +
+      metricCell(t('metReviews'), fmtNum(m.reviews)) +
+      metricCell(t('metPurchases'), fmtNum(m.purchases)) +
+      '</div>' + barHtml + '</div>';
+
+    // tokens block
+    var toks = data.tokens || [];
+    if (toks.length){
+      var maxW = toks[0].c || 1;
+      html += '<div class="src-anblock"><h4>' + esc(t('secTokens')) + '</h4><div class="src-keywordbars">' +
+        toks.map(function(x){
+          return '<div class="src-kbar"><div><div class="kb-top"><span>' + esc(x.w) + '</span><span>' + esc(x.c) + '</span></div><div class="kb-track"><div class="kb-fill" style="width:' + Math.round(x.c / maxW * 100) + '%"></div></div></div></div>';
+        }).join('') + '</div><p class="src-note">' + esc(t('tokensNote')) + '</p></div>';
+    }
+
+    // top products
+    html += '<div class="src-anblock"><h4>' + esc(t('secTop')) + '</h4>' +
+      '<p class="src-note" style="margin:0 0 8px">' + esc(tpl('topNote', {q: kw})) + '</p>' +
+      productsHtml(data.products || [], kw, 'data-add-analysis') + '</div>';
+
+    // candidate keyword comparison
+    var cands = data.candidates || [];
+    if (cands.length > 1){
+      html += '<div class="src-anblock"><h4>' + esc(t('secCands')) + '</h4><div class="src-table-wrap"><table class="src-table">' +
+        '<thead><tr><th>' + esc(t('candKwCol')) + '</th><th>' + esc(t('candGoldenCol')) + '</th><th>' + esc(t('candMedCol')) + '</th><th>' + esc(t('candShareCol')) + '</th><th>' + esc(t('candAvgCol')) + '</th><th></th></tr></thead><tbody>' +
+        cands.map(function(c){
+          return '<tr><td>' + esc(c.keyword) + '</td><td>' + esc(c.golden) + '/100</td><td>' + esc(fmtNum(c.median_reviews)) + '</td><td>' + esc(fmtPct(c.top10_review_share, 1)) + '</td><td>' + esc(fmtWon(c.avg_price)) + '</td>' +
+            '<td><button type="button" class="src-btn small" data-analyse="' + esc(c.keyword) + '">' + esc(t('candBtn')) + '</button></td></tr>';
+        }).join('') + '</tbody></table></div></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  // ======================= honey items =======================
+  function runHoney(){
+    if (isStaticWeb()){ showHoneyError(t('findErrWeb')); return; }
+    if (honeyLoading) return;
+    var cid = currentCid(); if (!cid) return;
+    var date = (findData && findData.date) || findDate() || '';
+    honeyLoading = true;
+    showHoneyError('');
+    if ($('srcHoneyList')) $('srcHoneyList').innerHTML = '';
+    show($('srcHoneyLoading'));
+    if ($('srcHoneyRun')) $('srcHoneyRun').disabled = true;
+    var done = function(data){
+      honeyLoading = false;
+      hide($('srcHoneyLoading'));
+      if ($('srcHoneyRun')) $('srcHoneyRun').disabled = false;
+      if (!data || !data.ok){
+        honeyData = null;
+        showHoneyError(t(data && data.error === 'expr' ? 'honeyErr' : 'honeyErr'));
+        renderHoney();
+        return;
+      }
+      honeyData = data;
+      renderHoney();
+    };
+    try {
+      fetch('api/sourcing/honey?cid=' + encodeURIComponent(cid) + '&date=' + encodeURIComponent(date)).then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); });
+    } catch(e){ done(null); }
+  }
+
+  function checkLabel(key, it){
+    var m = it.metrics || {};
+    if (key === 'momentum'){
+      if (it.is_new_week) return t('ckMomNewWeek');
+      if (it.is_new_day) return t('ckMomNewDay');
+      var parts = [];
+      if (it.day_delta) parts.push(deltaText(it.day_delta) + t('ckMomDay'));
+      if (it.week_delta) parts.push(deltaText(it.week_delta) + t('ckMomWeek'));
+      return t('ckMomRise') + ' ' + parts.join(' · ');
+    }
+    if (key === 'low_reviews') return tpl('ckReviewsFmt', {v: fmtNum(m.median_reviews)});
+    if (key === 'low_concentration') return tpl('ckShareFmt', {v: fmtNum(m.top10_review_share, 1)});
+    if (key === 'price_fit') return tpl('ckPriceFmt', {low: fmtWon(m.price_q1), high: fmtWon(m.price_q3)});
+    if (key === 'coupang_suggest') return it.checks && it.checks.coupang_suggest ? t('ckSuggest') : t('ckSuggestNo');
+    return key;
+  }
+  function criteriaTextHtml(c, topn){
+    return esc(t('critTitle')) + ' ' + esc(tpl('critFmt', {
+      top: topn || 60, jump: c.min_jump, wjump: c.min_week_jump, med: c.max_median_reviews,
+      share: c.max_top10_share, low: fmtWon(c.price_low), high: fmtWon(c.price_high)
+    }));
+  }
+  function renderHoney(){
+    var box = $('srcHoneyList'); if (!box) return;
+    if (!honeyData || !honeyData.items){ if ($('srcHoneyCriteria')) $('srcHoneyCriteria').innerHTML = ''; if (box) box.innerHTML = ''; return; }
+    var data = honeyData;
+    if ($('srcHoneyCriteria')) $('srcHoneyCriteria').innerHTML = criteriaTextHtml(data.criteria || {}, data.top_n);
+    if (!data.items.length){
+      box.innerHTML = '<div class="src-empty">' + esc(t('honeyEmpty')) + '</div>';
+      return;
+    }
+    var honeyCount = 0; data.items.forEach(function(x){ if (x.honey) honeyCount++; });
+    var html = '<p class="src-meta">' + esc(tpl('honeySummary', {n: data.items.length, h: honeyCount, ev: data.evaluated, pool: data.pool})) + ' · ' + (S.lang === 'zh' ? '基准日 ' : '기준일 ') + esc(data.date || '') + ' · ' + (S.lang === 'zh' ? '采集 ' : '수집 ') + esc(fmtKst(data.collected_at)) + '</p>';
+    if (!honeyCount) html += '<p class="src-note" style="margin-bottom:10px">' + esc(t('honeyNone')) + '</p>';
+    var keys = ['momentum', 'low_reviews', 'low_concentration', 'price_fit', 'coupang_suggest'];
+    html += data.items.map(function(it, i){
+      var m = it.metrics || {};
+      var cls = it.honey ? 'src-score' : (it.honey_score >= 70 ? 'src-score warn' : 'src-score mid');
+      var zh = zhFor(it.keyword) || it.keyword;
+      var cps = 'https://www.coupang.com/np/search?q=' + encodeURIComponent(it.keyword);
+      var zzl = 'https://s.1688.com/selloffer/offer_search.htm?keywords=' + encodeURIComponent(zh);
+      var cks = keys.map(function(k){
+        var ok = it.checks && it.checks[k];
+        return '<span class="src-ck ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ ' : '✗ ') + esc(checkLabel(k, it)) + '</span>';
+      }).join('');
+      var prods = (it.top_products || []).map(function(p, j){
+        var meta = [];
+        if (p.reviews > 0) meta.push(tpl('prodReview', {n: fmtNum(p.reviews)}));
+        if (p.purchases > 0) meta.push(tpl('prodBuy', {n: fmtNum(p.purchases)}));
+        return '<div class="src-hprod"><span class="nm">' + esc(p.name) + '<br><small style="font-weight:600;color:#3b4c64">' + esc(meta.join(' · ')) + '</small></span>' +
+          '<span class="pr">' + fmtWon(p.price) + '</span>' +
+          '<button type="button" class="src-btn small" data-add-honey="' + i + ':' + j + '">' + esc(t('prodAdd')) + '</button></div>';
+      }).join('');
+      var sub = '#' + esc(it.rank) + ' · ' + (S.lang === 'zh' ? '中位评论 ' : '중위 리뷰 ') + esc(fmtNum(m.median_reviews)) + ' · ' + (S.lang === 'zh' ? '前10占比 ' : '상위10 점유율 ') + esc(fmtPct(m.top10_review_share, 1)) + ' · ' + (S.lang === 'zh' ? '广告 ' : '광고 ') + esc(fmtPct(m.ad_ratio, 1)) + ' · ' + (S.lang === 'zh' ? '样本 ' : '표본 ') + esc(fmtNum(m.product_count));
+      return '<article class="src-honey-item' + (it.honey ? ' pass' : '') + '">' +
+        '<div class="src-honey-head"><div><div class="src-honey-kw">' + esc(it.keyword) + '</div><div class="src-honey-sub">' + sub + '</div></div>' +
+        '<div class="src-badges"><span class="' + cls + '">' + esc(t('honeyScoreLabel')) + ' <b>' + esc(it.honey_score) + '</b>/100</span>' +
+        '<span class="src-badge ' + (it.honey ? 'good' : (it.pass_count >= 4 ? 'warn' : 'neutral')) + '">' + esc(tpl('honeyCondFmt', {a: it.pass_count})) + '</span></div></div>' +
+        '<div class="src-cks">' + cks + '</div>' +
+        '<div class="src-hprods">' + prods + '</div>' +
+        '<div class="src-hacts">' +
+          '<button type="button" class="src-btn small" data-analyse="' + esc(it.keyword) + '">' + esc(t('honeyOpen')) + '</button>' +
+          '<a class="src-link" href="' + esc(cps) + '" target="_blank" rel="noopener">' + esc(t('prodCoupang')) + '</a>' +
+          '<a class="src-link" href="' + esc(zzl) + '" target="_blank" rel="noopener">' + esc(t('prod1688')) + '</a>' +
+        '</div></article>';
+    }).join('');
+    box.innerHTML = html;
+  }
+
+  // ======================= add product to sourcing board =======================
+  function addProductToBoard(p, keyword){
+    if (!p) return;
+    var kw = keyword || '';
+    var zh = zhFor(kw) || (/[\u4e00-\u9fff]/.test(kw) ? kw : '');
+    var reviews = Number(p.reviews || 0);
+    var comp = reviews >= 2000 ? 'high' : (reviews > 0 && reviews <= 300 ? 'low' : 'mid');
     showPanel('board');
     openCandForm({
-      name: p.name, keyword: goldenData.used_query || orig, zhKeyword: zh,
-      status: 'review', price: p.price, sales: null, reviews: p.reviews, comp: comp,
+      name: p.name, keyword: kw, zhKeyword: zh,
+      status: 'review', price: p.price, sales: null, reviews: reviews, comp: comp,
       cost: 28, freight: 5, rate: 195, fee: 10.8, fulfill: 'rocket', fulfillFee: 3800,
       roas: 300, returnRate: 5, returnLoss: 4000, target: 15,
       note: S.lang === 'zh' ? '来源：Naver Shopping 热销商品' : '출처: 네이버 쇼핑 인기 상품'
     });
     showToast(t('prodAddToast'));
   }
+
   function fetchSuggestions(){
     var kw = $('srcKw') ? $('srcKw').value.trim() : '';
     if (!kw){
@@ -6113,6 +6697,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     downloadCsv('kpang_keyword_market.csv', rows);
   }
 
+  // ======================= sourcing board (kept) =======================
   function calcCandidate(r){
     var P = num(r.price), costRmb = num(r.cost), freightRmb = num(r.freight), rate = num(r.rate) || 195;
     var feeRate = num(r.fee) / 100, roas = num(r.roas), ret = num(r.returnRate) / 100, retLoss = num(r.returnLoss), target = num(r.target) / 100;
@@ -6160,7 +6745,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function compLabel(v){ return t(v === 'low' ? 'compLow' : v === 'high' ? 'compHigh' : 'compMid'); }
   function fulfillLabel(v){ return t(v === 'seller' ? 'fulfillSeller' : 'fulfillRocket'); }
   function openCandForm(data){
-    editingId = data ? data.id : '';
+    editingId = data ? (data.id || '') : '';
     if ($('srcCandFormWrap')) $('srcCandFormWrap').classList.remove('hidden');
     if ($('srcCandFormTitle')) $('srcCandFormTitle').textContent = t(editingId ? 'formEdit' : 'formAdd');
     if ($('srcCandForm')) $('srcCandForm').reset();
@@ -6306,6 +6891,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     try { fetch('api/sourcing/rate').then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); }); } catch(e){ done(null); }
   }
 
+  // ======================= review analysis (kept) =======================
   var CATS = [
     {k:'quality', ko:'품질·불량', zh:'质量·瑕疵', kw:['불량','파손','깨짐','고장','찢어','하자','문제','안돼','안됨','망가','새는','누수','뚜껑','마감','거침','부러','찢','坏','破','漏','质量','瑕疵','做工','不能用'], tipKo:'샘플 입고 때 누수·파손·마감 검사 기준을 정하고, 상세페이지에 검수 기준을 적어 주세요.', tipZh:'样品到货时明确漏水、破损、做工检查标准，并把检查标准写进详情页。'},
     {k:'shipping', ko:'배송·포장', zh:'配送·包装', kw:['배송','늦','지연','포장','박스','찌그러','택배','物流','快递','包装','慢','压扁'], tipKo:'배송 기간 안내와 파손 방지 포장(에어캡·박스) 사진을 넣고, 출고 지연 기준을 안내하세요.', tipZh:'写清配送时间，展示防震包装照片，并标明延迟发货的处理标准。'},
@@ -6313,21 +6899,21 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     {k:'smell', ko:'냄새·위생', zh:'气味·卫生', kw:['냄새','비린','화학','세척','닦','곰팡','위생','더러','味道','异味','臭','清洗','卫生','脏'], tipKo:'개봉 후 세척·통풍 방법을 상세페이지 상단에 안내하고, 소재와 인증 정보를 보강하세요.', tipZh:'在详情页顶部写清开封清洗、通风方法，并补充材质与认证信息。'},
     {k:'perf', ko:'사용감·성능', zh:'使用感·性能', kw:['성능','작동','충전','배터리','보온','따뜻','시원','효율','힘','소음','진동','온도','끓','스팀','속도','性能','充电','电池','保温','漏水','噪音','温度','速度','效果'], tipKo:'사용 장면별 성능 수치(보온 시간·충전 시간·소음 dB)를 구체적으로 적고, 짧은 시연 영상을 넣으세요.', tipZh:'按使用场景写清性能数字（保温时长、充电时间、噪音 dB），并加入短演示视频。'},
     {k:'durability', ko:'내구성', zh:'耐用性', kw:['내구','튼튼','약하','부러','끊어','벗겨','변색','녹','찢어','耐用','结实','容易坏','掉色','生锈'], tipKo:'반복 사용 테스트 결과와 소재 두께·보증 기간을 적고, 약한 부위를 보완한 리뉴얼을 검토하세요.', tipZh:'补充反复使用测试、材质厚度与保修期，并评估改进薄弱部位。'},
-    {k:'price', ko:'가격·가성비', zh:'价格·性价比', kw:['가격','비싸','저렴','가성비','돈','가치','아까','价格','贵','便宜','性价比'], tipKo:'용량·수량을 늘린 세트나 리필 옵션을 비교해 체감单价를 낮춰 보여 주세요.', tipZh:'用加量装、组合装或补充装对比单价，突出价格感。'},
+    {k:'price', ko:'가격·가성비', zh:'价格·性价比', kw:['가격','비싸','저렴','가성비','돈','가치','아까','价格','贵','便宜','性价比'], tipKo:'용량·수량을 늘린 세트나 리필 옵션을 비교해 체감 단가를 낮춰 보여 주세요.', tipZh:'用加量装、组合装或补充装对比单价，突出价格感。'},
     {k:'design', ko:'디자인·색상', zh:'设计·颜色', kw:['디자인','색상','색','예쁘','이쁘','커버','심플','촌스럽','设计','颜色','漂亮','好看','丑'], tipKo:'색상별 실물 사진과 인테리어·사용 장면을 추가하고, 실제 색과의 차이를 안내하세요.', tipZh:'补上各颜色实拍与使用场景图，并说明与屏幕颜色的差异。'},
     {k:'description', ko:'설명·사진 불일치', zh:'描述·图片不符', kw:['설명','사진','상세','광고','표시','다르','실제','기대','描述','图片','详情','不一样','不符','实际'], tipKo:'상세페이지와 실제 옵션·구성·소재를 다시 대조하고, 오해하기 쉬운 부분에 비교표를 넣으세요.', tipZh:'重新核对详情页与实际选项、配件、材质，易误解处加对比表。'},
     {k:'refund', ko:'반품·응대', zh:'退货·客服', kw:['반품','환불','교환','응대','연락','답변','고객센터','退货','退款','换货','客服','回复'], tipKo:'반품·교환 절차를 상세페이지에 먼저 안내하고, 문의 응답 템플릿을 정리하세요.', tipZh:'在详情页提前写明退换流程，并整理客服回复模板。'}
   ];
   var NEG_WORDS = ['별로','불량','파손','깨짐','고장','찢어','하자','문제','안돼','안됨','망가','새요','샘','누수','냄새','비싸','작아','작음','커요','큼','무거','무겁','늦','지연','아쉽','실망','최악','환불','반품','다르','거짓','약하','부러','끊어','벗겨','변색','녹','소음','불편','거침','마감','bad','broken','leak','smell','small','big','heavy','late','refund','return','different','disappointed','worst','漏水','漏','差','坏','破','小','大','重','慢','退','失望','不好','劣质','不符','贵'];
   var POS_WORDS = ['좋','만족','빠르','튼튼','편하','예쁘','이쁘','가성비','저렴','추천','재구매','대만족','최고','완벽','깔끔','시원','따뜻','good','great','nice','perfect','fast','recommend','好','满意','快','结实','方便','漂亮','便宜','推荐','回购','完美'];
-  var STOP_WORDS = ['정말','너무','진짜','그리고','그냥','이거','저거','그거','저는','제가','있어요','없어요','했는데','같아요','합니다','상품','제품','구매','사용','생각','좋아요','괜찮','그런데','그래서','합니다만','습니다','해요','아요','어요','인데','는데','합니다','입니다','있습니다','없습니다','배송은','포장은'];
+  var STOP_WORDS = ['정말','너무','진짜','그리고','그냥','이거','저거','그거','저는','제가','있어요','없어요','했는데','같아요','합니다','상품','제품','구매','사용','생각','좋아요','괜찮','그런데','그래서','합니다만','습니다','해요','아요','어요','인데','는데','있습니다','없습니다','배송은','포장은'];
   function hasAny(text, words){ for (var i=0;i<words.length;i++){ if (text.indexOf(words[i]) >= 0) return true; } return false; }
   function stripParticle(w){
     return w.replace(/(이|가|은|는|을|를|의|에|에서|으로|로|와|과|도|만|까지|부터|요|고|지만|해서|해요|인데|는데|습니다|어요|아요)$/g,'');
   }
   function tokenizeReview(text){
     var out = [], seen = {};
-    var raw = String(text || '').toLowerCase().split(/[\s.,!?~'"()\[\]{}:;\/\\|]+/);
+    var raw = String(text || '').toLowerCase().split(/[\s.,!?~'\"()\[\]{}:;\/\\|]+/);
     raw.forEach(function(w){
       var m = w.match(/[\uac00-\ud7a3\u4e00-\u9fff]{2,}/g);
       if (!m) return;
@@ -6448,13 +7034,24 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     openCandForm: openCandForm, saveCandForm: saveCandForm, renderBoard: renderBoard,
     renderMarket: renderMarket, addMarketRow: addMarketRow, applyLang: applyLang,
     fetchSuggestions: fetchSuggestions, fetchRate: fetchRate, sampleReviews: sampleReviews,
-    _state: function(){ return {lang:S.lang, tab:S.tab, marketRows:marketRows, candidates:candidates}; },
-    _setLang: function(l){ applyLang(l); }
+    sortedFindItems: sortedFindItems, deltaCell: deltaCell, evDay: evDay, seasonHtml: seasonHtml,
+    renderFind: renderFind, renderHoney: renderHoney, renderAnalysis: renderAnalysis,
+    criteriaTextHtml: criteriaTextHtml, checkLabel: checkLabel, fmtKst: fmtKst, fmtWon: fmtWon,
+    addProductToBoard: addProductToBoard, productsHtml: productsHtml, seasonMonthsFor: seasonMonthsFor,
+    _setFind: function(d){ findData = d; }, _setHoney: function(d){ honeyData = d; }, _setAnalysis: function(d){ analyzeData = d; },
+    _setFindOpts: function(o){ if (o && o.fsort) S.fsort = o.fsort; if (o && 'onlyMovers' in o) S.onlyMovers = !!o.onlyMovers; },
+    _setCats: function(d){ cats = d; }, _setSeason: function(d){ seasonData = d; },
+    _state: function(){ return {lang:S.lang, tab:S.tab, fsort:S.fsort, onlyMovers:S.onlyMovers, marketRows:marketRows, candidates:candidates, major:S.major, sub:S.sub, date:S.date}; },
+    _setLang: function(l){ applyLang(l); }, _i18n: I18N
   };
 
   init();
 })();
 </script>
+
+
+
+
 
 
 

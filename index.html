@@ -1169,7 +1169,7 @@
       </div>
     </div>
   </section>
-            <section id="suiteSourcing" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabSourcing">
+              <section id="suiteSourcing" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabSourcing">
     <div class="src-wrap">
       <div class="src-head">
         <span class="src-pill" data-src-i18n="pill">쿠팡 소싱 워크벤치 · 选品工作台</span>
@@ -1210,7 +1210,7 @@
               <span class="src-sortlabel" data-src-i18n="sortL2">정렬</span>
               <button type="button" class="src-pillbtn" data-fsort="rank" data-src-i18n="sortRank">오늘 순위</button>
               <button type="button" class="src-pillbtn" data-fsort="rising" data-src-i18n="sortRising">급상승</button>
-              <button type="button" class="src-pillbtn" data-fsort="new" data-src-i18n="sortNew">신규</button>
+              <button type="button" class="src-pillbtn" data-fsort="new" data-src-i18n="sortNewKw">신규</button>
               <label class="src-check src-onlymovers"><input type="checkbox" id="srcFindOnlyMovers"><span data-src-i18n="onlyMovers">신규·급상승만</span></label>
             </div>
             <div class="src-table-wrap">
@@ -1475,6 +1475,7 @@
       </div>
     </div>
   </section>
+
 
 
 
@@ -5473,7 +5474,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       findErrWeb: '웹 정적 버전에서는 데이터 서버에 연결할 수 없어요. Pickle 미니앱에서 확인해 주세요.',
       findErrBadDate: '기준일은 최근 1년 안의 날짜로 골라 주세요.',
       findPartial: '일부 페이지를 불러오지 못해 신규 판정이 제한될 수 있어요. 다시 조회하면 빠진 페이지만 채웁니다.',
-      sortL2: '정렬', sortRank: '오늘 순위', sortRising: '급상승', sortNew: '신규', onlyMovers: '신규·급상승만',
+      sortL2: '정렬', sortRank: '오늘 순위', sortRising: '급상승', sortNew: '신규', sortNewKw: '신규', onlyMovers: '신규·급상승만',
       colKw: '키워드', colRank: '오늘 순위', colDay: '어제 대비', colWeek: '7일 전 대비', colNew: '신규', colSeason: '계절성(월)', colAction: '분석',
       findNote: '데이터랩 인기검색어는 네이버 쇼핑인사이트 카테고리별 순위(1~500위)입니다. 「신규」는 7일 전 TOP {n} 밖에 있다가 오늘 들어온 키워드, 「급상승」은 어제 대비 10계단 이상 또는 7일 전 대비 20계단 이상 오른 키워드예요. 어제·7일 전도 같은 TOP {n} 기준으로 비교합니다.',
       seasonBtn: '계절성(월별 인기) 불러오기', seasonLoading: '12개월 월별 인기 순위를 불러오는 중…', seasonNote: '계절성 = 지난 12개월 월별 인기 순위 TOP 20에 든 달(최대 2개월 표시).', seasonNoteProgress: '계절성 불러오는 중… {a}/12개월', seasonErr: '계절성 데이터를 불러오지 못했어요.', seasonNoteDone: '계절성 12개월 불러왔어요.',
@@ -5581,7 +5582,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       findErrWeb: '网页静态版无法连接数据服务器，请在 Pickle 迷你应用里查看。',
       findErrBadDate: '基准日请选择最近一年内的日期。',
       findPartial: '有部分页面未加载，新晋判定可能受限；再次查询即可补全缺失页面。',
-      sortL2: '排序', sortRank: '今日排名', sortRising: '飙升', sortNew: '新晋', onlyMovers: '只看新晋·飙升',
+      sortL2: '排序', sortRank: '今日排名', sortRising: '飙升', sortNew: '新晋', sortNewKw: '新晋', onlyMovers: '只看新晋·飙升',
       colKw: '关键词', colRank: '今日排名', colDay: '较昨日', colWeek: '较7天前', colNew: '新晋', colSeason: '季节(月)', colAction: '分析',
       findNote: 'DataLab 人气搜索词是 Naver 购物趋势各品类的排名（1–500 位）。「新晋」= 7 天前在 TOP {n} 之外、今天进入的词；「飙升」= 较昨日上升 10 位以上或较7天前上升 20 位以上。昨天与7天前也按同样的 TOP {n} 比较。',
       seasonBtn: '加载季节数据（按月份）', seasonLoading: '正在加载 12 个月各月人气排名…', seasonNote: '季节 = 该词进入过去 12 个月各月人气排名 TOP 20 的月份（最多显示 2 个）。', seasonNoteProgress: '正在加载季节数据… {a}/12 个月', seasonErr: '没能加载季节数据。', seasonNoteDone: '12 个月季节数据已加载。',
@@ -7050,6 +7051,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   init();
 })();
 </script>
+
 
 
 

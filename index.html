@@ -1053,7 +1053,7 @@
                 <label class="q-field"><span data-i18n="qPkgDL">세로 (cm)</span><div class="q-inputwrap"><input id="qPkgD" data-q="pkgD" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">cm</span></div></label>
                 <label class="q-field"><span data-i18n="qPkgHL">높이 (cm)</span><div class="q-inputwrap"><input id="qPkgH" data-q="pkgH" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">cm</span></div></label>
                 <label class="q-field"><span data-i18n="qPkgKgL">무게 (kg)</span><div class="q-inputwrap"><input id="qPkgKg" data-q="pkgKg" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">kg</span></div></label>
-                <label class="q-field"><span data-i18n="qStorageDaysL">평균 보관 일수 (진열 후 판매까지)</span><div class="q-inputwrap"><input id="qStorageDays" data-q="storageDays" type="number" min="0" step="1" inputmode="decimal"><span class="unit">일</span></div><small data-i18n="qStorageDaysHint">무료 기간을 넘긴 일수만 계산. 0이면 자동 계산 안 함</small></label>
+                <label class="q-field"><span data-i18n="qStorageDaysL">평균 보관 일수 (진열 후 판매까지)</span><div class="q-inputwrap"><input id="qStorageDays" data-q="storageDays" type="number" min="0" step="1" inputmode="decimal"><span class="unit" data-i18n="qStorageDaysUnit">일</span></div><small data-i18n="qStorageDaysHint">무료 기간을 넘긴 일수만 계산. 0이면 자동 계산 안 함</small></label>
                 <label class="q-field"><span data-i18n="qStorageFreeL">무료 보관 기간</span><select id="qStorageFree"></select></label>
               </div>
               <p class="q-note" id="qStorageCalc"></p>
@@ -3694,7 +3694,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qStorageAutoTitle: '보관비 일할 자동 계산 (부피 × 보관 일수)',
       qStorageAutoNote: '포장 크기(cm)와 평균 보관 일수를 넣으면 Wing 보관 요금표(1CBM당 하루, VAT 별도)로 무료 기간 이후 보관비를 자동 계산해요. 30일(의류·신발·악세서리 45일, 세이버 60일)까지 무료, 그 뒤 31~60일 2,000원 / 61~120일 2,500원 / 121~180일 3,500원 / 181일~ 5,000원이에요.',
       qPkgWL: '가로 (cm)', qPkgDL: '세로 (cm)', qPkgHL: '높이 (cm)', qPkgKgL: '무게 (kg)',
-      qStorageDaysL: '평균 보관 일수 (진열 후 판매까지)', qStorageDaysHint: '무료 기간을 넘긴 일수만 계산. 0이면 자동 계산 안 함',
+      qStorageDaysL: '평균 보관 일수 (진열 후 판매까지)', qStorageDaysHint: '진열 후 평균 보관 일수. 무료 기간(자동/선택)은 빼고 계산해요. 0이면 자동 계산 안 함'
+      , qStorageDaysUnit: '일',
       qStorageFreeL: '무료 보관 기간', qStorageFreeAuto: '자동 (일반 30일 · 의류/신발 45일 · 세이버 60일)', qStorageFree0: '무료 없음 (정상가)', qStorageFree30: '30일', qStorageFree45: '45일 (의류·신발)', qStorageFree60: '60일 (세이버)',
       qStorageCalcNone: '포장 크기와 보관 일수를 넣으면 보관비를 자동 계산해요.',
       qStorageCalcZero: '무료 보관 {free}일 이내 → 보관비 ₩0',
@@ -3852,7 +3853,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qStorageAutoTitle: '仓储费按天自动计算（体积 × 存放天数）',
       qStorageAutoNote: '输入包装尺寸(cm)和平均存放天数，按 Wing 仓储费率（每 CBM 每天，不含 VAT）自动计算免租期之后的仓储费。一般 30 天（服装·鞋·配饰 45 天、Saver 60 天）内免费，之后 31~60 天 2,000 韩元 / 61~120 天 2,500 / 121~180 天 3,500 / 181 天起 5,000。',
       qPkgWL: '长 (cm)', qPkgDL: '宽 (cm)', qPkgHL: '高 (cm)', qPkgKgL: '重量 (kg)',
-      qStorageDaysL: '平均存放天数（上架到售出）', qStorageDaysHint: '只计算超过免租期的天数。填 0 则不自动计算',
+      qStorageDaysL: '平均存放天数（上架到售出）', qStorageDaysHint: '上架后的平均存放天数。免租期会自动扣除。填 0 则不自动计算', qStorageDaysUnit: '天',
       qStorageFreeL: '免费仓储期', qStorageFreeAuto: '自动（一般 30 天 · 服装/鞋 45 天 · Saver 60 天）', qStorageFree0: '无免费（正常价）', qStorageFree30: '30 天', qStorageFree45: '45 天（服装·鞋）', qStorageFree60: '60 天（Saver）',
       qStorageCalcNone: '输入包装尺寸和存放天数后自动计算仓储费。',
       qStorageCalcZero: '在免费仓储 {free} 天内 → 仓储费 ₩0',

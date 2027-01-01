@@ -1265,8 +1265,8 @@
       <!-- ===================== 키워드 확장 (market) ===================== -->
       <section id="srcPanelMarket" class="src-panel hidden" role="tabpanel" aria-labelledby="srcTabMarket">
         <div class="src-card">
-          <h3 data-src-i18n="kwTitle">쿠팡 키워드 확장 — 연관 검색어 찾기</h3>
-          <p class="src-desc" data-src-i18n="kwDesc">한국어 키워드를 넣으면 쿠팡 검색창의 추천 키워드와 한 단계 더 확장한 키워드를 실시간으로 가져와요. 중국어 키워드는 淘宝 联想词를 함께 보여드립니다.</p>
+          <h3 data-src-i18n="kwTitle">쿠팡 키워드 확장 — 검색창 추천어와 연관 키워드</h3>
+          <p class="src-desc" data-src-i18n="kwDesc">키워드를 넣으면 쿠팡 검색창에 입력할 때 뜨는 추천 키워드와, 거기서 한 단계 더 뻗은 쿠팡 연관 키워드를 실시간으로 가져와요. 한국어·중국어 모두 쿠팡에서 찾습니다.</p>
           <div class="src-searchrow">
             <input id="srcKw" class="src-input" type="search" placeholder="예: 보온병 / 保温杯" autocomplete="off">
             <button type="button" class="src-btn primary" id="srcKwBtn" data-src-i18n="kwBtn">연관 키워드 찾기</button>
@@ -1288,10 +1288,8 @@
             <div class="src-chips" id="srcSugKr"></div>
             <p class="src-sug-title" id="srcSugRelatedTitle" style="margin-top:14px" data-src-i18n="sugRelated">쿠팡 검색 결과 — 연관 검색어</p>
             <div class="src-chips" id="srcSugRelated"></div>
-            <p class="src-note hidden" id="srcSugExpandedNote" data-src-i18n="sugExpandedNote">쿠팡 검색 결과 페이지는 서버에서 바로 불러오지 못해, 쿠팡 검색창 자동완성에서 한 단계 더 뽑은 키워드를 함께 보여드려요.</p>
+            <p class="src-note hidden" id="srcSugExpandedNote" data-src-i18n="sugExpandedNote">쿠팡 검색 결과 페이지의 「연관검색어」는 쿠팡이 서버 접속을 막아(403) 바로 불러오지 못해요. 대신 쿠팡 검색창 자동완성에 나온 키워드를 다시 쿠팡 검색창에 넣어 한 단계 더 뽑았어요. 전부 쿠팡 검색창이 실제로 제시한 키워드입니다.</p>
             <p class="src-note hidden" id="srcSugRelatedEmpty" data-src-i18n="suggRelatedEmpty">쿠팡 연관 키워드를 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.</p>
-            <p class="src-sug-title" id="srcSugZhTitle" style="margin-top:14px" data-src-i18n="sugZh">淘宝 联想词</p>
-            <div class="src-chips" id="srcSugZh"></div>
             <p class="src-note" id="srcSugNote"></p>
           </div>
         </div>
@@ -1460,7 +1458,7 @@
         </div>
       </section>
 
-      <p class="src-footer" data-src-i18n="footer">키워드 확장은 쿠팡 검색창 자동완성, 중국어 联想词는 淘宝에서 가져옵니다. 「잘 팔리는 상품」의 인기검색어 순위는 네이버 데이터랩 쇼핑인사이트, 상품·리뷰·가격 지표는 네이버 모바일 검색 상위 상품 카드, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 이 값들은 쿠팡 검색량·판매량·전환율이 아닌 참고 지표이며, 점수는 자체 산식 추정치입니다. 쿠팡·1688의 실시간 판매 데이터와 1688 공급가는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.</p>
+      <p class="src-footer" data-src-i18n="footer">키워드 확장은 쿠팡 검색창 자동완성에서 가져오고, 같은 검색창에서 한 단계 더 확장합니다. 「잘 팔리는 상품」의 인기검색어 순위는 네이버 데이터랩 쇼핑인사이트, 상품·리뷰·가격 지표는 네이버 모바일 검색 상위 상품 카드, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 이 값들은 쿠팡 검색량·판매량·전환율이 아닌 참고 지표이며, 점수는 자체 산식 추정치입니다. 쿠팡·1688의 실시간 판매 데이터와 1688 공급가는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.</p>
     </div>
     <div class="src-toast" id="srcToast"></div>
     <div class="src-modal" id="srcCopyModal" hidden>
@@ -5527,12 +5525,13 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       ckReviewsFmt: '중위 리뷰 {v}', ckShareFmt: '상위10 리뷰 {v}%', ckPriceFmt: '핵심가 {low}~{high}', ckSuggest: '쿠팡 제안어 등장', ckSuggestNo: '쿠팡 제안어 없음', ckMomentumNo: '신규·급상승 아님',
       honeyScoreLabel: '꿀 아이템 점수', honeyOpen: '분석 카드에서 보기',
 
-      kwTitle: '쿠팡 키워드 확장 — 연관 검색어 찾기',
-      kwDesc: '한국어 키워드를 넣으면 쿠팡 검색창의 추천 키워드와 한 단계 더 확장한 키워드를 실시간으로 가져와요. 중국어 키워드는 淘宝 联想词를 함께 보여드립니다.',
+      kwTitle: '쿠팡 키워드 확장 — 검색창 추천어와 연관 키워드',
+      kwDesc: '키워드를 넣으면 쿠팡 검색창에 입력할 때 뜨는 추천 키워드와, 거기서 한 단계 더 뻗은 쿠팡 연관 키워드를 실시간으로 가져와요. 한국어·중국어 모두 쿠팡에서 찾습니다.',
       kwBtn: '연관 키워드 찾기', kwAnalyze: '이 키워드 분석하기', openCoupang: '쿠팡에서 검색', openNaver: '네이버에서 검색', open1688: '1688에서 검색',
       seedHint: '추천 검색어를 누르면 쿠팡 검색창 제안어를 바로 불러와요. 중국어 대표 검색어는 한국어로 바꿔서 찾아요.',
-      sugKr: '쿠팡 검색창 — 입력할 때 뜨는 추천 키워드', sugRelated: '쿠팡 검색 결과 — 연관 검색어', sugZh: '淘宝 联想词', sugExpanded: '쿠팡 연관 키워드 — 자동완성 확장',
-      sugExpandedNote: '쿠팡 검색 결과 페이지는 서버에서 바로 불러오지 못해, 쿠팡 검색창 자동완성에서 한 단계 더 뽑은 키워드를 함께 보여드려요.',
+      sugKr: '쿠팡 검색창 — 입력할 때 뜨는 추천 키워드', sugRelated: '쿠팡 검색 결과 — 연관 검색어', sugExpanded: '쿠팡 연관 키워드 — 자동완성 확장',
+      sugExpandedNote: '쿠팡 검색 결과 페이지의 「연관검색어」는 쿠팡이 서버 접속을 막아(403) 바로 불러오지 못해요. 대신 쿠팡 검색창 자동완성에 나온 키워드를 다시 쿠팡 검색창에 넣어 한 단계 더 뽑았어요. 전부 쿠팡 검색창이 실제로 제시한 키워드입니다.',
+      sugKoSeedNote: '중국어 키워드는 쿠팡에서 한국어 대응어 「{s}」로도 함께 찾았어요.',
       sugCopy: '전체 복사', sugCopyTitle: '쿠팡 연관 키워드', suggRelatedEmpty: '쿠팡 연관 키워드를 지금 불러오지 못했어요. 검색창 추천 키워드만 표시합니다.',
       suggErr: '쿠팡 연관어를 불러오지 못했어요. 잠시 후 다시 시도하거나 검색어를 직접 바꿔 보세요.', suggErrWeb: '웹 정적 버전에서는 쿠팡 연관어 서버에 연결할 수 없어요. Pickle 미니앱에서 자동으로 불러오거나, 검색어를 직접 입력해 주세요.',
       suggEmpty: '쿠팡에서 연관 검색어를 찾지 못했어요. 더 짧은 핵심 단어로 다시 찾아보세요.', suggLoading: '쿠팡 연관어 찾는 중…', suggSource: '출처: {s} · 쿠팡이 제시하는 키워드라 검색량과는 달라요.',
@@ -5555,7 +5554,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
 
       revTitle: '리뷰에서 불만·개선점 찾기', revDesc: '쿠팡 상품 리뷰를 한 줄에 하나씩 붙여 넣으세요. 별점이 있으면 `1|내용`처럼 앞에 숫자를 붙이면 됩니다. 단어 빈도와 부정 표현을 기기 안에서 분석합니다.',
       revRun: '리뷰 분석', revSample: '예시 채우기', clear: '지우기', revResultTitle: '분석 결과', revEmpty: '리뷰를 붙여 넣고 「리뷰 분석」을 눌러 주세요.', revNote: '리뷰 원문은 저장·전송하지 않습니다. 분석 결과는 이 화면에만 표시돼요.',
-      footer: '키워드 확장은 쿠팡 검색창 자동완성, 중국어 联想词는 淘宝에서 가져옵니다. 「잘 팔리는 상품」의 인기검색어 순위는 네이버 데이터랩 쇼핑인사이트, 상품·리뷰·가격 지표는 네이버 모바일 검색 상위 상품 카드, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 이 값들은 쿠팡 검색량·판매량·전환율이 아닌 참고 지표이며, 점수는 자체 산식 추정치입니다. 쿠팡·1688의 실시간 판매 데이터와 1688 공급가는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.',
+      footer: '키워드 확장은 쿠팡 검색창 자동완성에서 가져오고, 같은 검색창에서 한 단계 더 확장합니다. 「잘 팔리는 상품」의 인기검색어 순위는 네이버 데이터랩 쇼핑인사이트, 상품·리뷰·가격 지표는 네이버 모바일 검색 상위 상품 카드, 환율은 Frankfurter(ECB 기준)에서 가져옵니다. 이 값들은 쿠팡 검색량·판매량·전환율이 아닌 참고 지표이며, 점수는 자체 산식 추정치입니다. 쿠팡·1688의 실시간 판매 데이터와 1688 공급가는 자동 수집하지 않습니다. 계산과 저장은 입력한 값 기준입니다.',
       selectAll: '전체 선택', close: '닫기',
       addCandSaved: '소싱 후보를 저장했어요.', addCandUpdated: '소싱 후보를 수정했어요.', candDeleted: '후보를 삭제했어요.', confirmDelete: '한 번 더 누르면 삭제', dataMissing: '일부 추정', recGood: '추천', recCheck: '검토', recCare: '주의', recLoss: '적자',
       boardEmpty: '아직 저장한 소싱 후보가 없어요. 「＋ 후보 추가」로 첫 상품을 넣어 보세요.', avgMargin: '평균 순익률', recommended: '추천 후보', lossCount: '적자 후보',
@@ -5635,12 +5634,13 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       ckReviewsFmt: '评论中位数 {v}', ckShareFmt: '前10评论 {v}%', ckPriceFmt: '核心价 {low}~{high}', ckSuggest: '出现 Coupang 推荐词', ckSuggestNo: '无 Coupang 推荐词', ckMomentumNo: '非新晋·飙升',
       honeyScoreLabel: '蓝海分', honeyOpen: '在分析卡中查看',
 
-      kwTitle: 'Coupang 关键词扩展 — 查找关联词',
-      kwDesc: '输入韩语关键词后，实时获取 Coupang 搜索框的自动补全推荐词和再扩展一级的关键词。中文关键词同时显示淘宝联想词。',
+      kwTitle: 'Coupang 关键词扩展 — 搜索框推荐词与关联关键词',
+      kwDesc: '输入关键词后，实时获取 Coupang 搜索框的下拉推荐词，以及再扩展一级的 Coupang 关联关键词。韩文、中文都用 Coupang 查询。',
       kwBtn: '查找关联关键词', kwAnalyze: '分析这个词', openCoupang: '在 Coupang 搜索', openNaver: '在 Naver 搜索', open1688: '在 1688 搜',
       seedHint: '点击推荐词即可加载 Coupang 搜索框推荐词。中文代表词会先换成韩语再查。',
-      sugKr: 'Coupang 搜索框 — 输入时推荐的关键词', sugRelated: 'Coupang 搜索结果 — 关联搜索词', sugZh: '淘宝联想词', sugExpanded: 'Coupang 关联关键词 — 自动补全覆盖',
-      sugExpandedNote: '暂时无法直接读取 Coupang 搜索结果页，这里一并展示从 Coupang 搜索框自动补全扩展出的关键词。',
+      sugKr: 'Coupang 搜索框 — 输入时推荐的关键词', sugRelated: 'Coupang 搜索结果 — 关联搜索词', sugExpanded: 'Coupang 关联关键词 — 自动补全扩展',
+      sugExpandedNote: 'Coupang 搜索结果页的「关联搜索词」因 Coupang 限制服务器访问（403）暂时无法直接读取。这里把 Coupang 搜索框自动补全给出的词再放回搜索框多抽一级，全部是 Coupang 搜索框实际返回的关键词。',
+      sugKoSeedNote: '中文关键词同时用 Coupang 的韩语对应词「{s}」查了一遍。',
       sugCopy: '复制全部', sugCopyTitle: 'Coupang 关联关键词', suggRelatedEmpty: '暂时无法加载 Coupang 关联关键词，仅显示搜索框推荐词。',
       suggErr: '暂时没拉到 Coupang 关联词，请稍后再试，或直接修改关键词。', suggErrWeb: '网页静态版没有 Coupang 关联词接口。请在 Pickle 迷你应用里自动获取，或直接手动输入关键词。',
       suggEmpty: 'Coupang 没有返回关联词，换更短的核心词试试。', suggLoading: '正在查找 Coupang 关联词…', suggSource: '来源：{s} · 这是 Coupang 给出的关键词，不是搜索量。',
@@ -5663,7 +5663,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
 
       revTitle: '从评论找痛点与改进点', revDesc: '把 Coupang 商品评论一行一条粘进来。有星级就写成 `1|内容`。词频与负面表达只在本机分析。',
       revRun: '分析评论', revSample: '填入示例', clear: '清空', revResultTitle: '分析结果', revEmpty: '粘贴评论后点击「分析评论」。', revNote: '评论原文不会保存或上传，分析结果只显示在当前画面。',
-      footer: '关键词扩展来自 Coupang 搜索框自动补全，中文联想词来自淘宝；「爆款选品」的人气搜索词排名来自 Naver DataLab 购物趋势，商品·评论·价格指标来自 Naver 移动搜索顶部商品卡，汇率来自 Frankfurter（ECB 参考）。这些数值不是 Coupang 搜索量·销量·转化率，仅供参考，分数为自有公式估算值；不会自动抓取 Coupang·1688 的实时销售数据和 1688 供货价。计算与保存均以输入值为准。',
+      footer: '关键词扩展来自 Coupang 搜索框自动补全，并在同一搜索框里多扩展一级；「爆款选品」的人气搜索词排名来自 Naver DataLab 购物趋势，商品·评论·价格指标来自 Naver 移动搜索顶部商品卡，汇率来自 Frankfurter（ECB 参考）。这些数值不是 Coupang 搜索量·销量·转化率，仅供参考，分数为自有公式估算值；不会自动抓取 Coupang·1688 的实时销售数据和 1688 供货价。计算与保存均以输入值为准。',
       selectAll: '全选', close: '关闭',
       addCandSaved: '已保存选品候选。', addCandUpdated: '已修改选品候选。', candDeleted: '已删除候选。', confirmDelete: '再点一次删除', dataMissing: '部分估算', recGood: '推荐', recCheck: '评估', recCare: '注意', recLoss: '亏损',
       boardEmpty: '还没有保存的选品候选。点「＋ 添加候选」录入第一个商品吧。', avgMargin: '平均利润率', recommended: '推荐候选', lossCount: '亏损候选',
@@ -6510,6 +6510,12 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     showToast(t('prodAddToast'));
   }
 
+  function expandedNoteText(data){
+    var txt = t('sugExpandedNote');
+    var koSeed = data && data.ko_seed ? String(data.ko_seed) : '';
+    if (koSeed) txt += ' ' + tpl('sugKoSeedNote', {s: koSeed});
+    return txt;
+  }
   function fetchSuggestions(){
     var kw = $('srcKw') ? $('srcKw').value.trim() : '';
     if (!kw){
@@ -6528,39 +6534,33 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       var expanded = Array.isArray(data.coupang_expanded) ? data.coupang_expanded : [];
       var relatedList = related.length ? related : expanded;
       var isExpanded = !related.length && expanded.length > 0;
-      var zh = Array.isArray(data.zh) ? data.zh : [];
-      var hasHanzi = /[\u4e00-\u9fff]/.test(kw);
-      var hasHangul = /[\uac00-\ud7a3]/.test(kw);
-      var showCoupang = hasHangul || !hasHanzi;
       renderChips('srcSugKr', auto);
       renderChips('srcSugRelated', relatedList);
-      renderChips('srcSugZh', zh);
       if ($('srcSugKrTitle')) $('srcSugKrTitle').textContent = t('sugKr');
       if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').textContent = t(isExpanded ? 'sugExpanded' : 'sugRelated');
-      if ($('srcSugZhTitle')) $('srcSugZhTitle').textContent = t('sugZh');
-      if (!auto.length && !relatedList.length && !zh.length){
+      if (!auto.length && !relatedList.length){
         if ($('srcSuggestWrap')) $('srcSuggestWrap').classList.add('hidden');
         showSugError(t('suggEmpty')); return;
       }
       if ($('srcSuggestWrap')) $('srcSuggestWrap').classList.remove('hidden');
-      var labels = S.lang === 'zh' ? {coupang_auto:'Coupang 搜索框', coupang_related:'Coupang 搜索结果', coupang_expanded:'Coupang 自动补全覆盖', taobao:'淘宝'} : {coupang_auto:'쿠팡 검색창', coupang_related:'쿠팡 검색 결과', coupang_expanded:'쿠팡 자동완성 확장', taobao:'淘宝'};
+      var labels = S.lang === 'zh' ? {coupang_auto:'Coupang 搜索框', coupang_related:'Coupang 搜索结果', coupang_expanded:'Coupang 自动补全扩展'} : {coupang_auto:'쿠팡 검색창', coupang_related:'쿠팡 검색 결과', coupang_expanded:'쿠팡 자동완성 확장'};
       var src = (data.sources || []).map(function(x){ return labels[x] || x; }).join(' · ');
       if ($('srcSugNote')) $('srcSugNote').textContent = src ? tpl('suggSource', {s: src}) : '';
-      var showAuto = showCoupang && auto.length > 0;
-      var showRelatedTitle = showCoupang && (auto.length > 0 || relatedList.length > 0);
-      var showRelated = showCoupang && relatedList.length > 0;
-      var showRelatedEmpty = showCoupang && !relatedList.length && auto.length > 0;
-      var showExpandedNote = showCoupang && isExpanded;
+      var showAuto = auto.length > 0;
+      var showRelatedTitle = auto.length > 0 || relatedList.length > 0;
+      var showRelated = relatedList.length > 0;
+      var showRelatedEmpty = !relatedList.length && auto.length > 0;
+      var showExpandedNote = isExpanded;
       if ($('srcSugKrTitle')) $('srcSugKrTitle').classList.toggle('hidden', !showAuto);
       if ($('srcSugKr')) $('srcSugKr').classList.toggle('hidden', !showAuto);
       if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').classList.toggle('hidden', !showRelatedTitle);
       if ($('srcSugRelated')) $('srcSugRelated').classList.toggle('hidden', !showRelated);
-      if ($('srcSugExpandedNote')) $('srcSugExpandedNote').classList.toggle('hidden', !showExpandedNote);
+      if ($('srcSugExpandedNote')){
+        $('srcSugExpandedNote').classList.toggle('hidden', !showExpandedNote);
+        if (showExpandedNote) $('srcSugExpandedNote').textContent = expandedNoteText(data);
+      }
       if ($('srcSugRelatedEmpty')) $('srcSugRelatedEmpty').classList.toggle('hidden', !showRelatedEmpty);
-      if ($('srcSugZhTitle')) $('srcSugZhTitle').classList.toggle('hidden', !zh.length);
-      if ($('srcSugZh')) $('srcSugZh').classList.toggle('hidden', !zh.length);
-      var anyCoupang = showCoupang && (auto.length > 0 || relatedList.length > 0);
-      if ($('srcSugCopy')) $('srcSugCopy').classList.toggle('hidden', !anyCoupang);
+      if ($('srcSugCopy')) $('srcSugCopy').classList.toggle('hidden', !(auto.length > 0 || relatedList.length > 0));
     };
     try {
       fetch(url).then(function(r){ return r.json(); }).then(done).catch(function(){ done(null); });
@@ -6570,7 +6570,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (!suggested) return;
     var related = Array.isArray(suggested.coupang_related) ? suggested.coupang_related : [];
     var expanded = Array.isArray(suggested.coupang_expanded) ? suggested.coupang_expanded : [];
-    if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').textContent = t((!related.length && expanded.length) ? 'sugExpanded' : 'sugRelated');
+    var isExpanded = !related.length && expanded.length > 0;
+    if ($('srcSugRelatedTitle')) $('srcSugRelatedTitle').textContent = t(isExpanded ? 'sugExpanded' : 'sugRelated');
+    if (isExpanded && $('srcSugExpandedNote')) $('srcSugExpandedNote').textContent = expandedNoteText(suggested);
   }
   function copySuggested(){
     if (!suggested) return;

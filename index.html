@@ -1414,9 +1414,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       guideTermsTitle:"指标怎么读（计算·例子）",
       guideTerms:[
         "ROAS = 广告销售额 ÷ 广告费。300% 表示花 ₩1,000 带来 ₩3,000 广告销售额。",
-        "广告订单 = 顾客点击广告后 14 天内产生的订单（直接 + 间接），不是整店订单。",
+        "广告订单 = 顾客点击广告后归因期间内产生的订单（直接 + 间接），不是整店订单。",
         "保本 ROAS = 100 ÷ 毛利率(%)。例如毛利率 25% → 保本 ROAS 400%。低于它就亏广告费。",
-        "烧钱词 = 14 天广告订单 0，且点击或广告费超过门槛；没到门槛的词只放进「先观察」。",
+        "烧钱词 = 归因期间内广告订单 0，且点击或广告费超过门槛；没到门槛的词只放进「先观察」。",
         "预计净利 = 广告销售额 × 毛利率 − 广告费（按当前 VAT 开关口径）；不含自然订单。",
         "报告里的转化销售额可能是优惠券·折扣·取消前口径，实际结算请以 Wing 为准。"
       ],
@@ -1439,7 +1439,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       wasteRule:function(c,v){ return "判定门槛：点击 ≥ " + int(c) + " 次或广告费 ≥ " + won(v) + "，避免把刚开的新词误判。"; },
       ruleSummary:"修改判定门槛（默认：点击 10 次 · 广告费 ₩10,000）",
       ruleClicksL:"最少点击次数", ruleCostL:"最少广告费 (₩)",
-      ruleHelp:"超过任意一个门槛且 14 天内广告订单为 0 的关键词，会被归为「烧钱词」；没到门槛的放进「先观察」。新活动可先把门槛调高。",
+      ruleHelp:"超过任意一个门槛且归因期间内广告订单为 0 的关键词，会被归为「烧钱词」；没到门槛的放进「先观察」。新活动可先把门槛调高。",
       smallSample:"样本较少",
       smallSkip:function(n){ return "有 " + n + " 个关键词数据还少（点击、广告费少且只有 1 单），没有放进自动加减建议。"; },
       watchTitle:"数据还少，先观察的关键词",
@@ -1561,9 +1561,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       guideTermsTitle:"지표 읽는 법 (계산·예시)",
       guideTerms:[
         "ROAS = 광고 매출 ÷ 광고비. 300%는 광고비 ₩1,000으로 광고 매출 ₩3,000을 만든 뜻이에요.",
-        "광고 주문 = 고객이 광고를 클릭한 뒤 14일 안에 생긴 주문(직접 + 간접). 쿠팡 전체 주문이 아니에요.",
+        "광고 주문 = 고객이 광고를 클릭한 뒤 보고서의 전환 기간 안에 생긴 주문(직접 + 간접). 쿠팡 전체 주문이 아니에요.",
         "손익분기 ROAS = 100 ÷ 마진율(%). 마진율 25%면 손익분기 ROAS 400%. 이보다 낮으면 광고비에서 손해예요.",
-        "소진 키워드 = 14일 광고 주문 0건이면서 클릭 또는 광고비가 판정 기준을 넘은 키워드. 기준 전이면 「지켜볼 키워드」로 남겨요.",
+        "소진 키워드 = 전환 기간 안에 광고 주문 0건이면서 클릭 또는 광고비가 판정 기준을 넘은 키워드. 기준 전이면 「지켜볼 키워드」로 남겨요.",
         "예상 순익 = 광고 매출 × 마진율 − 광고비(현재 VAT 설정 기준). 자연 주문은 빼고 광고 손익만 본 값이에요.",
         "보고서의 전환 매출은 쿠폰·할인·취소 반영 전 값일 수 있어요. 실제 정산은 Wing에서 확인하세요."
       ],
@@ -1586,7 +1586,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       wasteRule:function(c,v){ return "판정 기준: 클릭 ≥ " + int(c) + "회 또는 광고비 ≥ " + won(v) + " — 새로 시작한 키워드를 함부로 제외하지 않도록."; },
       ruleSummary:"판정 기준 바꾸기 (기본: 클릭 10회 · 광고비 ₩10,000)",
       ruleClicksL:"최소 클릭 수", ruleCostL:"최소 광고비 (₩)",
-      ruleHelp:"둘 중 하나라도 넘고 14일 안에 광고 주문이 0건이면 「소진 키워드」로 분류해요. 기준 전이면 「지켜볼 키워드」로 남겨요. 새 캠페인은 기준을 높게 잡아 보세요.",
+      ruleHelp:"둘 중 하나라도 넘고 전환 기간 안에 광고 주문이 0건이면 「소진 키워드」로 분류해요. 기준 전이면 「지켜볼 키워드」로 남겨요. 새 캠페인은 기준을 높게 잡아 보세요.",
       smallSample:"표본 적음",
       smallSkip:function(n){ return "클릭·광고비가 적고 주문이 1건뿐인 키워드 " + n + "개는 표본이 적어 자동 추천에서 뺐어요."; },
       watchTitle:"아직 데이터가 적어 지켜볼 키워드",
@@ -2149,7 +2149,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var warns = [];
     if (meta0.attrDays === 1) warns.push(l.warnOneDay);
     if (meta0.hasKeywordCol === false || kwN === 0) warns.push(l.warnNoKeyword);
-    if (!meta0.days) warns.push(l.warnNoDate);
+    if (meta0.days === 0 || (!meta0.dateMin && !meta0.dateMax)) warns.push(l.warnNoDate);
     if (meta0.days && meta0.days < 7 && meta0.attrDays !== 1) warns.push(l.warnShort(meta0.days));
     var qualityHTML = warns.length
       ? '<div class="warnbox quality"><b>' + esc(l.qualityTitle) + '</b>' + warns.map(function(w){ return '<div class="qitem">· ' + esc(w) + '</div>'; }).join('') + '</div>'
@@ -2249,7 +2249,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       wasteHTML = '<section class="card"><h2>' + esc(l.wasteTitle) + '</h2>' +
         '<p class="desc">' + esc(dayText(l.wasteDesc(A.waste.length, won(wasteCost)))) + '</p>' +
         (function(){ var rn = A.waste.filter(function(k){ return k._rep; }).length; return rn ? '<p class="hint">' + esc(l.repNote(rn)) + '</p>' : ''; })() +
-        '<p class="hint">' + esc(l.wasteRule(state.waiveClicks, state.waiveCost)) + '</p>' +
+        '<p class="hint">' + esc(dayText(l.wasteRule(state.waiveClicks, state.waiveCost))) + '</p>' +
         '<div class="tblwrap"><table class="t"><thead><tr>' +
         '<th>' + esc(l.thKeyword) + '</th><th>' + esc(l.thCampaign) + '</th><th class="num">' + esc(l.thCost) + '</th><th class="num">' + esc(l.thClicks) + '</th><th class="num">' + esc(l.thCtr) + '</th>' +
         '</tr></thead><tbody>' +
@@ -2261,7 +2261,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         '<div class="btnrow"><button class="btn" id="copyNegBtn" type="button">' + esc(l.copyNeg) + '</button>' +
         '<button class="btn dlbtn" id="dlCsv" type="button">' + esc(l.dlCsv) + '</button></div></section>';
     } else {
-      wasteHTML = '<section class="card"><h2>' + esc(l.wasteTitle) + '</h2><p class="hint">' + esc(l.wasteRule(state.waiveClicks, state.waiveCost)) + '</p><p class="desc">' + esc(dayText(l.wasteEmpty)) + '</p></section>';
+      wasteHTML = '<section class="card"><h2>' + esc(l.wasteTitle) + '</h2><p class="hint">' + esc(dayText(l.wasteRule(state.waiveClicks, state.waiveCost))) + '</p><p class="desc">' + esc(dayText(l.wasteEmpty)) + '</p></section>';
     }
 
     var watchHTML = '';

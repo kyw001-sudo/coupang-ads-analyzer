@@ -3695,8 +3695,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qStorageFreeL: '무료 보관 기간', qStorageFreeAuto: '자동 (일반 30일 · 의류/신발 45일 · 세이버 60일)', qStorageFree0: '무료 없음 (정상가)', qStorageFree30: '30일', qStorageFree45: '45일 (의류·신발)', qStorageFree60: '60일 (세이버)',
       qStorageCalcNone: '포장 크기와 보관 일수를 넣으면 보관비를 자동 계산해요.',
       qStorageCalcZero: '무료 보관 {free}일 이내 → 보관비 ₩0',
-      qStorageCalcVal: '{vol}CBM · 무료 {free}일 후 {days}일분 → 하루 약 ₩{d}/개 × {days}일 = ₩{fee} (VAT 별도 · VAT 포함 ₩{vat})',
-      qStorageCalcManual: '부피 자동계산 대신 직접 입력한 보관비 ₩{fee} (VAT 별도)를 반영해요.',
+      qStorageCalcVal: '{vol}CBM · 무료 {free}일 후 {days}일분 → 하루 약 {d}/개 × {days}일 = {fee} (VAT 별도 · VAT 포함 {vat})',
+      qStorageCalcManual: '부피 자동계산 대신 직접 입력한 보관비 {fee} (VAT 별도)를 반영해요.',
       qRocketManualTitle: '보관·반품·기타 비용 직접 입력 (Wing 확인값, VAT 별도)',
       qPackCostL: '포장·국내 입고 준비비 (₩ / 개, VAT 포함)', qPackCostHint: '택배비·바코드·포장재 등 국내에서 쿠팡으로 보내기까지 개당 비용',
       qNonResellL: '반품 중 재판매 불가 비율', qNonResellHint: '반품된 상품 중 다시 팔 수 없는 비율. 이 비율만큼 매입가·운송비를 손실로 반영해요.',
@@ -3853,8 +3853,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qStorageFreeL: '免费仓储期', qStorageFreeAuto: '自动（一般 30 天 · 服装/鞋 45 天 · Saver 60 天）', qStorageFree0: '无免费（正常价）', qStorageFree30: '30 天', qStorageFree45: '45 天（服装·鞋）', qStorageFree60: '60 天（Saver）',
       qStorageCalcNone: '输入包装尺寸和存放天数后自动计算仓储费。',
       qStorageCalcZero: '在免费仓储 {free} 天内 → 仓储费 ₩0',
-      qStorageCalcVal: '{vol}CBM · 免费 {free} 天后 {days} 天 → 每天约 ₩{d}/件 × {days} 天 = ₩{fee}（不含 VAT · 含 VAT ₩{vat}）',
-      qStorageCalcManual: '已用下方手动填写的仓储费 ₩{fee}（不含 VAT）。',
+      qStorageCalcVal: '{vol}CBM · 免费 {free} 天后 {days} 天 → 每天约 {d}/件 × {days} 天 = {fee}（不含 VAT · 含 VAT {vat}）',
+      qStorageCalcManual: '已用下方手动填写的仓储费 {fee}（不含 VAT）。',
       qRocketManualTitle: '手动填写仓储·退货·其他费用（Wing 确认金额，不含 VAT）',
       qPackCostL: '包装·韩国入库准备费（₩ / 件，含 VAT）', qPackCostHint: '快递费、条码、包材等到送入 Coupang 仓库为止的每件费用',
       qNonResellL: '退货中不可再售比例', qNonResellHint: '退货中无法再次销售的比例。按此比例把采购价·头程算作损失。',
@@ -4337,7 +4337,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (pw) pw.hidden = (key === 'manual');
     if (q.fulfill === 'seller'){ if (out) out.innerHTML = ''; return; }
     if (key === 'manual'){
-      if (out) out.innerHTML = (q.rocketPromo === 'regular') ? (l.qRocketRegularSizes || '') : '';
+      if (out) out.innerHTML = (q.rocketPromo === 'regular') ? (l.qRocketRegularSizes || '') : (l.qRocketLookupNote || '');
       return;
     }
     var res = resolveRocketFee(q, num(q.price));
@@ -4653,7 +4653,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (!est) return '';
     var sTxt = Math.round(est.sum * 10) / 10, wTxt = est.kg > 0 ? est.kg : '—';
     if (est.idx < 0) return fmtTpl(l.qRocketSizeOver, { s: sTxt, w: wTxt });
-    return fmtTpl(l.qRocketSizeAuto, { s: sTxt, w: wTxt, size: l[ROCKET_SIZE_KEYS[est.idx]] || '' });
+    return fmtTpl(l.qRocketSizeAuto, { s: sTxt, w: wTxt, size: String(l[ROCKET_SIZE_KEYS[est.idx]] || '').split(' · ')[0] });
   }
   function sampleText(rows){
     if (!rows || !rows.length) return '';

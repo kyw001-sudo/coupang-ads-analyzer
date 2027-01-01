@@ -333,6 +333,7 @@
 #suiteMargin .q-lookup-row .q-note{grid-column:1/-1;margin:0}
 #suiteMargin .q-field{display:block;min-width:0}
 #suiteMargin .q-field.full{grid-column:1/-1}
+#suiteMargin .q-field[hidden]{display:none}
 #suiteMargin .q-field>span{display:block;font-size:15px;font-weight:750;color:#16263c;margin-bottom:6px;line-height:1.4}
 #suiteMargin .q-field small{display:block;font-weight:550;color:#3b4c64;margin-top:5px;font-size:13.5px;line-height:1.5}
 #suiteMargin .q-rate-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
@@ -1720,7 +1721,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       priceNoBase:"报告里没有售价信息（无正常售价列且销量为 0），无法校准。",
       priceNote:function(split){ return "校准后销售额 = " + (split ? "直接转化销售额 × 校准率 + 间接转化销售额" : "转化销售额 × 校准率") + "。这是估计值，不代表 Coupang 原值有错；间接转化较多时只用平均售价校准会有误差。Coupang 承担的折扣不一定是卖家销售额减少。"; },
       bcgTitle:"🧭 商品四象限 (BCG)",
-      bcgDesc:function(avg,aim){ return "横轴 = 广告销售额规模（商品平均 " + avg + " 以上为高）· 纵轴 = 广告效率（目标 ROAS " + aim + " 以上为高）。把 BCG 框架套用在广告绩效上的参考分类。"; },
+      bcgDesc:function(avg){ return "横轴 = 广告销售额规模（商品平均 " + avg + " 以上为高）· 纵轴 = 广告效率（各商品目标 ROAS 以上为高；目标 ROAS = 设定目标与保本 ROAS 中较大者）。把 BCG 框架套用在广告绩效上的参考分类。"; },
       bcgStar:"★ 明星", bcgStarD:"销售额大·效率好 — 守住并扩大",
       bcgCow:"＄ 现金牛", bcgCowD:"销售额大·效率低 — 调价·优化详情",
       bcgQ:"? 问题", bcgQD:"销售额小·效率好 — 值得培养",
@@ -1941,7 +1942,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       priceNoBase:"보고서에 판매가 정보가 없어(정상 판매가 열 없음·판매수량 0) 보정할 수 없어요.",
       priceNote:function(split){ return "보정 전환매출 = " + (split ? "직접 전환매출 × 보정률 + 간접 전환매출" : "전체 전환매출 × 보정률") + ". 추정값이고 쿠팡 원본 ROAS가 틀렸다는 뜻은 아니에요. 간접 전환이 많으면 평균 판매가만으로 보정하기 어려워요. 쿠팡 부담 할인은 판매자 매출 감소와 다를 수 있어요."; },
       bcgTitle:"🧭 상품 4분면 (BCG)",
-      bcgDesc:function(avg,aim){ return "가로축 = 광고 매출 규모(상품 평균 " + avg + " 이상이면 큼) · 세로축 = 광고 효율(목표 ROAS " + aim + " 이상이면 좋음). BCG 틀을 광고 성과에 맞춰 쓴 참고 분류예요."; },
+      bcgDesc:function(avg){ return "가로축 = 광고 매출 규모(상품 평균 " + avg + " 이상이면 큼) · 세로축 = 광고 효율(상품별 목표 ROAS 이상이면 좋음; 목표 ROAS = 설정 목표와 손익분기 중 큰 값). BCG 틀을 광고 성과에 맞춰 쓴 참고 분류예요."; },
       bcgStar:"★ 스타", bcgStarD:"매출 크고 효율 좋음 — 지키고 키우기",
       bcgCow:"＄ 캐시카우", bcgCowD:"매출 크지만 효율 낮음 — 입찰가·상세페이지 개선",
       bcgQ:"? 물음표", bcgQD:"매출 작지만 효율 좋음 — 키울 후보",
@@ -2476,8 +2477,14 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     return items;
   }
 
-  // BCG 4분면: 가로 = 광고 매출 규모(상품 평균 이상), 세로 = 광고 효율(목표 ROAS 이상)
-  function bcgClassify(prods, aim){
+  // 상품별 목표 ROAS: 설정 목표와 그 상품 마진율의 손익분기 중 큰 값
+  function productAimRoas(p){
+    var pm = marginForProduct(p);
+    var beP = pm > 0 ? beForMargin(pm) : 0;
+    return Math.max(state.target || 0, beP);
+  }
+  // BCG 4분면: 가로 = 광고 매출 규모(상품 평균 이상), 세로 = 광고 효율(상품별 목표 ROAS 이상)
+  function bcgClassify(prods, aimFallback){
     var list = (prods || []).filter(function(p){ return p && p.cost > 0; });
     var out = {stars:[], cows:[], questions:[], dogs:[]};
     if (!list.length) return out;
@@ -2486,7 +2493,8 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var avg = total / list.length;
     list.forEach(function(p){
       var big = avg > 0 && (p.sales14 || 0) >= avg;
-      var good = aim > 0 && effRoasOf(p) >= aim;
+      var aimP = productAimRoas(p) || aimFallback || 0;
+      var good = aimP > 0 && effRoasOf(p) >= aimP;
       var key = big ? (good ? 'stars' : 'cows') : (good ? 'questions' : 'dogs');
       out[key].push(p);
     });
@@ -2876,7 +2884,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
           }).join('') + (arr.length > 5 ? '<div class="qempty">' + esc(l.more(arr.length - 5)) + '</div>' : '') : '<div class="qempty">—</div>') + '</div>';
       };
       bcgHTML = '<section class="card"><h2>' + esc(l.bcgTitle) + '</h2>' +
-        '<p class="desc">' + esc(l.bcgDesc(won(b.avg || 0), pct(aim))) + '</p>' +
+        '<p class="desc">' + esc(l.bcgDesc(won(b.avg || 0))) + '</p>' +
         '<div class="bcg">' +
         cell('stars', 'star', l.bcgStar, l.bcgStarD) +
         cell('cows', 'cow', l.bcgCow, l.bcgCowD) +
@@ -3677,6 +3685,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qRocketPromoHint: '정상가는 카테고리·판매가와 관계없이 사이즈별 금액이에요(극소형 3,850원 … 특대형 11,900원, VAT 별도). 2027-02-01부터 적용될 수 있으니 미리 확인하세요.',
       qRocketPromoPromo: '프로모션가 (~2027-01-31)', qRocketPromoRegular: '정상가 (2027-02-01~)',
       qRocketFeeCalcRegular: '정상가 기준 {f} (VAT 별도) → VAT 포함 {v} · 2027-02-01부터 적용 예정',
+      qRocketRegularSizes: '정상가 사이즈별(VAT 별도): 극소형 3,850 · 소형 4,150 · 중형 5,000 · 대형1 6,400 · 대형2 7,900 · 특대형 11,900원. 직접 입력 금액에는 자동 적용되지 않아요. 요금표를 고르면 정상가로 바뀌어요.',
       qRocketSizeAuto: '포장 3변 합 {s}cm · {w}kg → {size}. Wing 실측으로 확정돼요.',
       qRocketSizeOver: '포장 3변 합 {s}cm · {w}kg → 기준 초과(250cm·30kg). 초특대형·별도 관리형 상품은 Wing에서 확인해 직접 입력하세요.',
       qStorageAutoTitle: '보관비 일할 자동 계산 (부피 × 보관 일수)',
@@ -3834,6 +3843,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       qRocketPromoHint: '正常价与类目、售价无关，按尺寸固定（迷你 3,850 韩元 … 特大 11,900 韩元，不含 VAT）。2027-02-01 起可能适用，建议提前确认。',
       qRocketPromoPromo: '促销价（~2027-01-31）', qRocketPromoRegular: '正常价（2027-02-01 起）',
       qRocketFeeCalcRegular: '正常价基准 {f}（不含 VAT）→ 含 VAT {v} · 预计 2027-02-01 起适用',
+      qRocketRegularSizes: '正常价按尺寸（不含 VAT）：迷你 3,850 · 小 4,150 · 中 5,000 · 大1 6,400 · 大2 7,900 · 特大 11,900 韩元。手动填写的金额不会自动变，选费率表才会切换。',
       qRocketSizeAuto: '包装三边之和 {s}cm · {w}kg → {size}。最终以 Wing 实测为准。',
       qRocketSizeOver: '包装三边之和 {s}cm · {w}kg → 超过标准（250cm·30kg）。超特大型、另行管理型商品请在 Wing 确认后手动填写。',
       qStorageAutoTitle: '仓储费按天自动计算（体积 × 存放天数）',
@@ -3933,9 +3943,11 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   }
   var QUICK_DEFAULT = {
     price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', rateManualDate: '',
-    fulfill: 'rocket', rocketFee: 3800, rocketFeeTable: 'manual', rocketSize: 0, shipFee: 3500, shipCharge: 0, monthlyQty: 100,
+    fulfill: 'rocket', rocketFee: 3800, rocketFeeTable: 'manual', rocketSize: 0, rocketPromo: 'promo', shipFee: 3500, shipCharge: 0, monthlyQty: 100, packCost: 0,
     rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0,
-    roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15
+    pkgW: 0, pkgD: 0, pkgH: 0, pkgKg: 0, storageDays: 0, storageFree: 'auto',
+    roas: 300, returnRate: 5, returnLoss: 1000, nonResell: 0, returnRefund: 'yes',
+    targetMargin: 15, monthlyFixed: 0, orderQty: 100
   };
   var CATEGORY_FEES = [
     { id: '가전디지털|기본 수수료|-', rate: 7.8, ko: '가전디지털 · 기본 수수료', zh: '数码家电(가전디지털) · 基本费率' },
@@ -4066,11 +4078,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     { id: 'custom', rate: 0, ko: '직접 입력 (아래 수수료율 수정)', zh: '自定义（直接改下面的费率）' }
   ];
   var QUICK_PRESETS = [
-    { price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 300, returnRate: 5, returnLoss: 4000, targetMargin: 15 },
-    { price: 11900, costRmb: 9, freightRmb: 3, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 350, returnRate: 3, returnLoss: 4000, targetMargin: 10 },
-    { price: 32500, costRmb: 42, freightRmb: 9, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 4200, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 280, returnRate: 6, returnLoss: 4500, targetMargin: 15 }
+    { price: 28900, costRmb: 28, freightRmb: 5, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 300, returnRate: 5, returnLoss: 1000, targetMargin: 15 },
+    { price: 11900, costRmb: 9, freightRmb: 3, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 3800, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 350, returnRate: 3, returnLoss: 1000, targetMargin: 10 },
+    { price: 32500, costRmb: 42, freightRmb: 9, rate: 195, feeRate: 10.8, categoryId: '주방용품|기본 수수료|-', fulfill: 'rocket', rocketFee: 4200, shipFee: 3500, shipCharge: 0, monthlyQty: 100, rocketStorage: 0, rocketPickup: 0, rocketRestock: 0, rocketOutbound: 0, rocketOther: 0, saverFee: 0, roas: 280, returnRate: 6, returnLoss: 1500, targetMargin: 15 }
   ];
-
   var DEFAULT_STATE = {
     version: 2,
     lang: defaultLang(),
@@ -4224,6 +4235,15 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   var ROCKET_FEE_TABLES = {"beauty":{"name":"뷰티 > 스킨케어","maxima":[5000,7000,8000,9000,10000,11000,12000,13000,14000,15000,20000,30000,40000,50000,60000,80000,100000,1000000000000],"rows":[[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2255,2510,3115,3550,4855,5685],[2405,2720,3330,3900,5210,6170],[2555,2930,3545,4250,5565,6655],[2705,3140,3760,4600,5920,7140],[2855,3350,3975,4950,6275,7625],[3000,3575,4200,5300,6600,8100],[3100,3625,4200,5300,6600,8100],[3250,3850,4450,5425,6600,8100],[3850,4150,4550,5475,6600,8100],[3850,4150,4550,5475,6600,8100],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475]]},"household":{"name":"하우스홀드 > 세제","maxima":[5000,7000,8000,9000,10000,11000,12000,13000,14000,15000,20000,30000,40000,50000,60000,80000,100000,1000000000000],"rows":[[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2105,2300,2900,3200,4500,5200],[2255,2510,3115,3550,4855,5685],[2405,2720,3330,3900,5210,6170],[2555,2930,3545,4250,5565,6655],[2705,3140,3760,4600,5920,7140],[2855,3350,3975,4950,6275,7625],[3000,3575,4200,5300,6600,8100],[3100,3625,4200,5300,6600,8100],[3250,3850,4450,5425,6600,8100],[3850,4150,4550,5475,6600,8100],[3850,4150,4550,5475,6600,8100],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475],[3850,4150,4550,6200,6975,8475]]},"women":{"name":"의류 > 여성의류","maxima":[5000,10000,15000,20000,30000,40000,50000,60000,80000,100000,1000000000000],"rows":[[2500,3200,3950,4500,6450,7950],[2500,3200,3950,4650,6600,8100],[3000,3225,3950,4650,6600,8100],[3125,3275,3950,4650,6600,8100],[3350,3550,3950,4650,6600,8100],[3650,3850,4025,5300,6600,8100],[3650,3850,4100,5300,6600,8100],[3700,3900,4125,5675,6975,8475],[3700,3900,4125,5675,6975,8475],[3850,4125,4325,5675,6975,8475],[3850,4150,4375,5800,6975,8475]]}};
   var ROCKET_TABLE_ORDER = ['beauty','household','women'];
   var ROCKET_SIZE_KEYS = ['qRocketSize0','qRocketSize1','qRocketSize2','qRocketSize3','qRocketSize4','qRocketSize5'];
+  var REGULAR_ROCKET_FEE = [3850, 4150, 5000, 6400, 7900, 11900];
+  var ROCKET_SIZE_CM = [80, 100, 120, 140, 160, 250];
+  var ROCKET_SIZE_KG = [2, 5, 10, 15, 20, 30];
+  var STORAGE_BRACKETS = [[30,1000],[60,2000],[120,2500],[180,3500],[3650,5000]];
+  function fmtTpl(s, map){
+    var out = String(s == null ? '' : s);
+    for (var k in map){ out = out.split('{' + k + '}').join(map[k] == null ? '' : String(map[k])); }
+    return out;
+  }
   function lookupRocketFee(key, price, sizeIdx){
     var t = ROCKET_FEE_TABLES[key];
     if (!t || !(price > 0)) return null;
@@ -4232,6 +4252,62 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     while (row < t.maxima.length - 1 && price >= t.maxima[row]) row++;
     var v = t.rows[row] ? t.rows[row][idx] : null;
     return (v === 0 || v) ? v : null;
+  }
+  function rocketSizeFromPkg(q){
+    var w = num(q.pkgW), d = num(q.pkgD), h = num(q.pkgH), kg = num(q.pkgKg);
+    if (!(w > 0 && d > 0 && h > 0)) return null;
+    var sum = w + d + h;
+    for (var i = 0; i < 6; i++){
+      if (sum <= ROCKET_SIZE_CM[i] && (!(kg > 0) || kg <= ROCKET_SIZE_KG[i])) return { idx: i, sum: sum, kg: kg };
+    }
+    return { idx: -1, sum: sum, kg: kg };
+  }
+  function resolveRocketFee(q, price){
+    var key = ROCKET_FEE_TABLES[q.rocketFeeTable] ? q.rocketFeeTable : 'manual';
+    var idx = Math.max(0, Math.min(5, parseInt(q.rocketSize, 10) || 0));
+    if (key === 'manual') return { fee: num(q.rocketFee), source: 'manual' };
+    if ((q.rocketPromo || 'promo') === 'regular') return { fee: REGULAR_ROCKET_FEE[idx], source: 'regular' };
+    var v = lookupRocketFee(key, price, idx);
+    return { fee: v === null ? num(q.rocketFee) : v, source: 'promo' };
+  }
+  function isApparelCategory(catId){
+    var id = String(catId || '');
+    if (id.indexOf('패션|') === 0 && id.indexOf('쥬얼리') < 0) return true;
+    if (id.indexOf('스포츠의류') >= 0 || id.indexOf('스포츠신발') >= 0 || id.indexOf('악세서리') >= 0) return true;
+    if (id.indexOf('패션|') !== 0 && (id.indexOf('의류') >= 0 || id.indexOf('신발') >= 0)) return true;
+    return false;
+  }
+  function storageRateForDay(day){
+    for (var i = 0; i < STORAGE_BRACKETS.length; i++){ if (day <= STORAGE_BRACKETS[i][0]) return STORAGE_BRACKETS[i][1]; }
+    return 5000;
+  }
+  function storageFreeDays(q){
+    var m = String(q.storageFree || 'auto');
+    if (m !== 'auto') return Math.max(0, parseInt(m, 10) || 0);
+    if (num(q.saverFee) > 0) return 60;
+    if (isApparelCategory(q.categoryId)) return 45;
+    return 30;
+  }
+  function calcStorage(q){
+    var days = Math.max(0, Math.floor(num(q.storageDays)));
+    var w = num(q.pkgW), d = num(q.pkgD), h = num(q.pkgH);
+    var volume = (w > 0 && d > 0 && h > 0) ? w * d * h / 1000000 : 0;
+    var free = storageFreeDays(q);
+    if (days > 0 && volume > 0){
+      var end = Math.min(days, 3650), start = free + 1;
+      var total = 0, charged = 0, lastRate = 0, prev = 0;
+      for (var i = 0; i < STORAGE_BRACKETS.length; i++){
+        var segStart = Math.max(start, prev + 1), segEnd = Math.min(end, STORAGE_BRACKETS[i][0]);
+        if (segEnd >= segStart){
+          var n = segEnd - segStart + 1, rate = STORAGE_BRACKETS[i][1];
+          total += n * Math.round(volume * rate);
+          charged += n; lastRate = rate;
+        }
+        prev = STORAGE_BRACKETS[i][0];
+      }
+      return { auto: true, days: end, volume: volume, freeDays: free, fee: total, chargedDays: charged, lastRate: lastRate, dailyNow: Math.round(volume * lastRate) };
+    }
+    return { auto: false, days: days, volume: volume, freeDays: free, fee: num(q.rocketStorage), chargedDays: 0, lastRate: 0, dailyNow: 0 };
   }
   function rocketTableText(key){
     var l = L(), k = ROCKET_FEE_TABLES[key] ? key : 'manual';
@@ -4253,17 +4329,23 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   }
   function applyRocketFeeTable(){
     var q = state.quick, l = L(), out = $('qRocketFeeCalc');
-    var ts = $('qRocketFeeTable'), ss = $('qRocketSize');
+    var ts = $('qRocketFeeTable'), ss = $('qRocketSize'), psel = $('qRocketPromo'), pw = $('qRocketPromoWrap');
     var key = ROCKET_FEE_TABLES[q.rocketFeeTable] ? q.rocketFeeTable : 'manual';
     if (ts) ts.value = key;
     if (ss) ss.value = String(Math.max(0, Math.min(5, parseInt(q.rocketSize, 10) || 0)));
+    if (psel) psel.value = (q.rocketPromo === 'regular') ? 'regular' : 'promo';
+    if (pw) pw.hidden = (key === 'manual');
     if (q.fulfill === 'seller'){ if (out) out.innerHTML = ''; return; }
-    var fee = key !== 'manual' ? lookupRocketFee(key, num(q.price), q.rocketSize) : null;
-    if (fee !== null){
-      var changed = Number(q.rocketFee) !== Number(fee);
-      q.rocketFee = fee;
-      var inp = $('qFulfillFee'); if (inp) inp.value = fee;
-      if (out) out.innerHTML = String(l.qRocketFeeCalc || '').replace('{f}', fmtWon(fee)).replace('{v}', fmtWon(fee * 1.1));
+    if (key === 'manual'){
+      if (out) out.innerHTML = (q.rocketPromo === 'regular') ? (l.qRocketRegularSizes || '') : '';
+      return;
+    }
+    var res = resolveRocketFee(q, num(q.price));
+    if (res.fee !== null && isFinite(res.fee)){
+      var changed = Number(q.rocketFee) !== Number(res.fee);
+      q.rocketFee = res.fee;
+      var inp = $('qFulfillFee'); if (inp && Number(inp.value) !== Number(res.fee)) inp.value = res.fee;
+      if (out) out.innerHTML = fmtTpl((res.source === 'regular' ? l.qRocketFeeCalcRegular : l.qRocketFeeCalc) || '', { f: fmtWon(res.fee), v: fmtWon(res.fee * 1.1) });
       if (changed) save();
     } else if (out){
       out.innerHTML = l.qRocketLookupNote || '';
@@ -4279,68 +4361,113 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var n = Math.round(v * Math.pow(10,d)) / Math.pow(10,d);
     return '¥' + n.toLocaleString('ko-KR', {minimumFractionDigits: d, maximumFractionDigits: d});
   }
-  function calcQuick(){
-    var q = state.quick;
+  function qMerge(over){
+    var q = {}, base = state.quick, k;
+    for (k in base){ if (Object.prototype.hasOwnProperty.call(base, k)) q[k] = base[k]; }
+    if (over){ for (k in over){ if (Object.prototype.hasOwnProperty.call(over, k)) q[k] = over[k]; } }
+    return q;
+  }
+  function calcCore(q){
     var P = num(q.price), costRmb = num(q.costRmb), freightRmb = num(q.freightRmb), rate = num(q.rate);
     if (!(P > 0) || !(rate > 0)) return null;
     var feeRate = num(q.feeRate) / 100, roas = num(q.roas);
-    var ret = num(q.returnRate) / 100, retLoss = num(q.returnLoss), target = num(q.targetMargin) / 100;
+    var ret = Math.max(0, Math.min(1, num(q.returnRate) / 100)), retLoss = num(q.returnLoss);
+    var kept = 1 - ret;
     var rocket = q.fulfill !== 'seller';
-    var fulfillBaseRaw = rocket ? num(q.rocketFee) : num(q.shipFee);
-    var fulfillBase = rocket ? fulfillBaseRaw * 1.1 : fulfillBaseRaw;
+    var resolved = rocket ? resolveRocketFee(q, P) : { fee: num(q.shipFee), source: 'seller' };
+    var fulfillRaw = rocket ? num(resolved.fee) : num(q.shipFee);
+    var fulfillOne = rocket ? fulfillRaw * 1.1 : fulfillRaw;
     var shipCharge = num(q.shipCharge), monthlyQty = num(q.monthlyQty);
     var pickup = rocket ? num(q.rocketPickup) : 0, restock = rocket ? num(q.rocketRestock) : 0;
-    var rocketExtraRaw = rocket ? (num(q.rocketStorage) + num(q.rocketOutbound) + num(q.rocketOther)) : 0;
+    var storage = rocket ? calcStorage(q) : { auto: false, days: 0, volume: 0, freeDays: 0, fee: 0, chargedDays: 0, lastRate: 0, dailyNow: 0 };
+    var rocketExtraRaw = rocket ? (storage.fee + num(q.rocketOutbound) + num(q.rocketOther)) : 0;
     if (rocket && monthlyQty > 0 && num(q.saverFee) > 0) rocketExtraRaw += num(q.saverFee) / monthlyQty;
     var rocketExtra = rocket ? rocketExtraRaw * 1.1 : 0;
-    var pickupVat = pickup * 1.1, restockVat = restock * 1.1;
-    var fulfill = fulfillBase + rocketExtra;
     var landedRmb = costRmb + freightRmb;
     var landed = landedRmb * rate;
-    var totalGross = P + shipCharge;
-    var vat = totalGross - totalGross / 1.1;
-    var netSales = totalGross / 1.1;
-    var fee = P * feeRate * 1.1;
-    var shippingFee = shipCharge * 0.03 * 1.1;
-    var shippingNet = shipCharge / 1.1 - shippingFee;
+    var prep = num(q.packCost);
+    var netUnit = (P + shipCharge) / 1.1;
+    var feeUnit = P * feeRate * 1.1;
+    var shippingFeeUnit = shipCharge * 0.03 * 1.1;
     var top = String(q.categoryId || '').split('|')[0];
     var threshold = top === '가전디지털' ? 5000000 : 1000000;
     var monthlySales = P * monthlyQty;
     var serviceFee = (monthlyQty > 0 && monthlySales >= threshold) ? 55000 / monthlyQty : 0;
     var ad = roas > 0 ? P * 110 / roas : 0;
-    var retCost = ret * (retLoss + pickupVat + restockVat);
-    var profit = P / 1.1 + shippingNet - fee - serviceFee - fulfill - ad - retCost - landed;
-    var netMargin = profit / P * 100;
-    var roi = landed > 0 ? profit / landed * 100 : null;
-    var fixedCosts = serviceFee + fulfill + retCost + landed - shippingNet;
-    var preAd = P / 1.1 - fee - fixedCosts;
-    var beRoas = preAd > 0 ? P * 110 / preAd : null;
-    var denom = 1 / 1.1 - feeRate * 1.1 - (roas > 0 ? 110 / roas : 0) - target;
-    var needPrice = null;
-    if (denom > 0){
-      needPrice = Math.ceil(fixedCosts / denom / 100) * 100;
-      var needSvc = (monthlyQty > 0 && needPrice * monthlyQty >= threshold) ? 55000 / monthlyQty : 0;
-      if (Math.abs(needSvc - serviceFee) > 0.01) needPrice = Math.ceil((fixedCosts - serviceFee + needSvc) / denom / 100) * 100;
+    var refundFulfill = rocket ? (String(q.returnRefund || 'yes') !== 'no') : false;
+    var fulfilCost = rocket ? (refundFulfill ? kept * fulfillOne : fulfillOne) : fulfillOne;
+    var chargeablePerUnit = 0;
+    if (rocket){
+      if (num(q.saverFee) > 0) chargeablePerUnit = 0;
+      else if (monthlyQty > 0) chargeablePerUnit = Math.max(0, ret * monthlyQty - 20) / monthlyQty;
+      else chargeablePerUnit = ret;
     }
-    var maxLanded = P / 1.1 + shippingNet - fee - serviceFee - fulfill - ad - retCost - target * P;
-    var maxBuyRmb = maxLanded > 0 ? maxLanded / rate - freightRmb : null;
+    var pickupVat = pickup * 1.1, restockVat = restock * 1.1;
+    var pickupCost = rocket ? chargeablePerUnit * pickupVat : 0;
+    var restockCost = rocket ? chargeablePerUnit * restockVat : 0;
+    var returnExtra = ret * retLoss;
+    var nonResell = Math.max(0, Math.min(100, num(q.nonResell))) / 100;
+    var nonResellLoss = ret * nonResell * (landed + prep);
+    var netSalesReal = kept * netUnit;
+    var commissionReal = kept * feeUnit;
+    var shippingFeeReal = kept * shippingFeeUnit;
+    var retCost = pickupCost + restockCost + returnExtra + nonResellLoss;
+    var landedCostKept = kept * (landed + prep);
+    var profit = netSalesReal - shippingFeeReal - commissionReal - serviceFee - fulfilCost - rocketExtra - ad - retCost - landedCostKept;
+    var netMargin = profit / P * 100;
+    var roi = (landed + prep) > 0 ? profit / (landed + prep) * 100 : null;
+    var preAd = profit + ad;
+    var beRoas = preAd > 0 ? P * 110 / preAd : null;
     return {
       P: P, feeRate: num(q.feeRate), roas: roas, targetMargin: num(q.targetMargin),
       costRmb: costRmb, freightRmb: freightRmb, landedRmb: landedRmb, rate: rate,
-      vat: vat, netSales: netSales, fee: fee, shippingFee: shippingFee, shipCharge: shipCharge,
-      serviceFee: serviceFee, fulfillBase: fulfillBase, fulfillBaseRaw: fulfillBaseRaw, rocketExtra: rocketExtra, fulfill: fulfill,
-      pickup: pickup, restock: restock, pickupVat: pickupVat, restockVat: restockVat, monthlyQty: monthlyQty, threshold: threshold, monthlySales: monthlySales,
-      ad: ad, retCost: retCost, landed: landed,
-      profit: profit, netMargin: netMargin, roi: roi, preAd: preAd, beRoas: beRoas,
-      needPrice: needPrice, maxBuyRmb: maxBuyRmb
+      vat: kept * (P + shipCharge) - netSalesReal, netSales: netSalesReal, netUnit: netUnit, fee: commissionReal, feeUnit: feeUnit,
+      shippingFee: shippingFeeReal, shippingFeeUnit: shippingFeeUnit, shipCharge: shipCharge,
+      serviceFee: serviceFee, fulfillBase: fulfilCost, fulfillBaseRaw: fulfillRaw, fulfilCost: fulfilCost, rocketExtra: rocketExtra, fulfill: fulfilCost + rocketExtra,
+      pickup: pickup, restock: restock, pickupVat: pickupVat, restockVat: restockVat, pickupCost: pickupCost, restockCost: restockCost,
+      monthlyQty: monthlyQty, threshold: threshold, monthlySales: monthlySales, monthlyReturns: ret * monthlyQty, chargeablePerUnit: chargeablePerUnit,
+      ad: ad, ret: ret, kept: kept, retLoss: retLoss, returnExtra: returnExtra, nonResell: nonResell, nonResellLoss: nonResellLoss, retCost: retCost,
+      landed: landed, landedCostKept: landedCostKept, prep: prep, storage: storage, resolved: resolved,
+      profit: profit, netMargin: netMargin, roi: roi, preAd: preAd, beRoas: beRoas
     };
+  }
+  function solvePriceForMargin(q, targetFrac){
+    var cap = 20000000;
+    var c0 = calcCore(qMerge({ price: 100 }));
+    var cCap = calcCore(qMerge({ price: cap }));
+    if (!c0 || !cCap || (cCap.profit / cap) < targetFrac) return null;
+    var lo = 100, hi = cap;
+    for (var i = 0; i < 32; i++){
+      var mid = (lo + hi) / 2;
+      var c = calcCore(qMerge({ price: mid }));
+      if (c && (c.profit / mid) >= targetFrac) hi = mid; else lo = mid;
+    }
+    var p = Math.ceil(hi / 100) * 100;
+    var chk = calcCore(qMerge({ price: p }));
+    var guard = 0;
+    while (chk && (chk.profit / p) < targetFrac && p < cap && guard < 200){ p += 100; chk = calcCore(qMerge({ price: p })); guard++; }
+    return p;
+  }
+  function calcQuick(over){
+    var q = qMerge(over);
+    var c = calcCore(q);
+    if (!c) return null;
+    var targetFrac = num(q.targetMargin) / 100;
+    c.needPrice = solvePriceForMargin(q, targetFrac);
+    c.bepPrice = solvePriceForMargin(q, 0);
+    var effMult = c.kept + c.ret * c.nonResell;
+    var maxLanded = effMult > 0 ? (c.kept * (c.netUnit - c.feeUnit - c.shippingFeeUnit) - c.serviceFee - c.fulfilCost - c.rocketExtra - c.ad - c.pickupCost - c.restockCost - c.returnExtra - targetFrac * c.P) / effMult - c.prep : null;
+    c.maxBuyRmb = (maxLanded !== null && maxLanded > 0) ? maxLanded / c.rate - c.freightRmb : null;
+    return c;
   }
 
   var QUICK_IDS = {
     price: 'qPrice', costRmb: 'qCostRmb', freightRmb: 'qFreightRmb', rate: 'qRate', feeRate: 'qFeeRate',
     shipCharge: 'qShipCharge', monthlyQty: 'qMonthlyQty', rocketStorage: 'qRocketStorage', rocketPickup: 'qRocketPickup',
     rocketRestock: 'qRocketRestock', rocketOutbound: 'qRocketOutbound', rocketOther: 'qRocketOther', saverFee: 'qSaverFee',
-    roas: 'qRoas', returnRate: 'qReturnRate', returnLoss: 'qReturnLoss', targetMargin: 'qTargetMargin'
+    roas: 'qRoas', returnRate: 'qReturnRate', returnLoss: 'qReturnLoss', targetMargin: 'qTargetMargin',
+    packCost: 'qPackCost', pkgW: 'qPkgW', pkgD: 'qPkgD', pkgH: 'qPkgH', pkgKg: 'qPkgKg', storageDays: 'qStorageDays',
+    nonResell: 'qNonResell', monthlyFixed: 'qMonthlyFixed', orderQty: 'qOrderQty'
   };
 
   /* ---------- daily CNY→KRW exchange rate ---------- */
@@ -4483,13 +4610,50 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     $('qFulfillFee').value = rocket ? state.quick.rocketFee : state.quick.shipFee;
     var extra = $('qRocketExtra'); if (extra) extra.hidden = !rocket;
     var lookup = $('qRocketLookup'); if (lookup) lookup.hidden = !rocket;
+    var rr = $('qReturnRefundWrap'); if (rr) rr.hidden = !rocket;
+    var al = $('qPromoAlert'); if (al) al.hidden = !rocket;
     renderRocketFeeOptions();
   }
   function renderQuickInputs(){
+    var l = L();
     syncQuickCategory();
     for (var k in QUICK_IDS){ if ($(QUICK_IDS[k])) $(QUICK_IDS[k]).value = (state.quick[k] === undefined || state.quick[k] === null) ? '' : state.quick[k]; }
+    var sf = $('qStorageFree');
+    if (sf){
+      sf.innerHTML = [['auto', l.qStorageFreeAuto], ['30', l.qStorageFree30], ['45', l.qStorageFree45], ['60', l.qStorageFree60], ['0', l.qStorageFree0]].map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+      sf.value = String(state.quick.storageFree === undefined || state.quick.storageFree === null ? 'auto' : state.quick.storageFree);
+      if (sf.value === '') sf.value = 'auto';
+    }
+    var rp = $('qRocketPromo');
+    if (rp){
+      rp.innerHTML = '<option value="promo">' + esc(l.qRocketPromoPromo) + '</option><option value="regular">' + esc(l.qRocketPromoRegular) + '</option>';
+      rp.value = state.quick.rocketPromo === 'regular' ? 'regular' : 'promo';
+    }
+    var rr = $('qReturnRefund');
+    if (rr){
+      rr.innerHTML = '<option value="yes">' + esc(l.qReturnRefundYes) + '</option><option value="no">' + esc(l.qReturnRefundNo) + '</option>';
+      rr.value = state.quick.returnRefund === 'no' ? 'no' : 'yes';
+    }
     syncQuickFeeField();
     updateQuick();
+  }
+  function storageCalcText(st, q){
+    var l = L();
+    if (!st) return '';
+    if (st.auto){
+      if (!(st.chargedDays > 0)) return fmtTpl(l.qStorageCalcZero, { free: st.freeDays });
+      return fmtTpl(l.qStorageCalcVal, { vol: Math.round(st.volume * 10000) / 10000, free: st.freeDays, days: st.chargedDays, d: fmtWon(st.dailyNow), fee: fmtWon(st.fee), vat: fmtWon(st.fee * 1.1) });
+    }
+    if (st.days > 0 && st.volume > 0 && st.freeDays >= st.days) return fmtTpl(l.qStorageCalcZero, { free: st.freeDays });
+    if (num(q.rocketStorage) > 0) return fmtTpl(l.qStorageCalcManual, { fee: fmtWon(num(q.rocketStorage)) });
+    return l.qStorageCalcNone;
+  }
+  function sizeEstimateText(q){
+    var l = L(), est = rocketSizeFromPkg(q);
+    if (!est) return '';
+    var sTxt = Math.round(est.sum * 10) / 10, wTxt = est.kg > 0 ? est.kg : '—';
+    if (est.idx < 0) return fmtTpl(l.qRocketSizeOver, { s: sTxt, w: wTxt });
+    return fmtTpl(l.qRocketSizeAuto, { s: sTxt, w: wTxt, size: l[ROCKET_SIZE_KEYS[est.idx]] || '' });
   }
   function sampleText(rows){
     if (!rows || !rows.length) return '';
@@ -4498,26 +4662,92 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       return '<div class="q-lrow' + (cls ? ' ' + cls : '') + '"><span class="ll">' + (color ? '<i class="q-dot" style="background:' + color + '"></i>' : '') + esc(label) + '</span><span class="lv">' + val + '</span></div>';
     };
     out.push(lrow(l.qRowPrice, fmtWon(q.P), '', '', ''));
+    if (q.ret > 0) out.push(lrow(l.qRowRefund + ' (' + (Math.round(q.ret * 1000) / 10) + '%)', fmtWon(-q.P * q.ret), '', '#95a4bb', ''));
     if (q.shipCharge > 0) out.push(lrow(l.qRowShipCharge, fmtWon(q.shipCharge), '', '', ''));
     out.push(lrow(l.qRowVat, fmtWon(-q.vat), '', '#95a4bb', ''));
     out.push(lrow(l.qRowNet, fmtWon(q.netSales), '', '', 'sub'));
     out.push(lrow(l.qRowFee, fmtWon(-q.fee), '', '#4b7bec', ''));
     if (q.shippingFee > 0) out.push(lrow(l.qRowShipFee, fmtWon(-q.shippingFee), '', '#4b7bec', ''));
     if (q.serviceFee > 0) out.push(lrow(l.qRowService, fmtWon(-q.serviceFee), '', '#4b7bec', ''));
-    out.push(lrow(l.qRowFulfill, fmtWon(-q.fulfillBase), '', '#8e7cc3', ''));
+    if (q.fulfilCost > 0) out.push(lrow(l.qRowFulfill, fmtWon(-q.fulfilCost), '', '#8e7cc3', ''));
     if (q.rocketExtra > 0) out.push(lrow(l.qRowRocketExtra, fmtWon(-q.rocketExtra), '', '#8e7cc3', ''));
     var adLabel = q.roas > 0 ? l.qRowAd.replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
     out.push(lrow(adLabel, fmtWon(-q.ad), '', '#e67e22', ''));
-    out.push(lrow(l.qRowReturn, fmtWon(-q.retCost), '', '#d35400', ''));
-    out.push(lrow(l.qRowCost + ' (' + fmtRmb(q.landedRmb) + ')', fmtWon(-q.landed), '', '#16a085', ''));
+    if (q.retCost > 0) out.push(lrow(l.qRowReturn, fmtWon(-q.retCost), '', '#d35400', ''));
+    if (q.kept * q.prep > 0) out.push(lrow(l.qRowPrep, fmtWon(-q.kept * q.prep), '', '#16a085', ''));
+    out.push(lrow(l.qRowCost + ' (' + fmtRmb(q.landedRmb) + ')', fmtWon(-q.kept * q.landed), '', '#16a085', ''));
     out.push(lrow(l.qRowTotal, fmtWon(q.profit), '', '', 'total ' + (q.profit < 0 ? 'bad' : 'good')));
     return out.join('');
+  }
+  function renderScenarioPanels(q){
+    var l = L(), tw = $('qScenarioTable'), se = $('qSens'), mw = $('qMonthlyRows');
+    if (!q){
+      if (tw) tw.innerHTML = '';
+      if (se) se.innerHTML = '';
+      if (mw) mw.innerHTML = '';
+      return;
+    }
+    var P = q.P;
+    var rows = [
+      { key: 'qScCoupon20', price: Math.max(100, Math.round(P * 0.8 / 100) * 100) },
+      { key: 'qScCoupon10', price: Math.max(100, Math.round(P * 0.9 / 100) * 100) },
+      { key: 'qScNow', price: P, cur: true },
+      { key: 'qScPlus5', price: Math.round(P * 1.05 / 100) * 100 },
+      { key: 'qScPlus10', price: Math.round(P * 1.1 / 100) * 100 }
+    ];
+    var html = '<thead><tr><th>' + esc(l.qScColName) + '</th><th>' + esc(l.qScColPrice) + '</th><th>' + esc(l.qScColFulfill) + '</th><th>' + esc(l.qScColProfit) + '</th><th>' + esc(l.qScColMargin) + '</th><th>' + esc(l.qScColBe) + '</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var c = calcCore(qMerge({ price: r.price }));
+      if (!c) return;
+      html += '<tr' + (r.cur ? ' class="cur"' : '') + '><td>' + esc(l[r.key]) + '</td><td>' + fmtWon(r.price) + '</td><td>' + fmtWon(c.fulfilCost) + '</td><td' + (c.profit < 0 ? ' class="neg"' : '') + '>' + fmtWon(c.profit) + '</td><td' + (c.netMargin < 0 ? ' class="neg"' : '') + '>' + fmtPct(c.netMargin / 100, 1) + '</td><td>' + (c.beRoas === null ? esc(l.qNoBe) : fmtPct(c.beRoas / 100, 0)) + '</td></tr>';
+    });
+    html += '</tbody>';
+    if (tw) tw.innerHTML = html;
+    if (se){
+      var sens = [
+        { key: 'qSensRateUp', over: { rate: num(state.quick.rate) * 1.05 } },
+        { key: 'qSensRateDown', over: { rate: num(state.quick.rate) * 0.95 } },
+        { key: 'qSensCostUp', over: { costRmb: num(state.quick.costRmb) * 1.1 } }
+      ];
+      se.innerHTML = sens.map(function(s){
+        var c = calcCore(qMerge(s.over));
+        if (!c) return '';
+        return '<div class="s"><div class="sl">' + esc(l[s.key]) + '</div><div class="sv' + (c.profit < 0 ? ' neg' : '') + '">' + fmtWon(c.profit) + '</div><div class="ss">' + fmtPct(c.netMargin / 100, 1) + '</div></div>';
+      }).join('');
+    }
+    if (mw){
+      var qty = q.monthlyQty, fixed = num(state.quick.monthlyFixed), orderQty = num(state.quick.orderQty);
+      var revMonth = q.kept * (q.P + q.shipCharge) * qty;
+      var goodsProfit = q.profit * qty;
+      var netMonth = goodsProfit - fixed;
+      var beUnits = fixed > 0 ? (q.profit > 0 ? Math.ceil(fixed / q.profit) : null) : 0;
+      var turnover = (qty > 0 && orderQty > 0) ? (orderQty / qty * 30) : null;
+      var invest = orderQty * (q.landed + q.prep);
+      var payback = netMonth > 0 ? invest / netMonth : null;
+      var row = function(lbl, val){
+        return '<div class="q-mrow"><span>' + esc(lbl) + '</span><b' + (val < 0 ? ' class="neg"' : '') + '>' + fmtWon(val) + '</b></div>';
+      };
+      var h = '';
+      h += row(fmtTpl(l.qMonthlyRevenue, { q: qty }), revMonth);
+      h += row(fmtTpl(l.qMonthlyGoodsProfit, { q: qty }), goodsProfit);
+      h += row(l.qMonthlyMinusFixed, -fixed);
+      h += '<div class="q-mrow total"><span>' + esc(l.qMonthlyNet) + '</span><b class="' + (netMonth < 0 ? 'neg' : 'good') + '">' + fmtWon(netMonth) + '</b></div>';
+      h += '<div class="q-mrow"><span>' + esc(l.qMonthlyBeUnits) + '</span><b>' + (beUnits === null ? esc(l.qMonthlyNa) : esc(fmtTpl(l.qMonthlyUnits, { n: beUnits }))) + '</b></div>';
+      h += '<div class="q-mrow"><span>' + esc(fmtTpl(l.qMonthlyTurnover, { s: orderQty })) + '</span><b>' + (turnover === null ? '—' : esc(fmtTpl(l.qMonthlyDays, { n: Math.round(turnover * 10) / 10 }))) + '</b></div>';
+      h += '<div class="q-mrow"><span>' + esc(l.qMonthlyInvest) + '</span><b>' + fmtWon(invest) + '</b></div>';
+      h += '<div class="q-mrow"><span>' + esc(l.qMonthlyPayback) + '</span><b>' + (payback === null ? esc(l.qMonthlyNa) : esc(fmtTpl(l.qMonthlyMonths, { n: Math.round(payback * 10) / 10 }))) + '</b></div>';
+      mw.innerHTML = h;
+    }
   }
   function updateQuick(){
     if (state.quick.fulfill !== 'seller') applyRocketFeeTable();
     var l = L(), q = calcQuick();
     var badge = $('qBadge'), profit = $('qProfit'), rmb = $('qProfitRmb'), nm = $('qNetMargin'), be = $('qBeRoas'), roi = $('qRoi');
     if (!badge) return;
+    var promoBtn = $('qPromoToggle'); if (promoBtn) promoBtn.textContent = (state.quick.rocketPromo === 'regular') ? l.qPromoBtnPromo : l.qPromoBtnRegular;
+    var al = $('qPromoAlert'); if (al) al.hidden = (state.quick.fulfill === 'seller');
+    var sizeEl = $('qSizeEstimate'); if (sizeEl) sizeEl.textContent = (state.quick.fulfill === 'seller') ? '' : sizeEstimateText(state.quick);
+    var stEl = $('qStorageCalc'); if (stEl) stEl.textContent = (state.quick.fulfill === 'seller') ? '' : storageCalcText(calcStorage(state.quick), state.quick);
     if (!q){
       badge.textContent = ''; badge.className = 'q-badge';
       profit.textContent = '—'; profit.className = 'big'; rmb.textContent = '';
@@ -4528,6 +4758,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       $('qSplit').innerHTML = '';
       $('qNeedPrice').textContent = '—'; $('qMaxBuy').textContent = '—'; $('qGoalNote').textContent = '';
       if ($('qFeeDetail')) $('qFeeDetail').textContent = '';
+      renderScenarioPanels(null);
       return;
     }
     var good = q.profit >= 0;
@@ -4543,19 +4774,20 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     $('qLedgerRows').innerHTML = sampleText([q]);
     var parts = [
       {v: q.vat, c: '#95a4bb'}, {v: q.fee, c: '#4b7bec'}, {v: q.shippingFee, c: '#4b7bec'}, {v: q.serviceFee, c: '#4b7bec'},
-      {v: q.fulfillBase, c: '#8e7cc3'}, {v: q.rocketExtra, c: '#8e7cc3'}, {v: q.ad, c: '#e67e22'}, {v: q.retCost, c: '#d35400'}, {v: q.landed, c: '#16a085'},
+      {v: q.fulfilCost, c: '#8e7cc3'}, {v: q.rocketExtra, c: '#8e7cc3'}, {v: q.ad, c: '#e67e22'}, {v: q.retCost, c: '#d35400'}, {v: q.kept * (q.landed + q.prep), c: '#16a085'},
       {v: Math.max(q.profit, 0), c: '#1b7a55'}
     ];
     var tot = 0; parts.forEach(function(p){ tot += Math.max(0, p.v); });
     $('qSplit').innerHTML = tot > 0 ? parts.map(function(p){ return p.v > 0 ? '<i style="width:' + (Math.max(0, p.v) / tot * 100).toFixed(2) + '%;background:' + p.c + '"></i>' : ''; }).join('') : '';
-    var fd = [(state.lang === 'zh' ? '销售佣金 ' : '판매수수료 ') + fmtWon(-q.fee)];
-    if (q.shippingFee > 0) fd.push((state.lang === 'zh' ? '运费手续费 ' : '배송비 수수료 ') + fmtWon(-q.shippingFee));
-    if (q.serviceFee > 0) fd.push((state.lang === 'zh' ? '卖家服务使用费 ' : '판매자 서비스 이용료 ') + fmtWon(-q.serviceFee));
-    if (q.fulfillBase > 0) fd.push((state.lang === 'zh' ? '履约/配送 ' : '배송·처리비 ') + fmtWon(-q.fulfillBase));
-    if (q.rocketExtra > 0) fd.push((state.lang === 'zh' ? '火箭仓其他费用 ' : '로켓그로스 추가 ') + fmtWon(-q.rocketExtra));
-    var rFee = (q.pickupVat + q.restockVat) * num(state.quick.returnRate) / 100;
-    if (rFee > 0) fd.push((state.lang === 'zh' ? '退货取件·上架预计 ' : '반품 회수·재입고 예상 ') + fmtWon(-rFee));
-    if ($('qFeeDetail')) $('qFeeDetail').textContent = (state.lang === 'zh' ? '每件平台费用：' : '개당 쿠팡 수수료: ') + fd.join(' · ');
+    var zh = state.lang === 'zh';
+    var fd = [(zh ? '销售佣金 ' : '판매수수료 ') + fmtWon(-q.fee)];
+    if (q.shippingFee > 0) fd.push((zh ? '运费手续费 ' : '배송비 수수료 ') + fmtWon(-q.shippingFee));
+    if (q.serviceFee > 0) fd.push((zh ? '卖家服务使用费 ' : '판매자 서비스 이용료 ') + fmtWon(-q.serviceFee));
+    if (q.fulfilCost > 0) fd.push((zh ? '履约/配送 ' : '배송·처리비 ') + fmtWon(-q.fulfilCost));
+    if (q.rocketExtra > 0) fd.push((zh ? '火箭仓其他费用 ' : '로켓그로스 추가 ') + fmtWon(-q.rocketExtra));
+    var rFee = q.pickupCost + q.restockCost;
+    if (rFee > 0) fd.push((zh ? '退货取件·上架预计 ' : '반품 회수·재입고 예상 ') + fmtWon(-rFee));
+    if ($('qFeeDetail')) $('qFeeDetail').textContent = (zh ? '每件平台费用：' : '개당 쿠팡 수수료: ') + fd.join(' · ');
 
     $('qNeedPrice').textContent = q.needPrice === null ? '—' : fmtWon(q.needPrice);
     $('qMaxBuy').textContent = q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1);
@@ -4570,25 +4802,30 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       }
     }
     $('qGoalNote').textContent = goal;
+    renderScenarioPanels(q);
   }
   function quickSummary(){
     var l = L(), q = calcQuick(), zh = state.lang === 'zh'; if (!q) return '';
     var lines = [];
     lines.push(l.qCopyTitle);
     lines.push((zh ? '售价 ' : '판매가 ') + fmtWon(q.P) + (q.shipCharge > 0 ? (zh ? ' + 顾客运费 ' : ' + 고객 부담 배송비 ') + fmtWon(q.shipCharge) : '') + (zh ? ' · 采购+头程 ' : ' · 매입+운송 ') + fmtRmb(q.landedRmb) + ' × ' + q.rate + ' = ' + fmtWon(q.landed));
+    if (q.ret > 0) lines.push((zh ? '退货率 ' : '반품률 ') + fmtPct(q.ret, 1) + (zh ? ' → 退款 ' : ' → 환불 ') + fmtWon(-q.P * q.ret) + (q.retCost > 0 ? (zh ? ' · 退货处理·不可再售损失 ' : ' · 반품 처리·재판매 불가 손실 ') + fmtWon(-q.retCost) : ''));
     var feeLine = (zh ? '平台费用：销售佣金 ' : '플랫폼 수수료: 판매수수료 ') + q.feeRate + '% (+VAT) = ' + fmtWon(-q.fee);
     if (q.shippingFee > 0) feeLine += (zh ? ' / 运费手续费 ' : ' / 배송비 수수료 ') + fmtWon(-q.shippingFee);
     if (q.serviceFee > 0) feeLine += (zh ? ' / 卖家服务使用费 ' : ' / 판매자 서비스 이용료 ') + fmtWon(-q.serviceFee);
     lines.push(feeLine);
-    var fulLine = (zh ? '履约基础 ' : '배송·처리비 ') + fmtWon(-q.fulfillBase);
-    if (q.rocketExtra > 0) fulLine += (zh ? ' / 火箭仓其他 ' : ' / 로켓그로스 추가 ') + fmtWon(-q.rocketExtra);
+    var fulLine = (zh ? '履约/配送 ' : '배송·처리비 ') + fmtWon(-q.fulfilCost);
+    if (q.rocketExtra > 0) fulLine += (zh ? ' / 火箭仓其他（含仓储） ' : ' / 로켓그로스 추가(보관 포함) ') + fmtWon(-q.rocketExtra);
     fulLine += (zh ? ' · 广告 ROAS ' : ' · 광고 ROAS ') + q.roas + '% → ' + fmtWon(-q.ad);
     lines.push(fulLine);
     lines.push((zh ? '单件净利 ' : '개당 순익 ') + fmtWon(q.profit) + (zh ? '（≈ ' : ' (≈ ') + fmtRmb(q.profit / q.rate) + (zh ? '）｜净利率 ' : ') | 순익률 ') + fmtPct(q.netMargin / 100, 1) + (zh ? '｜保本 ROAS ' : ' | 손익분기 ROAS ') + (q.beRoas === null ? l.qNoBe : fmtPct(q.beRoas / 100, 0)));
-    lines.push((zh ? '目标净利率 ' : '목표 순익률 ') + q.targetMargin + '% → ' + (zh ? '建议售价 ' : '권장 판매가 ') + (q.needPrice === null ? '—' : fmtWon(q.needPrice)) + (zh ? '｜最高采购价 ' : ' | 최대 매입가 ') + (q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1)));
+    lines.push((zh ? '目标净利率 ' : '목표 순익률 ') + q.targetMargin + '% → ' + (zh ? '建议售价 ' : '권장 판매가 ') + (q.needPrice === null ? '—' : fmtWon(q.needPrice)) + (zh ? '｜最高采购价 ' : ' | 최대 매입가 ') + (q.maxBuyRmb === null ? '—' : fmtRmb(q.maxBuyRmb, 1)) + (zh ? '｜保本售价 ' : ' | 손익분기 판매가 ') + (q.bepPrice === null ? '—' : fmtWon(q.bepPrice)));
+    var fixedM = num(state.quick.monthlyFixed), netM = q.profit * q.monthlyQty - fixedM;
+    lines.push((zh ? '月最终净利（发出 ' : '월 최종 순익 (') + q.monthlyQty + (zh ? ' 件，扣额外固定费 ' : '개 발송, 추가 고정비 ') + fmtWon(fixedM) + (zh ? '）' : ')') + ': ' + fmtWon(netM));
     lines.push(zh ? '实际结算以 Coupang Wing 为准。' : '실제 정산은 Coupang Wing 기준입니다.');
     return lines.join('\n');
   }
+
   function showCopyModal(text, okMsg){
     var l = L();
     $('mCopyModalTitle').textContent = l.copyTitle;
@@ -4610,23 +4847,50 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     if (!q){ toast(l.qNoPrice); return; }
     var zh = state.lang === 'zh';
     var adLabel = q.roas > 0 ? l.qRowAd.replace('{r}', String(Math.round(q.roas * 10) / 10)) : l.qRoasOff;
+    var rocket = state.quick.fulfill !== 'seller';
     var rows = [
       [zh ? '项目' : '항목', zh ? '数值' : '값'],
-      [l.qPriceL, q.P], [zh ? '采购价 (RMB)' : '매입가 (RMB)', q.costRmb], [zh ? '头程 (RMB)' : '운송비 (RMB)', q.freightRmb],
+      [l.qPriceL, q.P],
+      [zh ? '退货率' : '반품률', fmtPct(q.ret, 1)],
+      [l.qRowRefund, -Math.round(q.P * q.ret)],
+      [zh ? '采购价 (RMB)' : '매입가 (RMB)', q.costRmb], [zh ? '头程 (RMB)' : '운송비 (RMB)', q.freightRmb],
       [zh ? '汇率' : '환율', q.rate], [zh ? '类目佣金率 (不含VAT)' : '수수료율 (VAT 별도)', q.feeRate + '%'],
       [zh ? '履约方式' : '배송 방식', state.quick.fulfill === 'seller' ? l.qSeller : l.qRocket],
-      [zh ? '火箭仓费率表' : '로켓그로스 요금표', state.quick.fulfill === 'seller' ? '-' : rocketTableText(state.quick.rocketFeeTable)],
-      [zh ? '商品尺寸' : '상품 사이즈', state.quick.fulfill === 'seller' ? '-' : (l[ROCKET_SIZE_KEYS[Math.max(0, Math.min(5, parseInt(state.quick.rocketSize, 10) || 0))]] || '')],
-      [zh ? '履约/配送费（含 VAT）' : '배송·처리비 (VAT 포함)', Math.round(q.fulfillBase)], [l.qRowRocketExtra, Math.round(q.rocketExtra)],
+      [zh ? '火箭仓费率表' : '로켓그로스 요금표', rocket ? rocketTableText(state.quick.rocketFeeTable) : '-'],
+      [zh ? '火箭仓费率基准' : '로켓그로스 요금 기준', rocket ? ((state.quick.rocketPromo === 'regular') ? l.qRocketPromoRegular : l.qRocketPromoPromo) : '-'],
+      [zh ? '商品尺寸' : '상품 사이즈', rocket ? (l[ROCKET_SIZE_KEYS[Math.max(0, Math.min(5, parseInt(state.quick.rocketSize, 10) || 0))]] || '') : '-'],
+      [zh ? '单件履约费（含分摊退货）' : '개당 배송·처리비 (반품 반영, VAT 포함)', Math.round(q.fulfilCost)], [l.qRowRocketExtra, Math.round(q.rocketExtra)],
       [l.qRowShipFee, Math.round(q.shippingFee)], [l.qRowService, Math.round(q.serviceFee)],
       [zh ? '广告 ROAS' : '광고 ROAS', q.roas + '%'], [l.qRowFee, Math.round(q.fee)], [adLabel, Math.round(q.ad)],
-      [l.qRowReturn, Math.round(q.retCost)], [l.qRowCost + ' (RMB)', q.landedRmb], [l.qRowCost, Math.round(q.landed)],
+      [l.qRowReturn, Math.round(q.retCost)], [l.qRowPrep, Math.round(q.kept * q.prep)], [l.qRowCost + ' (RMB)', q.landedRmb], [l.qRowCost, Math.round(q.kept * q.landed)],
       [l.qProfitL, Math.round(q.profit)], [zh ? '单件净利 (RMB)' : '개당 순익 (RMB)', Math.round(q.profit / q.rate * 100) / 100],
       [l.qNetMarginL, fmtPct(q.netMargin / 100, 1)], [l.qBeL, q.beRoas === null ? '' : fmtPct(q.beRoas / 100, 0)],
       [zh ? '保本 ROAS (报表口径)' : '손익분기 ROAS (보고서 기준)', q.beRoas === null ? '' : Math.round(q.beRoas)],
+      [zh ? '保本售价' : '손익분기 판매가', q.bepPrice === null ? '' : q.bepPrice],
       [zh ? '目标净利率' : '목표 순익률', q.targetMargin + '%'], [zh ? '建议售价' : '권장 판매가', q.needPrice === null ? '' : q.needPrice],
-      [l.qMaxBuyL, q.maxBuyRmb === null ? '' : Math.round(q.maxBuyRmb * 100) / 100]
+      [l.qMaxBuyL, q.maxBuyRmb === null ? '' : Math.round(q.maxBuyRmb * 100) / 100],
+      [zh ? '月最终净利' : '월 최종 순익', Math.round(q.profit * q.monthlyQty - num(state.quick.monthlyFixed))]
     ];
+    rows.push([]);
+    rows.push([l.qScenarioTitle]);
+    rows.push([l.qScColName, l.qScColPrice, l.qScColFulfill, l.qScColProfit, l.qScColMargin, l.qScColBe]);
+    var P = q.P;
+    var sc = [
+      { key: 'qScCoupon20', price: Math.max(100, Math.round(P * 0.8 / 100) * 100) },
+      { key: 'qScCoupon10', price: Math.max(100, Math.round(P * 0.9 / 100) * 100) },
+      { key: 'qScNow', price: P },
+      { key: 'qScPlus5', price: Math.round(P * 1.05 / 100) * 100 },
+      { key: 'qScPlus10', price: Math.round(P * 1.1 / 100) * 100 }
+    ];
+    sc.forEach(function(r){
+      var c = calcCore(qMerge({ price: r.price }));
+      if (!c) return;
+      rows.push([l[r.key], r.price, Math.round(c.fulfilCost), Math.round(c.profit), fmtPct(c.netMargin / 100, 1), c.beRoas === null ? '' : Math.round(c.beRoas)]);
+    });
+    rows.push([]);
+    rows.push([l.qSensRateUp, Math.round(calcCore(qMerge({ rate: num(state.quick.rate) * 1.05 })).profit)]);
+    rows.push([l.qSensRateDown, Math.round(calcCore(qMerge({ rate: num(state.quick.rate) * 0.95 })).profit)]);
+    rows.push([l.qSensCostUp, Math.round(calcCore(qMerge({ costRmb: num(state.quick.costRmb) * 1.1 })).profit)]);
     downloadCsv('kpang-quick-profit.csv', rows);
   }
 
@@ -4959,7 +5223,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       var pi = Number(preset);
       if (QUICK_PRESETS[pi]){
         var keepRate = state.quick.rate, keepRateManualDate = state.quick.rateManualDate;
-        state.quick = clone(QUICK_PRESETS[pi]);
+        var mergedPreset = clone(QUICK_DEFAULT), pObj = QUICK_PRESETS[pi];
+        for (var pk in pObj){ if (Object.prototype.hasOwnProperty.call(pObj, pk)) mergedPreset[pk] = pObj[pk]; }
+        state.quick = mergedPreset;
         state.quick.rocketFeeTable = 'manual'; state.quick.rocketSize = 0;
         state.quick.rate = keepRate; state.quick.rateManualDate = keepRateManualDate;
         var cs = $('qCategorySearch'); if (cs) cs.value = '';
@@ -4969,6 +5235,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     }
     var fq = btn.getAttribute('data-qfulfill');
     if (fq){ state.quick.fulfill = fq === 'seller' ? 'seller' : 'rocket'; save(); syncQuickFeeField(); updateQuick(); return; }
+    if (btn.id === 'qPromoToggle'){
+      state.quick.rocketPromo = (state.quick.rocketPromo === 'regular') ? 'promo' : 'regular';
+      save(); updateQuick(); return;
+    }
     if (btn.id === 'qRateRefresh'){ refreshDailyRate(); return; }
     if (btn.id === 'qCopy'){ copyText(quickSummary(), L().qCopyDone, L().qCopyFail); return; }
     if (btn.id === 'qCsv'){ exportQuickCsv(); return; }
@@ -5030,6 +5300,18 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       state.quick.rocketSize = Math.max(0, Math.min(5, parseInt(t.value, 10) || 0));
       save(); updateQuick(); return;
     }
+    if (t.id === 'qRocketPromo'){
+      state.quick.rocketPromo = (t.value === 'regular') ? 'regular' : 'promo';
+      save(); updateQuick(); return;
+    }
+    if (t.id === 'qStorageFree'){
+      state.quick.storageFree = t.value || 'auto';
+      save(); updateQuick(); return;
+    }
+    if (t.id === 'qReturnRefund'){
+      state.quick.returnRefund = (t.value === 'no') ? 'no' : 'yes';
+      save(); updateQuick(); return;
+    }
     if (t.id !== 'qCategory') return;
     var c = findCategory(t.value); if (!c) return;
     state.quick.categoryId = c.id;
@@ -5046,6 +5328,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       state.quick[qField] = t.value;
       if (qField === 'rate'){ state.quick.rateManualDate = kstToday(); fxSetStatus('qRateManual'); }
       if (qField === 'feeRate'){ state.quick.categoryId = 'custom'; var cs = $('qCategorySearch'); if (cs) cs.value = ''; }
+      if (qField === 'pkgW' || qField === 'pkgD' || qField === 'pkgH' || qField === 'pkgKg'){
+        var est = rocketSizeFromPkg(state.quick);
+        if (est && est.idx >= 0) state.quick.rocketSize = est.idx;
+      }
       save(); if (qField === 'feeRate') syncQuickCategory(); updateQuick(); return;
     }
     if (t.id === 'qFulfillFee'){

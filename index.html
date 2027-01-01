@@ -1169,7 +1169,7 @@
       </div>
     </div>
   </section>
-          <section id="suiteSourcing" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabSourcing">
+            <section id="suiteSourcing" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabSourcing">
     <div class="src-wrap">
       <div class="src-head">
         <span class="src-pill" data-src-i18n="pill">쿠팡 소싱 워크벤치 · 选品工作台</span>
@@ -1475,6 +1475,7 @@
       </div>
     </div>
   </section>
+
 
 
 
@@ -5732,6 +5733,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var st = readJSON(STORE.settings, {});
     if (st && (st.lang === 'ko' || st.lang === 'zh')) S.lang = st.lang;
     if (st && st.tab) S.tab = st.tab;
+    if (S.tab === 'market') S.tab = 'find';   // old default tab -> new landing (잘 팔리는 상품)
     if (st && st.sort) S.sort = st.sort;
     if (st && st.major) S.major = st.major;
     if (st && typeof st.sub === 'string') S.sub = st.sub;
@@ -7048,6 +7050,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   init();
 })();
 </script>
+
 
 
 

@@ -1169,7 +1169,7 @@
       </div>
     </div>
   </section>
-              <section id="suiteSourcing" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabSourcing">
+                <section id="suiteSourcing" class="suite-pane hidden" role="tabpanel" aria-labelledby="suiteTabSourcing">
     <div class="src-wrap">
       <div class="src-head">
         <span class="src-pill" data-src-i18n="pill">쿠팡 소싱 워크벤치 · 选品工作台</span>
@@ -1475,6 +1475,7 @@
       </div>
     </div>
   </section>
+
 
 
 
@@ -5799,6 +5800,9 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     renderFind();
     renderHoney();
     renderAnalysis();
+    if (errKeys.find) _setErrBox($('srcFindError'), 'find', errKeys.find);
+    if (errKeys.analyze) _setErrBox($('srcAnalyzeError'), 'analyze', errKeys.analyze);
+    if (errKeys.honey) _setErrBox($('srcHoneyError'), 'honey', errKeys.honey);
     if (seasonData) updateSeasonNote();
   }
 
@@ -5948,28 +5952,23 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   }
 
   // ======================= FIND PANEL: categories / board =======================
-  function showFindError(msg){
-    var box = $('srcFindError'); if (!box) return;
-    if (!msg){ box.textContent = ''; box.classList.add('hidden'); return; }
-    box.textContent = msg; box.classList.remove('hidden');
+  var errKeys = {find: '', analyze: '', honey: ''};
+  function _setErrBox(box, kind, key){
+    errKeys[kind] = key || '';
+    if (!box) return;
+    if (!key){ box.textContent = ''; box.classList.add('hidden'); return; }
+    box.textContent = t(key); box.classList.remove('hidden');
   }
-  function showAnalyzeError(msg){
-    var box = $('srcAnalyzeError'); if (!box) return;
-    if (!msg){ box.textContent = ''; box.classList.add('hidden'); return; }
-    box.textContent = msg; box.classList.remove('hidden');
-  }
-  function showHoneyError(msg){
-    var box = $('srcHoneyError'); if (!box) return;
-    if (!msg){ box.textContent = ''; box.classList.add('hidden'); return; }
-    box.textContent = msg; box.classList.remove('hidden');
-  }
+  function showFindError(key){ _setErrBox($('srcFindError'), 'find', key); }
+  function showAnalyzeError(key){ _setErrBox($('srcAnalyzeError'), 'analyze', key); }
+  function showHoneyError(key){ _setErrBox($('srcHoneyError'), 'honey', key); }
   function currentCid(){ return S.sub || S.major || ''; }
   function findDate(){ return ($('srcDate') && $('srcDate').value) || S.date || ''; }
 
   function loadCategories(){
-    if (isStaticWeb()){ showFindError(t('findErrWeb')); return; }
+    if (isStaticWeb()){ showFindError('findErrWeb'); return; }
     fetch('api/sourcing/datalab/categories').then(function(r){ return r.json(); }).then(function(data){
-      if (!data || !data.ok || !data.majors || !data.majors.length){ showFindError(t('findErr')); return; }
+      if (!data || !data.ok || !data.majors || !data.majors.length){ showFindError('findErr'); return; }
       cats = data;
       if ($('srcDate')){
         if (!S.date) { S.date = data.default_date || ''; }
@@ -5987,7 +5986,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
         majorSel.value = S.major;
       }
       loadChildren(S.major, function(){ runFind(); });
-    }).catch(function(){ showFindError(t('findErr')); });
+    }).catch(function(){ showFindError('findErr'); });
   }
 
   function loadChildren(major, cb){
@@ -6012,7 +6011,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   }
 
   function runFind(){
-    if (isStaticWeb()){ showFindError(t('findErrWeb')); return; }
+    if (isStaticWeb()){ showFindError('findErrWeb'); return; }
     if (findLoading) return;
     var cid = currentCid(); if (!cid) return;
     findLoading = true;
@@ -6029,7 +6028,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       if (!data || !data.ok){
         findData = null;
         hide($('srcFindResult'));
-        showFindError(t(data && data.error === 'date_out_of_range' ? 'findErrBadDate' : 'findErr'));
+        showFindError(data && data.error === 'date_out_of_range' ? 'findErrBadDate' : 'findErr');
         return;
       }
       findData = data;
@@ -6173,7 +6172,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
     var c = 0; Object.keys(seasonData.months).forEach(function(k){ c++; }); return c;
   }
   function loadSeason(){
-    if (isStaticWeb()){ showFindError(t('findErrWeb')); return; }
+    if (isStaticWeb()){ showFindError('findErrWeb'); return; }
     if (seasonLoading) return;
     var cid = currentCid(); if (!cid) return;
     if (seasonData && seasonData.done && seasonData.cid === cid) return;
@@ -6196,7 +6195,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   function analyzeKeyword(kw, opts){
     kw = String(kw === null || kw === undefined ? '' : kw).trim();
     if (!kw) return;
-    if (isStaticWeb()){ showAnalyzeError(t('findErrWeb')); return; }
+    if (isStaticWeb()){ showAnalyzeError('findErrWeb'); return; }
     if (analyzeLoading) return;
     if ($('srcAnalyzeKw')) $('srcAnalyzeKw').value = kw;
     analyzeLoading = true;
@@ -6213,10 +6212,10 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       if ($('srcAnalyzeBtn')) $('srcAnalyzeBtn').disabled = false;
       if (!data || !data.ok){
         analyzeData = null;
-        showAnalyzeError(t(data && data.error === 'need_korean' ? 'anNeedKorean' : 'anErr'));
+        showAnalyzeError(data && data.error === 'need_korean' ? 'anNeedKorean' : 'anErr');
         return;
       }
-      if (!data.metrics){ analyzeData = null; showAnalyzeError(t('anEmpty')); return; }
+      if (!data.metrics){ analyzeData = null; showAnalyzeError('anEmpty'); return; }
       analyzeData = data;
       renderAnalysis();
       if ($('srcAnalysisCard') && $('srcAnalysisCard').scrollIntoView){ try { $('srcAnalysisCard').scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){} }
@@ -6396,7 +6395,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
 
   // ======================= honey items =======================
   function runHoney(){
-    if (isStaticWeb()){ showHoneyError(t('findErrWeb')); return; }
+    if (isStaticWeb()){ showHoneyError('findErrWeb'); return; }
     if (honeyLoading) return;
     var cid = currentCid(); if (!cid) return;
     var date = (findData && findData.date) || findDate() || '';
@@ -6411,7 +6410,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
       if ($('srcHoneyRun')) $('srcHoneyRun').disabled = false;
       if (!data || !data.ok){
         honeyData = null;
-        showHoneyError(t(data && data.error === 'expr' ? 'honeyErr' : 'honeyErr'));
+        showHoneyError('honeyErr');
         renderHoney();
         return;
       }
@@ -7051,6 +7050,7 @@ window.SAMPLE_ROWS = [["쿠팡 상품 광고 보고서 (샘플)"], ["보고서 �
   init();
 })();
 </script>
+
 
 
 
